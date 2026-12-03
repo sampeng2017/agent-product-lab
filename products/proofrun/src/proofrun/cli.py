@@ -10,6 +10,7 @@ from typing import Sequence
 from .core import (
     CheckDefinition,
     DEFAULT_STORE,
+    GitInvocationError,
     assess_receipts,
     audit_receipts,
     git_state,
@@ -311,6 +312,14 @@ def _init_preview(
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    try:
+        return _dispatch(argv)
+    except GitInvocationError as exc:
+        print(f"proofrun: {exc}", file=sys.stderr)
+        return 2
+
+
+def _dispatch(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     cwd = Path.cwd()
     store = _resolve_store(cwd, args.store)

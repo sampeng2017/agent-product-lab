@@ -137,6 +137,80 @@ class ProofRunTests(unittest.TestCase):
         self.assertIsNone(current.head)
         self.assertEqual(assess_receipts([receipt], current=current, max_age_hours=24)[0]["state"], "valid")
 
+    def test_missing_git_is_cli_setup_error_before_check_execution(self) -> None:
+        command = [
+            sys.executable, "-c",
+            "from pathlib import Path; Path('command-ran').touch()",
+        ]
+        (self.root / "proofrun.toml").write_text(
+            "[checks.unit]\ncommand = " + json.dumps(command) + "\n",
+            encoding="utf-8",
+        )
+        environment = dict(
+            os.environ, PATH="", PYTHONDONTWRITEBYTECODE="1",
+            PYTHONPATH=str(Path(__file__).resolve().parents[1] / "src"),
+        )
+        actions = (
+            ["run", "--name", "unit", "--", *command],
+            ["verify", "unit"], ["verify", "--json", "unit"],
+            ["status", "--require-valid", "--json", "unit"], ["report"],
+        )
+        for action in actions:
+            with self.subTest(action=action[0:2]):
+                result = subprocess.run(
+                    [sys.executable, "-B", "-m", "proofrun", *action],
+                    cwd=self.root, env=environment, capture_output=True,
+                    text=True, timeout=30,
+                )
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("cannot start Git", result.stderr)
+                self.assertIn("PATH", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertFalse((self.root / "command-ran").exists())
+        self.assertEqual(load_receipts(self.root / ".proofrun" / "receipts.jsonl"), [])
+
+    def test_git_free_commands_and_git_launch_permission_error(self) -> None:
+        store = self.root / ".proofrun" / "receipts.jsonl"
+        run_check(name="unit", command=[sys.executable, "-c", "pass"], cwd=self.root, store=store)
+        original = store.read_bytes()
+        environment = dict(
+            os.environ, PATH="", PYTHONDONTWRITEBYTECODE="1",
+            PYTHONPATH=str(Path(__file__).resolve().parents[1] / "src"),
+        )
+        actions = (
+            ["audit"], ["history", "--json"], ["--help"],
+            ["init", "--dry-run", "--", sys.executable, "-c", "pass"],
+        )
+        for action in actions:
+            with self.subTest(action=action[0]):
+                result = subprocess.run(
+                    [sys.executable, "-B", "-m", "proofrun", *action],
+                    cwd=self.root, env=environment, capture_output=True,
+                    text=True, timeout=30,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+        self.assertEqual(store.read_bytes(), original)
+        self.assertFalse((self.root / "proofrun.toml").exists())
+        errors = io.StringIO()
+        with (
+            patch("proofrun.cli.Path.cwd", return_value=self.root),
+            patch("proofrun.core.subprocess.run", side_effect=PermissionError("Git launch denied")),
+            redirect_stderr(errors),
+        ):
+            self.assertEqual(main(["status", "--require-valid", "unit"]), 2)
+        self.assertIn("cannot start Git", errors.getvalue())
+        self.assertEqual(store.read_bytes(), original)
+        # A missing verification command is not a Git/setup failure.
+        exit_code, failed = run_check(
+            name="missing-verifier", command=[str(self.root / "missing-verifier")],
+            cwd=self.root, store=store,
+        )
+        self.assertEqual(exit_code, 127)
+        self.assertEqual(failed["command_exit_code"], 127)
+        self.assertTrue(store.read_bytes().startswith(original))
+
     def test_git_state_uses_one_status_scan_for_untracked_files(self) -> None:
         tracked = self.root / "tracked.py"
         tracked.write_text("committed\n", encoding="utf-8")

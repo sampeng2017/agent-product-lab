@@ -26,6 +26,7 @@ check the diagnostic, working directory, store, and check name first.
 | Reason | What to do next |
 | --- | --- |
 | `no receipt` / `MISSING` | Check the name and store. Run the intended check; status itself does not verify. |
+| `cannot start Git` (1.8.3+) | Setup exit 2: check Git installation, PATH, and working-directory access. A failed initial Git snapshot runs no check and appends no receipt. |
 | `failed` | Read the test/command failure and `receipt.command_exit_code`. Fix it, then verify again. |
 | `repository state unavailable` (1.8.2+) | Check `git status` in the intended project. Restore Git access and verify again; an old receipt with `receipt.git.available = false` cannot prove the current code. |
 | `repository changed during check` | Inspect the receipt's mutation paths. Move intentional edits before verification. |
@@ -43,6 +44,11 @@ its status gate fails. Use the intended Git project and verify again; do not
 delete receipts or initialize a different repository to hide this reason.
 An unborn Git repository is supported; a missing first commit alone does not
 cause this error.
+
+The unavailable-context result assumes Git can start. Since 1.8.3, an OS-level
+Git launch error is setup exit 2 with a diagnostic, not a traceback. Help,
+audit, history, and initialization preview do not require Git. A missing
+verification command still records exit 127; it is not a missing-Git setup error.
 
 ## Tests passed, but the check changed files
 

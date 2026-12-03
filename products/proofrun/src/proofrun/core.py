@@ -24,6 +24,10 @@ DEFAULT_STORE = Path(".proofrun/receipts.jsonl")
 FILE_HASH_CHUNK_SIZE = 1024 * 1024
 
 
+class GitInvocationError(RuntimeError):
+    """The Git process could not be started to inspect repository state."""
+
+
 @dataclass(frozen=True)
 class GitState:
     available: bool
@@ -52,13 +56,19 @@ class _GitStatus:
 
 
 def _git(cwd: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[bytes]:
-    return subprocess.run(
-        ["git", *args],
-        cwd=cwd,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        check=check,
-    )
+    try:
+        return subprocess.run(
+            ["git", *args],
+            cwd=cwd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=check,
+        )
+    except OSError as exc:
+        raise GitInvocationError(
+            f"cannot start Git: {exc}. Check Git installation, PATH, "
+            "and working-directory access."
+        ) from exc
 
 
 def _git_status(cwd: Path) -> _GitStatus | None:

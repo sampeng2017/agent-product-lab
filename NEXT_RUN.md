@@ -90,6 +90,11 @@ The first adoption-input request is To-Sam/codex_request_26-11-19.txt. Do not
 contact anyone or treat silence as consent. Do not repeat before November 26;
 at most three attempts total, and keep unchanged pending state quiet.
 
+On December 2, resumed implementation independently of optional outreach.
+ProofRun 1.8.3 handles Git process-start errors as setup exit 2, preserving
+Git-free inspection/preview and ordinary verifier failures. Do not treat the
+pending outreach choice as a blocker for concrete in-repository improvements.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

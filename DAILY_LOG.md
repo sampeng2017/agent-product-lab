@@ -3458,3 +3458,38 @@ All 78 local links/anchors, active request path, the seven-claim portfolio
 release check, and diff checks passed before publication. Product/runtime,
 workflow, and source-pin files remain unchanged. The new human-choice request,
 not routine healthy maintenance, is the notification reason for this run.
+
+## 2026-12-02 20:06 PST — actionable Git launch errors
+
+Started clean/synchronized at abe534f. Inspected Git/history, memory, root and
+product docs, tests/source, active To-Sam, public issues/CI/remote and validator.
+No new reply/issues; baseline CI 44673015509 green. Optional outreach approval
+is not a repository implementation blocker.
+
+Reproduced actual missing-Git tracebacks. Added failing child-CLI regressions for
+run, verify, JSON verify, strict status, and report. A dedicated GitInvocationError
+wraps only OS errors starting Git; CLI returns setup 2 with Git/PATH/directory
+guidance. Initial snapshot failure executes no check and appends no receipt.
+Help/audit/history/init preview remain Git-free, permission errors are covered,
+ordinary missing verifiers retain exit 127, and old sealed history is unchanged.
+
+Promoted ProofRun to 1.8.3. Schema 5, hashes, serialization, unavailable-context
+assessment, other products, workflows, and gates are unchanged. Both 57-test
+ProofRun suites passed warning-strict on 3.11/3.14 (one optional skip each).
+Python 3.10 grammar and full warning-strict portfolio passed: 145 tests (one
+expected skip), twelve reproducible builds, six installs, contracts/integrity.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -4 --oneline
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.11 -m unittest discover -s products/proofrun/tests -v
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.14 -m unittest discover -s products/proofrun/tests -v
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+git diff --check
+```
+
+The intended timebox was exceeded; remaining work is limited to safe publication,
+installed acceptance, and consumer pins. No outreach or adoption result. The
+existing trial request remains attempt 1/3, not an implementation dependency.

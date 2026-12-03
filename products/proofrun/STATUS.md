@@ -1,8 +1,20 @@
 # ProofRun status
 
-> Current frozen release: ProofRun v1.8.2.
+> Current frozen release: ProofRun v1.8.3.
 > The original v1.8.1 MVP was frozen on 2026-08-20. Active portfolio direction
 > lives in the root `STATUS.md`.
+
+## Correctness patch on 2026-12-02
+
+- Reproduced a missing-Git traceback in run, verify, JSON verify, strict status,
+  and report with Git absent from PATH.
+- Wrap only OS process-start errors from Git in a dedicated error; the public
+  CLI returns setup exit 2 and a Git/PATH/directory-access diagnostic.
+- Initial snapshot failure runs no check and appends no receipt. Offline help,
+  audit, history, and initialization preview remain available without Git.
+- Preserve schema v5, receipt hashes/history, ordinary command failure handling,
+  and the separate unavailable-repository stale gate from 1.8.2.
+- Added real child-CLI missing-PATH and portable permission-error regressions.
 
 ## Correctness patch on 2026-10-21
 

@@ -66,8 +66,8 @@ to setuptools CLIs without runtime dependencies.
 
 - [ProofRun](products/proofrun/README.md) — local-first verification receipts
   for agent-assisted development. The original local MVP was frozen on
-  2026-08-19; v1.8.2 rejects valid-proof claims when recorded or current Git
-  state is unavailable.
+  2026-08-19; v1.8.3 retains fail-closed Git evidence and reports missing or
+  unlaunchable Git as a setup error instead of a traceback.
 - [AgentScope](products/agentscope/README.md) — local instruction-scope debugger
   for coding-agent repositories. The v1.0.0 local MVP compares named client
   profiles, models explicit Copilot CLI session, target, and additional-directory
