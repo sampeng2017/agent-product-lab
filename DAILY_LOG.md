@@ -3493,3 +3493,17 @@ git diff --check
 The intended timebox was exceeded; remaining work is limited to safe publication,
 installed acceptance, and consumer pins. No outreach or adoption result. The
 existing trial request remains attempt 1/3, not an implementation dependency.
+
+Published correction c53ef4f and installed its exact public Git revision in an
+owned Python 3.11 environment. Version/direct_url identity matched. Real installed
+CLI passed all five missing-Git setup paths without traceback, check execution,
+or receipt. Normal Git-backed verification passed; Git-free audit/history/help
+preserved receipt bytes; absent verifier stayed exit 127. Existing installed
+stale-proof replay passed valid/stale/valid and two-receipt audit. Updated only
+ProofRun pip/pipx/checkout/README pins and current section links, retaining legacy
+anchors. Other five pins are unchanged. Pip installation was live-tested;
+no new pipx-specific live execution is claimed for 1.8.3.
+
+All 78 local links/anchors, exact public consumer pin checks, seven portfolio
+release claims, and diff checks passed. Final consumer changes are documentation
+only after the complete 145-test runtime/artifact validation; no extra gate.

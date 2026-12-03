@@ -32,7 +32,7 @@ ReleaseFact v1.0.0 is the portfolio's fourth frozen local MVP.
 - Preserve Git-free help/audit/history/init preview, no check/no receipt after
   initial snapshot failure, and normal missing-verifier exit 127.
 - Updated runtime/package version, current release claims, and README/index.
-  Consumer pins await exact-source public acceptance before refresh.
+  Public-source installation passed; ProofRun consumer pins now select c53ef4f.
 
 ## Changes since the prior run
 
@@ -70,11 +70,16 @@ failed initial Git preflight does not execute the verification command.
 - Modified runtime/tests parse with Python 3.10 grammar.
 - Warning-strict portfolio passed 145 tests (one optional skip), twelve
   reproducible builds, six installs, all contracts and wheel integrity.
-- Exact public-source install, replay, and consumer pin checks follow publication.
+- Exact public c53ef4f installation passed version/source identity, all five
+  missing-Git CLI paths, no check/receipt on initial failure, normal Git-backed
+  verification, offline inspection, sealed-history preservation, and child exit 127.
+- Existing installed stale-proof replay passed; other five source pins unchanged.
+- All 78 local links/anchors, exact consumer pin checks, seven release claims,
+  and diff checks passed. No new gate or outreach action was added.
 
 ## Recommended next steps
 
-1. Complete public-source acceptance and update only ProofRun consumers.
+1. Keep ProofRun consumers aligned with its tested correction revision.
 2. Continue concrete local improvements and read genuine feedback; do not wait
    on optional outreach approval to work in this repository.
 3. Retain privacy/no-outreach boundaries and December 19 platform review.

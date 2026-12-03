@@ -59,19 +59,20 @@ to public commit `84e76faa7f837a858fe6b6efdea9da8c24856b99`, whose portfolio CI
 passed Python 3.10–3.14 when selected. Current compatibility coverage extends
 through 3.15. The full revision keeps the source selection stable as
 `main` evolves; it is not a release tag or a pin of pip's build dependencies.
-ProofRun uses the validated v1.8.2 correction revision
-`ea5d89859ffc4718e1d1b6ff1ee3b8849f8d54c3` to reject valid-proof claims when
-recorded or current Git context is unavailable.
+ProofRun uses the validated v1.8.3 correction revision
+`c53ef4f7b2788bc8accc1c561b8c8df5c78c2f79` for fail-closed Git evidence and
+actionable Git process-start setup errors.
 WheelContract instead uses the validated v1.0.6 revision
 `18a6492fd55d66f77095d95475fbb8f6789fd291` to include its assertion,
 launch-error, and schema-version type fixes.
 
 <a id="proofrun-181"></a>
+<a id="proofrun-182"></a>
 
-### ProofRun 1.8.2
+### ProofRun 1.8.3
 
 ```sh
-python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@ea5d89859ffc4718e1d1b6ff1ee3b8849f8d54c3#subdirectory=products/proofrun"
+python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@c53ef4f7b2788bc8accc1c561b8c8df5c78c2f79#subdirectory=products/proofrun"
 proofrun --help
 ```
 
@@ -80,6 +81,10 @@ For pipx, use the explicit source-replacement procedure below. Version 1.8.2
 requires available recorded and current Git snapshots for a valid status gate.
 Old unbound receipts remain readable/auditable but need fresh Git-backed
 verification; no receipt migration or deletion is required.
+Version 1.8.3 reports missing or unlaunchable Git as setup exit 2 with guidance
+instead of a traceback. Failed initial snapshot creation runs no check or
+receipt append. Help, audit, history, and initialization preview still work
+without Git. Non-Git repository context remains the separate stale-gate case.
 
 In your own Git repository, preview the detected test command before creating
 a manifest. `init` refuses to overwrite existing files by default:
@@ -239,7 +244,7 @@ entire quoted source requirement from the chosen tool's section. For example,
 choose either of these, not a same-named package from an index:
 
 ```sh
-pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@ea5d89859ffc4718e1d1b6ff1ee3b8849f8d54c3#subdirectory=products/proofrun"
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@c53ef4f7b2788bc8accc1c561b8c8df5c78c2f79#subdirectory=products/proofrun"
 proofrun --help
 ```
 
@@ -320,11 +325,11 @@ Clone the repository, select a revision, then install one product directory:
 ```sh
 git clone https://github.com/sampeng2017/agent-product-lab.git
 cd agent-product-lab
-git checkout ea5d89859ffc4718e1d1b6ff1ee3b8849f8d54c3
+git checkout c53ef4f7b2788bc8accc1c561b8c8df5c78c2f79
 python -m pip install ./products/proofrun
 ```
 
-That revision selects ProofRun 1.8.2. For WheelContract 1.0.6, select its
+That revision selects ProofRun 1.8.3. For WheelContract 1.0.6, select its
 independently tested correction revision before installing:
 
 ```sh

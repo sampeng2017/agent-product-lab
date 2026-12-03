@@ -94,6 +94,8 @@ On December 2, resumed implementation independently of optional outreach.
 ProofRun 1.8.3 handles Git process-start errors as setup exit 2, preserving
 Git-free inspection/preview and ordinary verifier failures. Do not treat the
 pending outreach choice as a blocker for concrete in-repository improvements.
+Public-source installation passed; ProofRun consumers select c53ef4f. Other
+five runtime/source selections and all receipt schema/hash contracts are unchanged.
 
 ## Required starting inspection
 

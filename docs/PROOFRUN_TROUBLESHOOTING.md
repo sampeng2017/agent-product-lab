@@ -5,7 +5,7 @@ reject a successful command if it changes Git-visible inputs, or mark an earlier
 passing result stale after an edit, commit, or age limit. Diagnose the reason
 before rerunning, changing exclusions, or changing the age policy.
 
-These commands use installed [ProofRun 1.8.2](INSTALLATION.md#proofrun-182),
+These commands use installed [ProofRun 1.8.3](INSTALLATION.md#proofrun-183),
 the default store, and a check named `unit`. Run them from the same project
 directory as verification. Substitute your check name; `init` names its default
 check `test`. For a custom store, put `--store PATH` before each subcommand.
