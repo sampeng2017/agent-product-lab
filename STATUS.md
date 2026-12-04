@@ -14,7 +14,7 @@ ReleaseFact v1.0.0 is the portfolio's fourth frozen local MVP.
 - Six maintained products; GrammarCheck remains archived.
 - AgentScope stays 1.0.0, ProofRun 1.8.3, WheelContract 1.0.6; other versions unchanged.
 - All runtime sources, source pins, schemas, workflows, and required gates unchanged.
-- Existing AgentScope example gains one opt-in launcher and five focused tests.
+- Existing AgentScope example gains one opt-in launcher and six focused tests.
   No new replay fixture, installer, shared runtime helper, or package dependency.
 - Ubuntu 24.04 / Python 3.10–3.15 baseline and December 19 review remain.
 
@@ -70,7 +70,7 @@ executable is visible and fixed before entering the temporary project.
 
 ## Validation
 
-- Five focused tests passed warning-strict on Python 3.11/3.14; both changed
+- Six focused tests passed warning-strict on Python 3.11/3.14; both changed
   example files parse with Python 3.10 grammar.
 - Empty-caller/pipx, original module, and Python 3.14 caller replays completed
   their full existing assertions. Source fixture and AgentScope runtime unchanged.

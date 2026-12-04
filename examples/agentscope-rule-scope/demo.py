@@ -60,7 +60,8 @@ def main(argv: list[str] | None = None) -> int:
             hint = (
                 "The selected AgentScope command could not run; check its installation."
                 if args.installed_command else
-                "Install AgentScope in this Python environment; see docs/INSTALLATION.md."
+                "Install AgentScope in this Python environment, or pass "
+                "--installed-command for a trusted app on PATH; see docs/INSTALLATION.md."
             )
             try:
                 prerequisite = subprocess.run(

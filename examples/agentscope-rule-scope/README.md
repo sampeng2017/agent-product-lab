@@ -68,7 +68,7 @@ Maintainers can check launcher/setup behavior from the lab root separately:
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s examples/agentscope-rule-scope -p test_demo.py -v
 ```
 
-These five focused tests do not replace installed end-to-end replay and are
+These six focused tests do not replace installed end-to-end replay and are
 not a new mandatory portfolio release gate.
 
 ## Find the missed rule

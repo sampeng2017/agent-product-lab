@@ -984,7 +984,7 @@ again, silently switching executables, or reopening frozen app behavior.
 Retention requires the full unchanged scope/JSON/policy/fingerprint sequence to
 pass from a caller unable to import AgentScope, plus default module compatibility.
 Both passed with the real pinned app; space-containing paths and 3.14 caller
-also passed. Five focused launcher/setup tests remain outside mandatory portfolio
+also passed. Six focused launcher/setup tests remain outside mandatory portfolio
 gates. No new fixture, package dependency, runtime version, or source pin change.
 This removes a concrete first-use step and does not establish outside adoption.
 

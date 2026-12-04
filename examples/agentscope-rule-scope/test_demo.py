@@ -67,5 +67,18 @@ class ReplayLauncherTests(unittest.TestCase):
                 self.assertIn("selected AgentScope command could not run", output.getvalue())
 
 
+    def test_default_setup_hint_exposes_opt_in_without_switching_launcher(self) -> None:
+        output = io.StringIO()
+        with (
+            patch.object(demo.shutil, "which") as which,
+            patch.object(demo.subprocess, "run", return_value=subprocess.CompletedProcess([], 1)) as run,
+            redirect_stderr(output),
+        ):
+            self.assertEqual(demo.main([]), 2)
+        which.assert_not_called()
+        self.assertEqual(run.call_args.args[0], [demo.sys.executable, "-B", "-m", "agentscope", "--version"])
+        self.assertIn("--installed-command", output.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

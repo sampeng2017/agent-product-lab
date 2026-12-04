@@ -3575,3 +3575,9 @@ temporary cwd change, inherited PYTHONPATH/PYTHONHOME do not leak into the app,
 default mode never silently selects the exposed command, and actual absent or
 broken-interpreter commands return setup 2. These are internal acceptance, not
 user/adoption observations. Runtime source and checked-in fixture stayed unchanged.
+
+Final error-path review found the default missing-module hint still suggested
+installing the app again. Added a pointer to the explicit installed-command
+flag, preserving default module binding/no PATH lookup. A sixth focused test
+pins that distinction; all six passed on Python 3.11/3.14. No mode selection,
+inspection, fixture, runtime, or gate changed in this small usability follow-up.
