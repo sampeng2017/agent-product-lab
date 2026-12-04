@@ -973,6 +973,21 @@ No participants were recruited or contacted and no feedback issue was posted.
 
 Reference: [GitHub native issue forms](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms).
 
+## Replay instruction scope without a duplicate app install — 2026-12-03
+
+The existing installation guide explicitly documented that non-ProofRun replays
+still required the tool module in the caller's Python. Reproduced this AgentScope
+gap with an exposed pinned pipx command and an empty caller that failed the replay.
+Selected an explicit installed-command option over documenting the workaround
+again, silently switching executables, or reopening frozen app behavior.
+
+Retention requires the full unchanged scope/JSON/policy/fingerprint sequence to
+pass from a caller unable to import AgentScope, plus default module compatibility.
+Both passed with the real pinned app; space-containing paths and 3.14 caller
+also passed. Five focused launcher/setup tests remain outside mandatory portfolio
+gates. No new fixture, package dependency, runtime version, or source pin change.
+This removes a concrete first-use step and does not establish outside adoption.
+
 ## No unavailable snapshot can establish current evidence — 2026-10-21
 
 The feedback query was empty. Rather than invent demand, reproduced a concrete

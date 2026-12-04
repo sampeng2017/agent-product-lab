@@ -1,6 +1,7 @@
 """Replay an instruction-scope correction with installed AgentScope."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -22,11 +23,33 @@ def fingerprint(root: Path) -> dict[str, str]:
     }
 
 
-def main() -> int:
+def _agentscope_launcher(installed_command: bool) -> list[str]:
+    if not installed_command:
+        return [sys.executable, "-B", "-m", "agentscope"]
+    command = shutil.which("agentscope")
+    if command is None:
+        raise ValueError("AgentScope command not found on PATH; install it or use the default Python-environment route.")
+    # Keep the caller's explicit PATH selection fixed when entering the fixture.
+    return [str(Path(command).resolve())]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--installed-command", action="store_true",
+        help="use the agentscope command on PATH instead of this Python's agentscope module",
+    )
+    args = parser.parse_args(argv)
+    try:
+        launcher = _agentscope_launcher(args.installed_command)
+    except (OSError, ValueError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    if args.installed_command:
+        print(f"Using AgentScope command: {launcher[0]}", flush=True)
     environment = dict(os.environ)
     for key in ("PYTHONPATH", "PYTHONHOME"):
         environment.pop(key, None)
-    launcher = [sys.executable, "-B", "-m", "agentscope"]
     try:
         with tempfile.TemporaryDirectory(prefix="agentscope-example-") as temporary:
             root = Path(temporary) / "project"
@@ -34,12 +57,21 @@ def main() -> int:
                 Path(__file__).resolve().parent / "project", root,
                 ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
             )
-            prerequisite = subprocess.run(
-                [*launcher, "--version"], cwd=root, env=environment,
-                capture_output=True, timeout=30,
+            hint = (
+                "The selected AgentScope command could not run; check its installation."
+                if args.installed_command else
+                "Install AgentScope in this Python environment; see docs/INSTALLATION.md."
             )
+            try:
+                prerequisite = subprocess.run(
+                    [*launcher, "--version"], cwd=root, env=environment,
+                    capture_output=True, timeout=30,
+                )
+            except (OSError, subprocess.TimeoutExpired):
+                print(hint, file=sys.stderr)
+                return 2
             if prerequisite.returncode:
-                print("Install AgentScope in this Python environment; see docs/INSTALLATION.md.", file=sys.stderr)
+                print(hint, file=sys.stderr)
                 return 2
 
             def inspect(arguments: list[str], expected: int = 0, show: bool = True):

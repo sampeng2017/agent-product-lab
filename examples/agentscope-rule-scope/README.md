@@ -18,6 +18,32 @@ files. From the lab root:
 python examples/agentscope-rule-scope/demo.py
 ```
 
+### Use a command installed by pipx
+
+If AgentScope is installed as an app outside the Python running this script,
+explicitly select its command on PATH:
+
+```sh
+python3 examples/agentscope-rule-scope/demo.py --installed-command
+```
+
+The caller needs Python 3.10+, but does not need to import AgentScope. The
+script prints the selected executable, resolves its absolute path once before
+entering the temporary project, and reuses it for every inspection. Use only
+PATH commands you trust. There is no silent fallback: without this flag, the
+original calling-Python module route stays unchanged.
+
+This works with the [pipx route](../../docs/INSTALLATION.md#install-cli-apps-with-pipx).
+A missing command fails before fixture creation; a nonzero version preflight,
+launch error, or timeout returns setup exit 2 with an installation hint.
+The scope correction, expected policy failure, JSON assertions, and read-only
+fingerprint checks are unchanged. The demo does not install or upgrade the app;
+its intentional edits stay in the temporary copy.
+Live acceptance used macOS, pipx 1.7.1, an app on Python 3.11, and callers on
+3.11/3.14; it does not establish Windows or hosted replay coverage.
+
+### Get the example files
+
 If you installed through pip and do not have a checkout:
 
 ```sh
@@ -35,6 +61,15 @@ states, and file fingerprints before and after every inspection.
 Successful replay exits 0, including the expected policy failure in its first
 stage. Missing installed AgentScope exits 2 with an installation hint. Unexpected
 results exit 1. Replays start from a fresh copy and remove it afterward.
+
+Maintainers can check launcher/setup behavior from the lab root separately:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s examples/agentscope-rule-scope -p test_demo.py -v
+```
+
+These five focused tests do not replace installed end-to-end replay and are
+not a new mandatory portfolio release gate.
 
 ## Find the missed rule
 

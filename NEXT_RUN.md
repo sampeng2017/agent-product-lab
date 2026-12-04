@@ -97,6 +97,11 @@ pending outreach choice as a blocker for concrete in-repository improvements.
 Public-source installation passed; ProofRun consumers select c53ef4f. Other
 five runtime/source selections and all receipt schema/hash contracts are unchanged.
 
+On December 3, the existing AgentScope replay gained explicit --installed-command
+selection for pipx/command-only users. Default module mode and every original
+scope/JSON/policy/fingerprint assertion remain. Empty-caller and module replays
+passed without reopening AgentScope runtime, changing pins, or adding a gate.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

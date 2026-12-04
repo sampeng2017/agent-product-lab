@@ -3507,3 +3507,71 @@ no new pipx-specific live execution is claimed for 1.8.3.
 All 78 local links/anchors, exact public consumer pin checks, seven portfolio
 release claims, and diff checks passed. Final consumer changes are documentation
 only after the complete 145-test runtime/artifact validation; no extra gate.
+
+## 2026-12-03 21:12 PST — AgentScope replay with a command-only installation
+
+Started clean/synchronized at 58efda1. Inspected memory, Git/history, README,
+status/log/handoffs, product docs/tests/source, active To-Sam, public issues/CI/
+remote, workflow/validator, and AgentScope AGENTS.md. No reply or public issue;
+baseline 47036981050 green. Full warning-strict baseline passed 145 product
+tests (one expected optional skip), twelve reproducible builds, six installs,
+release/behavior contracts, and complete wheel integrity.
+
+Selected the documented duplicate-install gap over another runtime patch:
+pipx exposes AgentScope, but its existing replay always imported the module in
+the calling Python. Reproduced with a real isolated pipx 1.7.1 install of the
+unchanged public 1.0.0 source pin: exposed --version worked, a fresh caller
+explicitly could not import agentscope, and the original replay exited setup 2.
+
+Added opt-in --installed-command to that existing replay. Capture the selected
+PATH executable as one absolute argv element before cwd changes, print it, and
+reuse it for every operation. Default caller-module mode stays unchanged with
+no silent PATH fallback. Missing selection fails before fixture creation;
+nonzero version preflight, OS launch error, and timeout return setup 2 with
+mode-specific hints. Inspection failures remain replay exit 1.
+
+Kept the existing fixture, explicit modeled profile, ignored/applied counts,
+strict target policy exit, two-target JSON coverage, temporary correction,
+and every before/after inspection fingerprint. Five manual focused tests cover
+selection, spaces, default binding, environment cleanup, and setup failures.
+They passed warning-strict on 3.11/3.14; both files parse with 3.10 grammar.
+The tests are separate from 145 product tests, not another mandatory gate.
+
+Real pipx-app replay passed from the empty 3.11 caller through a space-containing
+exposure path; original module mode and a 3.14 caller passed too. Caller need not
+import the app. Scope behavior and readonly assertions are unchanged. No real
+user app, shell PATH/startup setting, source pin, or frozen runtime changed.
+No new fixture, installer, shared helper, dependency, outreach, or adoption claim.
+Inspected AgentScope's AGENTS.md through its source CLI as contributor guidance
+requires; default modeled inspection showed that source applying to itself.
+
+Updated existing example/root/product/install entry points. WheelContract's
+module/build-backend replay requirements stay explicit. The optional outreach
+request remains attempt 1/3 and does not block repository work.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -4 --oneline
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error python3.11 -m unittest discover -s examples/agentscope-rule-scope -p test_demo.py -v
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error python3.14 -m unittest discover -s examples/agentscope-rule-scope -p test_demo.py -v
+python3 examples/agentscope-rule-scope/demo.py --installed-command
+python examples/agentscope-rule-scope/demo.py
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+git diff --check
+```
+
+Live app-manager tests used owned temporary PIPX/XDG/cache paths and explicit
+caller interpreters, not the user's installed apps. New mode is macOS evidence,
+not Windows or hosted replay evidence. Next: retain the validated command/module
+boundaries and December 19 platform review; continue demonstrated first-use work.
+
+Final warning-strict portfolio passed the same 145 product tests (one optional
+skip), twelve reproducible builds, six installs, all contracts and wheel
+integrity. All 96 checked local links/anchors, Python 3.10 grammar, and diffs
+passed. Additional live cases confirmed relative PATH selection survives the
+temporary cwd change, inherited PYTHONPATH/PYTHONHOME do not leak into the app,
+default mode never silently selects the exposed command, and actual absent or
+broken-interpreter commands return setup 2. These are internal acceptance, not
+user/adoption observations. Runtime source and checked-in fixture stayed unchanged.

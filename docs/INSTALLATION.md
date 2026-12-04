@@ -291,8 +291,11 @@ WheelContract still installs that target with `--no-deps`.
 
 Python-driven replay scripts use their calling interpreter's modules by default.
 The [ProofRun stale-proof replay](../examples/proofrun-stale-proof/README.md#use-a-command-installed-by-pipx)
-also offers `--installed-command`, so it can use the exposed app without importing
-it into the caller's Python. Other replays retain the activated-environment route;
+and [AgentScope rule-scope replay](../examples/agentscope-rule-scope/README.md#use-a-command-installed-by-pipx)
+offer `--installed-command`, so they can use an exposed app without importing
+it into the caller's Python. The WheelContract replay still needs its calling
+Python environment and build backend; exposing its app alone is not enough.
+For other module-driven scripts,
 merely exposing a command does not make `python -m TOOL` importable elsewhere.
 
 ### Inspect, replace, or remove an app

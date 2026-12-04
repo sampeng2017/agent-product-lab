@@ -2,86 +2,89 @@
 
 ## Current direction
 
-Continue independently verifiable repository work; outreach approval is separate.
-ProofRun 1.8.3 fixes a reproduced first-use traceback when Git cannot be started,
-returning an actionable setup error without running the check after failed
-initial preflight. No outreach or adoption claim is made.
+Remove duplicate-install friction from the existing AgentScope instruction-scope
+replay. An explicit installed-command mode uses an already-exposed CLI while
+leaving the default caller-module route and all original scope checks intact.
+This is onboarding functionality, not a frozen runtime feature or adoption claim.
 
 ## Product shape
 
 ReleaseFact v1.0.0 is the portfolio's fourth frozen local MVP.
 
 - Six maintained products; GrammarCheck remains archived.
-- ProofRun advances to 1.8.3 for a concrete CLI correctness/usability defect.
-- Other five runtimes, schemas, dependencies, and source selections unchanged.
-- Receipt schema v5, hashes, audit/history, gates, and Ubuntu 24.04 baseline stay.
-- Platform review remains due December 19 or an earlier trigger.
+- AgentScope stays 1.0.0, ProofRun 1.8.3, WheelContract 1.0.6; other versions unchanged.
+- All runtime sources, source pins, schemas, workflows, and required gates unchanged.
+- Existing AgentScope example gains one opt-in launcher and five focused tests.
+  No new replay fixture, installer, shared runtime helper, or package dependency.
+- Ubuntu 24.04 / Python 3.10–3.15 baseline and December 19 review remain.
 
-## Work today (2026-12-02, started 20:06 PST)
+## Work today (2026-12-03, started 21:12 PST)
 
-- Started clean/synchronized at abe534f. Inspected memory, Git/history,
-  README/status/log/handoff, selected product docs/tests/source, active To-Sam,
-  public feedback/CI/remote, and the workflow/validator.
-- No Sam reply or public issue submissions; baseline CI 44673015509 green.
-- Following Sam's blocked-status question, stopped treating the unanswered
-  optional trial request as an implementation blocker. No outreach consent.
-- Reproduced a real missing-PATH Git traceback in run, verify, JSON verify,
-  strict status, and report. Added failing real-child CLI regressions first.
-- Wrap only Git process-start OS errors in GitInvocationError. CLI main catches
-  that specific class and returns setup exit 2 with Git/PATH/directory guidance.
-- Preserve Git-free help/audit/history/init preview, no check/no receipt after
-  initial snapshot failure, and normal missing-verifier exit 127.
-- Updated runtime/package version, current release claims, and README/index.
-  Public-source installation passed; ProofRun consumer pins now select c53ef4f.
+- Started clean/synchronized at 58efda1. Inspected Git/history, memory, root and
+  product docs/handoffs, implementation/tests, active To-Sam, workflow/validator,
+  public feedback/CI/remote, and AgentScope contributor instructions.
+- No new reply or public issues; baseline CI 47036981050 green. Pending outreach
+  remains separate from implementation authority; no contact or retry occurred.
+- Full warning-strict baseline passed 145 tests (one optional skip), twelve
+  reproducible builds, six installs, all contracts and wheel integrity.
+- Reproduced the documented gap: exposed pinned AgentScope 1.0.0 worked, but
+  the replay returned setup 2 from an empty caller Python despite that command.
+- Added explicit --installed-command: resolve the trusted PATH selection once
+  before changing cwd, print it, and reuse absolute shell-free argv. No fallback.
+- Missing selection fails before fixture creation. Version-preflight nonzero,
+  launch error, or timeout returns setup 2; unexpected replay outcomes stay 1.
+- Preserve the modeled profile, ignored/applied JSON assertions, two-target
+  coverage, expected policy exit, correction, and every inspection fingerprint.
+- Updated example/root/product/install entry points without changing app pins.
 
 ## Changes since the prior run
 
-The prior update completed platform maintenance and asked about one voluntary
-trial. That request still concerns outreach only; local improvements do not
-depend on its answer. This run implements a reproduced onboarding error fix.
+The prior run repaired missing-Git diagnostics. This run removes a documented
+first-use limitation for an existing command-only installation, rather than
+reopening runtime behavior or adding another example for symmetry.
 
 ## External-user value
 
-Users get an actionable missing/unlaunchable-Git setup error instead of a Python
-traceback. They can still inspect existing receipt history/audit offline, and a
-failed initial Git preflight does not execute the verification command.
+Pipx/command-only users can replay a missed instruction rule and its correction
+without installing the same app into a second Python environment. The selected
+executable is visible and fixed before entering the temporary project.
 
 ## Known issues
 
-- Git launch failure (setup 2) is distinct from Git reporting unavailable
-  repository context (stale strict gate 1). No automatic installation or Git init.
-- A later Git failure after a command ran does not undo command side effects.
-- Receipt/authentication/ignored/transient mutation and platform limits remain.
-- No actual outside trial, demand result, outreach, or issue posting occurred.
-- To-Sam request remains attempt 1/3; silence is not consent or a code blocker.
-- Intended timebox was exceeded; finish publication safely rather than adding work.
+- Live new-mode evidence is macOS, pipx 1.7.1, Python 3.11 app, and callers
+  3.11/3.14. It does not establish Windows or hosted command-only replay coverage.
+- Caller needs Python 3.10+ and current example files; explicit mode trusts the
+  user's PATH selection. AgentScope still models only its documented profiles.
+- Focused replay tests are separate from the 145 product tests and are not
+  automatically claimed as part of root portfolio CI.
+- WheelContract's replay still needs its invoking environment/build backend.
+- No outside participants, demand data, outreach, issue posting, or new consent.
 
 ## Decisions
 
-- Keep exception handling narrow to Git process-start failures, not all errors.
-- Preserve receipt bytes/schema and ordinary command failure semantics.
-- Do not add another gate or feature merely because feedback is absent.
-- Treat outreach approval and in-repository implementation as separate authority.
+- Prefer explicit opt-in over a silent global fallback or duplicate installation.
+- Reuse the existing fixture and assertions; retain only if a caller unable to
+  import AgentScope passes the full replay and default mode still works.
+- Keep package/runtime freeze boundaries, readonly inspection, and policy scope.
+- Outreach approval is not an implementation blocker; keep privacy/retry limits.
 
 ## Validation
 
-- Missing-Git regression failed before correction.
-- All 57 ProofRun tests passed on Python 3.11/3.14 (one optional skip each).
-- Modified runtime/tests parse with Python 3.10 grammar.
-- Warning-strict portfolio passed 145 tests (one optional skip), twelve
-  reproducible builds, six installs, all contracts and wheel integrity.
-- Exact public c53ef4f installation passed version/source identity, all five
-  missing-Git CLI paths, no check/receipt on initial failure, normal Git-backed
-  verification, offline inspection, sealed-history preservation, and child exit 127.
-- Existing installed stale-proof replay passed; other five source pins unchanged.
-- All 78 local links/anchors, exact consumer pin checks, seven release claims,
-  and diff checks passed. No new gate or outreach action was added.
+- Five focused tests passed warning-strict on Python 3.11/3.14; both changed
+  example files parse with Python 3.10 grammar.
+- Empty-caller/pipx, original module, and Python 3.14 caller replays completed
+  their full existing assertions. Source fixture and AgentScope runtime unchanged.
+- Baseline and final warning-strict portfolio passed 145 tests (one expected
+  optional skip), twelve reproducible builds, six installs, all contracts and
+  wheel integrity. All 96 checked local links/anchors and diff checks passed.
+- Additional live acceptance passed a relative PATH entry from a different
+  caller cwd, inherited import/runtime-variable cleanup, default no-fallback,
+  and real missing-command/missing-interpreter setup exit 2.
 
 ## Recommended next steps
 
-1. Keep ProofRun consumers aligned with its tested correction revision.
-2. Continue concrete local improvements and read genuine feedback; do not wait
-   on optional outreach approval to work in this repository.
-3. Retain privacy/no-outreach boundaries and December 19 platform review.
+1. Continue removing demonstrated first-use friction without runtime expansion.
+2. Keep command/module and checker/project/target dependency boundaries explicit.
+3. Read genuine feedback; retain outreach limits and December 19 platform review.
 
-No human input is required for repository implementation.
+No human input is required for this delivery.

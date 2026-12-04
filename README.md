@@ -52,6 +52,7 @@ and recover without hiding source changes or deleting evidence.
 [Debug a missed instruction rule](examples/agentscope-rule-scope/README.md)
 with installed AgentScope: identify an ignored `applyTo` pattern, correct its
 scope, and confirm coverage of API and web targets in a temporary fixture.
+Its explicit `--installed-command` mode also works with pipx/command-only installs.
 
 [Catch a missing installed command](examples/wheelcontract-entry-point/README.md)
 with WheelContract: source tests pass, a real wheel lacks its console command,
