@@ -10,7 +10,7 @@ metadata is corrected. No assertion is weakened to make the result pass.
 
 ## Replay the example
 
-[Install WheelContract](../../docs/INSTALLATION.md#wheelcontract-105) in a
+[Install WheelContract](../../docs/INSTALLATION.md#wheelcontract-106) in a
 Python 3.10+ environment and keep it active. This example builds a setuptools
 project, so also install its declared build backend into that environment:
 
@@ -28,6 +28,38 @@ From a current lab checkout:
 ```sh
 python examples/wheelcontract-entry-point/demo.py
 ```
+
+### Use a checker installed by pipx
+
+If WheelContract is exposed on PATH but not importable in the Python running
+the replay, use the explicit installed-command route:
+
+```sh
+python examples/wheelcontract-entry-point/demo.py --installed-command
+```
+
+Use the same caller environment in which you installed `setuptools>=77` above;
+it also needs pip. The caller does **not** need the WheelContract module. The
+selected checker app does **not** need setuptools or another source-build backend
+for this route. Do not inject the example backend into that app just for this replay.
+
+This mode builds each sample wheel with the calling Python, then passes that
+exact artifact to the installed checker with `--wheel`. Broken and corrected
+builds use separate fresh output directories, and each must contain exactly
+one regular wheel file. The caller's [pip wheel](https://pip.pypa.io/en/stable/cli/pip_wheel/)
+uses `--no-index --no-deps --no-build-isolation`: the backend must already be
+installed, and the replay does not provision it or resolve target dependencies.
+Source tests still run in the caller; installed behavior stays isolated.
+
+The trusted PATH selection is resolved once before entering the temporary
+project and printed. Default module/source-build mode remains unchanged, with
+no silent fallback. Missing selection, unusable checker, or missing caller
+prerequisites return setup 2; unexpected build/replay outcomes return 1.
+The same source tests, two missing-command diagnoses, metadata-only fix, and
+unchanged contract must all pass. Local live evidence is macOS / Python 3.11 /
+pipx 1.7.1, not Windows or a hosted replay claim.
+
+### Get the example files
 
 Pip-only users can obtain the example files while keeping their environment
 active:
@@ -47,6 +79,15 @@ Successful replay exits 0, including its expected installed-command failure.
 Missing WheelContract or a suitable backend exits 2 with an installation hint.
 Unexpected results exit 1. The fixture is intentionally broken at the start;
 do not publish it as your own package.
+
+Maintainers can run eight focused launcher/prerequisite/artifact-selection tests
+from the lab root, separately from installed end-to-end replay:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s examples/wheelcontract-entry-point -p test_demo.py -v
+```
+
+These tests do not add a mandatory portfolio release gate.
 
 ## Why source tests pass
 

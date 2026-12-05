@@ -22,6 +22,9 @@ also explains source-build prerequisites inside the checker's app environment.
 [Replay the missing-command release example](../../examples/wheelcontract-entry-point/README.md)
 to see passing source tests, a wheel without its console entry point, and a
 metadata correction that makes the same installed-behavior contract pass.
+Its `--installed-command` replay mode can use a pipx checker without a backend
+in that app: the caller supplies pip/setuptools, builds the sample wheels, and
+hands them to the checker. The caller does not need the WheelContract module.
 
 [Add the check to GitHub Actions](../../docs/WHEEL_RELEASE_CI.md) with a
 copyable workflow that builds one wheel and checks that exact artifact. The

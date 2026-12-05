@@ -2,89 +2,90 @@
 
 ## Current direction
 
-Remove duplicate-install friction from the existing AgentScope instruction-scope
-replay. An explicit installed-command mode uses an already-exposed CLI while
-leaving the default caller-module route and all original scope checks intact.
-This is onboarding functionality, not a frozen runtime feature or adoption claim.
+Separate caller build tools from a command-only checker in the existing
+WheelContract replay. New explicit installed-command mode builds sample wheels
+with the caller and hands exact artifacts to the exposed checker. No duplicate
+checker module or checker-side backend injection is needed for that route.
 
 ## Product shape
 
 ReleaseFact v1.0.0 is the portfolio's fourth frozen local MVP.
 
 - Six maintained products; GrammarCheck remains archived.
-- AgentScope stays 1.0.0, ProofRun 1.8.3, WheelContract 1.0.6; other versions unchanged.
-- All runtime sources, source pins, schemas, workflows, and required gates unchanged.
-- Existing AgentScope example gains one opt-in launcher and six focused tests.
-  No new replay fixture, installer, shared runtime helper, or package dependency.
-- Ubuntu 24.04 / Python 3.10–3.15 baseline and December 19 review remain.
+- WheelContract stays 1.0.6, ProofRun 1.8.3, AgentScope 1.0.0; no version changes.
+- All product runtime sources, pins, schemas, workflows, and gates unchanged.
+- Existing WheelContract example gains an opt-in prebuilt-wheel handoff and
+  eight focused tests. No new fixture, installer, or package dependency.
+- Ubuntu 24.04 / Python 3.10–3.15 and December 19 platform review remain.
 
-## Work today (2026-12-03, started 21:12 PST)
+## Work today (2026-12-04, started 20:02 PST)
 
-- Started clean/synchronized at 58efda1. Inspected Git/history, memory, root and
-  product docs/handoffs, implementation/tests, active To-Sam, workflow/validator,
-  public feedback/CI/remote, and AgentScope contributor instructions.
-- No new reply or public issues; baseline CI 47036981050 green. Pending outreach
-  remains separate from implementation authority; no contact or retry occurred.
-- Full warning-strict baseline passed 145 tests (one optional skip), twelve
-  reproducible builds, six installs, all contracts and wheel integrity.
-- Reproduced the documented gap: exposed pinned AgentScope 1.0.0 worked, but
-  the replay returned setup 2 from an empty caller Python despite that command.
-- Added explicit --installed-command: resolve the trusted PATH selection once
-  before changing cwd, print it, and reuse absolute shell-free argv. No fallback.
-- Missing selection fails before fixture creation. Version-preflight nonzero,
-  launch error, or timeout returns setup 2; unexpected replay outcomes stay 1.
-- Preserve the modeled profile, ignored/applied JSON assertions, two-target
-  coverage, expected policy exit, correction, and every inspection fingerprint.
-- Updated example/root/product/install entry points without changing app pins.
+- Started clean/synchronized at f5e1f42. Inspected Git/history, memory, root and
+  product docs/handoffs, implementation/tests, To-Sam, workflow/validator,
+  public issues/CI/remote. No new reply or issues; baseline 47273885903 green.
+- Baseline warning-strict portfolio passed 145 tests (one optional skip),
+  twelve reproducible builds, six installs, all contracts and wheel integrity.
+- Reproduced the existing module-only replay returning setup 2 even though
+  pinned WheelContract worked on PATH and the caller had the sample backend.
+- Added explicit --installed-command. Resolve PATH once before cwd changes;
+  caller Python runs pip wheel offline/no-deps/no-build-isolation into separate
+  fresh broken/corrected directories, requiring exactly one wheel each.
+- Pass that exact wheel with --wheel to the selected checker, which therefore
+  needs no source backend. Source tests still use the caller; case processes
+  stay isolated. Keep the contract and metadata-only correction unchanged.
+- Preserve default module/source-build mode, setup exits/hints and no silent
+  fallback. Check missing selection, caller backend/pip, and version preflight.
+- Updated example/root/product/install guidance. Generic checker source builds
+  still require a backend in the checker; this replay's handoff is distinct.
 
 ## Changes since the prior run
 
-The prior run repaired missing-Git diagnostics. This run removes a documented
-first-use limitation for an existing command-only installation, rather than
-reopening runtime behavior or adding another example for symmetry.
+The AgentScope replay now accepts command-only installs. WheelContract has a
+different boundary: it also builds artifacts. This run removes duplicate checker
+installation while keeping the caller responsible for building and the app
+responsible only for isolated installed behavior.
 
 ## External-user value
 
-Pipx/command-only users can replay a missed instruction rule and its correction
-without installing the same app into a second Python environment. The selected
-executable is visible and fixed before entering the temporary project.
+A pipx checker can demonstrate the real packaging failure without importing it
+into the build Python or adding setuptools to its private app. Broken and fixed
+artifacts are built independently and checked under the same unchanged contract.
 
 ## Known issues
 
-- Live new-mode evidence is macOS, pipx 1.7.1, Python 3.11 app, and callers
-  3.11/3.14. It does not establish Windows or hosted command-only replay coverage.
-- Caller needs Python 3.10+ and current example files; explicit mode trusts the
-  user's PATH selection. AgentScope still models only its documented profiles.
-- Focused replay tests are separate from the 145 product tests and are not
-  automatically claimed as part of root portfolio CI.
-- WheelContract's replay still needs its invoking environment/build backend.
-- No outside participants, demand data, outreach, issue posting, or new consent.
+- Caller still needs Python 3.10+, pip, and setuptools>=77 for this sample.
+- Live acceptance is macOS / Python 3.11 / pipx 1.7.1. Focused tests also ran on
+  3.14; no Windows or hosted replay coverage is inferred.
+- Explicit mode trusts PATH. General project source builds still need the
+  checker backend; target dependencies remain unresolved and separate.
+- Eight focused tests are manual example coverage, separate from 145 product
+  tests and existing root CI. No new mandatory release gate.
+- No outside users, feedback, outreach, issue posting, or demand claim.
 
 ## Decisions
 
-- Prefer explicit opt-in over a silent global fallback or duplicate installation.
-- Reuse the existing fixture and assertions; retain only if a caller unable to
-  import AgentScope passes the full replay and default mode still works.
-- Keep package/runtime freeze boundaries, readonly inspection, and policy scope.
-- Outreach approval is not an implementation blocker; keep privacy/retry limits.
+- Build in owned temporary copies, never the user checkout or app environment.
+- Use the existing prebuilt-wheel interface rather than reopen frozen runtime
+  dependency resolution or inject tools into the app behind the user's back.
+- Reject zero/multiple outputs; keep fresh phase directories to avoid stale wheels.
+- Outreach approval is unrelated to repository implementation; maintain its limits.
 
 ## Validation
 
-- Six focused tests passed warning-strict on Python 3.11/3.14; both changed
-  example files parse with Python 3.10 grammar.
-- Empty-caller/pipx, original module, and Python 3.14 caller replays completed
-  their full existing assertions. Source fixture and AgentScope runtime unchanged.
-- Baseline and final warning-strict portfolio passed 145 tests (one expected
-  optional skip), twelve reproducible builds, six installs, all contracts and
-  wheel integrity. All 96 checked local links/anchors and diff checks passed.
-- Additional live acceptance passed a relative PATH entry from a different
-  caller cwd, inherited import/runtime-variable cleanup, default no-fallback,
-  and real missing-command/missing-interpreter setup exit 2.
+- Eight focused tests passed warning-strict on Python 3.11/3.14; 3.10 grammar passed.
+- Actual pinned pipx checker had no setuptools; a separate caller had no
+  wheelcontract module. Complete replay passed with spaces in output paths,
+  two broken-wheel diagnoses and two fixed-wheel passes, unchanged contract.
+- Original module/source-build mode also passed in its own provisioned caller.
+- Final warning-strict portfolio passed 145 product tests (one expected optional
+  skip), twelve reproducible builds, six installs, all contracts and integrity.
+  All 97 checked local links/anchors and diff checks passed. Source fixture,
+  contract and runtime stayed unchanged.
 
 ## Recommended next steps
 
-1. Continue removing demonstrated first-use friction without runtime expansion.
-2. Keep command/module and checker/project/target dependency boundaries explicit.
-3. Read genuine feedback; retain outreach limits and December 19 platform review.
+1. Continue demonstrated onboarding work without expanding frozen dependencies.
+2. Preserve caller/checker/target boundaries and exact-artifact handoff.
+3. Read genuine feedback; keep outreach limits and December 19 platform review.
 
-No human input is required for this delivery.
+No human input is required for repository implementation.

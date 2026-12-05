@@ -57,6 +57,8 @@ Its explicit `--installed-command` mode also works with pipx/command-only instal
 [Catch a missing installed command](examples/wheelcontract-entry-point/README.md)
 with WheelContract: source tests pass, a real wheel lacks its console command,
 and correcting package metadata makes the unchanged release contract pass.
+Its optional installed-command route builds sample wheels in the caller and
+hands them to an exposed checker, without duplicating the checker installation.
 
 [Add an installed-wheel check to your CI](docs/WHEEL_RELEASE_CI.md) using a
 copyable GitHub Actions starter. It checks the artifact your build produced,

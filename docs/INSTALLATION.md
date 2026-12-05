@@ -293,9 +293,11 @@ Python-driven replay scripts use their calling interpreter's modules by default.
 The [ProofRun stale-proof replay](../examples/proofrun-stale-proof/README.md#use-a-command-installed-by-pipx)
 and [AgentScope rule-scope replay](../examples/agentscope-rule-scope/README.md#use-a-command-installed-by-pipx)
 offer `--installed-command`, so they can use an exposed app without importing
-it into the caller's Python. The WheelContract replay still needs its calling
-Python environment and build backend; exposing its app alone is not enough.
-For other module-driven scripts,
+it into the caller's Python. The [WheelContract replay](../examples/wheelcontract-entry-point/README.md#use-a-checker-installed-by-pipx)
+also offers that flag, but keeps pip/setuptools in the caller: it builds sample
+wheels there and hands them to the checker with `--wheel`. That replay route
+does not need a backend in the app; general source builds still need the checker
+backend described above. For other module-driven scripts,
 merely exposing a command does not make `python -m TOOL` importable elsewhere.
 
 ### Inspect, replace, or remove an app

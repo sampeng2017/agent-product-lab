@@ -3581,3 +3581,72 @@ installing the app again. Added a pointer to the explicit installed-command
 flag, preserving default module binding/no PATH lookup. A sixth focused test
 pins that distinction; all six passed on Python 3.11/3.14. No mode selection,
 inspection, fixture, runtime, or gate changed in this small usability follow-up.
+
+## 2026-12-04 20:02 PST — caller builds, installed checker checks
+
+Started clean/synchronized at f5e1f42. Inspected Git/history, memory, root/product
+docs, tests/implementation, To-Sam, workflow/validator and public issues/CI/remote.
+No reply or public issue; baseline 47273885903 green. Full warning-strict baseline
+passed 145 tests (one optional skip), twelve reproducible builds, six installs,
+all release/behavior contracts and complete wheel integrity.
+
+Reproduced the remaining first-use limitation: a caller with setuptools>=77
+and no wheelcontract module returned setup 2 even with the pinned checker on
+PATH. Unlike the other replays, this example also builds source artifacts.
+Selected caller-side prebuild plus existing --wheel handoff, not automatic
+dependency injection, a duplicate checker install, or frozen runtime expansion.
+
+Added explicit --installed-command to the existing replay. Capture the trusted
+PATH executable once before cwd changes. Build broken and corrected samples
+with caller Python/pip using --no-index --no-deps --no-build-isolation in two
+fresh output directories, require exactly one wheel per phase, and pass the
+exact artifact to the exposed checker. Keep source tests caller-owned, installed
+cases isolated, the manifest unchanged, and only the copied project.scripts
+metadata corrected. No new fixture, app backend, dependency resolver, or gate.
+
+Caller backend/pip and command selection preflight return setup 2; version
+preflight handles nonzero/launch errors/timeouts. Default module mode and its
+source-build behavior are unchanged, without silent fallback. The default hint
+points users to the explicit option. Eight focused stdlib tests passed on
+3.11/3.14; modified replay/tests parse with Python 3.10 grammar. They are separate
+from the 145 product tests, not new mandatory portfolio coverage.
+
+Actual pipx 1.7.1 / Python 3.11 checker at public pin 18a6492 had no setuptools.
+A separate caller with backend 78.1.0 could not import wheelcontract before or
+after the complete explicit replay. Source tests passed, exact broken wheel
+failed both cases, metadata-only correction produced a separate wheel that
+passed both unchanged cases. Space-containing temporary/build/command paths
+passed. Both environments retained their dependency separation. Original module
+mode also passed in another provisioned caller. Only internal acceptance, not
+an outside user or adoption claim. One initial harness attempt shared a caller
+being provisioned concurrently; repeated with a separate untouched caller passed.
+
+Updated existing example/root/product/install entry points and handoffs. General
+WheelContract source building still needs the backend in its invoking checker;
+this explicit replay mode instead supplies prebuilt artifacts. All runtime
+sources, schemas, versions, pins, workflows, fixtures and contract remain unchanged.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -3 --oneline
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error python3.11 -m unittest discover -s examples/wheelcontract-entry-point -p test_demo.py -v
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error python3.14 -m unittest discover -s examples/wheelcontract-entry-point -p test_demo.py -v
+python examples/wheelcontract-entry-point/demo.py --installed-command
+python examples/wheelcontract-entry-point/demo.py
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+git diff --check
+```
+
+Live app-manager/caller environments used owned temporary PIPX/XDG/cache paths,
+not the user's apps or startup configuration. No ensurepath, outreach, participant,
+or new permission. Next: preserve caller/checker/target boundaries and the
+December 19 review; continue concrete first-use improvements independently.
+
+Reference: [pip wheel build/prerequisite options](https://pip.pypa.io/en/stable/cli/pip_wheel/).
+
+Final warning-strict portfolio passed the same 145 product tests (one expected
+optional skip), twelve reproducible builds, six installs, release/behavior
+contracts and complete wheel integrity. All 97 checked local links/anchors and
+diff checks passed. Eight focused tests remain separate from product CI coverage.

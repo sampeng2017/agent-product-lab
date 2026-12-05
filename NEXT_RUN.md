@@ -102,6 +102,13 @@ selection for pipx/command-only users. Default module mode and every original
 scope/JSON/policy/fingerprint assertion remain. Empty-caller and module replays
 passed without reopening AgentScope runtime, changing pins, or adding a gate.
 
+On December 4, WheelContract's existing replay gained --installed-command with
+caller-side sample builds and exact prebuilt-wheel handoff. The caller needs
+pip/setuptools but not WheelContract; the exposed checker needs no source backend
+for this route. Default module/source-build mode, original contract and both
+failure/pass assertions remain. Do not confuse this with generic checker-side
+source builds or target dependency resolution; no product runtime/pin changed.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`
