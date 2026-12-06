@@ -103,6 +103,10 @@ Git ignores do not exclude already-tracked files; see the
 [Git ignore rules](https://git-scm.com/docs/gitignore). ProofRun does not detect
 ignored-file mutations or transient edits restored before the check finishes.
 
+For builds that leave Git-ignored files, use the
+[build-residue recipe](BUILD_RESIDUE.md) to inspect those side effects separately.
+ProofRun's evidence boundary remains Git-visible inputs.
+
 ## A report or JSON export made proof stale
 
 Creating `proofrun-report.md` in the project root adds a Git-visible input

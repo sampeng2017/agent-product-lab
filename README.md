@@ -65,6 +65,10 @@ copyable GitHub Actions starter. It checks the artifact your build produced,
 fails on missing commands, and does not publish anything. The starter is scoped
 to setuptools CLIs without runtime dependencies.
 
+[Find ignored build residue](docs/BUILD_RESIDUE.md) with ResidueCheck in your
+own project. A successful wheel build can leave metadata even when Git status
+is clean; keep intentional artifacts outside the scan and inspect what changed.
+
 ## Portfolio
 
 - [ProofRun](products/proofrun/README.md) — local-first verification receipts

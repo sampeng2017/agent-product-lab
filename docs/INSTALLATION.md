@@ -216,6 +216,10 @@ residuecheck --root . --exclude .venv -- python -c "print('checked')"
 A command that creates output will return exit 1 and name the residue. Exclude
 dependency trees explicitly if the default scan bounds are too small.
 
+For an actual build, [measure ignored build residue](BUILD_RESIDUE.md) while
+keeping the intended wheel, pip cache, and log outside the inspected tree.
+The guide preserves the checker exit and separates it from the build's exit.
+
 ### WheelFact 1.0.3
 
 ```sh

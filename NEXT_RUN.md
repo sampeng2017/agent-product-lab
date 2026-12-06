@@ -109,6 +109,13 @@ for this route. Default module/source-build mode, original contract and both
 failure/pass assertions remain. Do not confuse this with generic checker-side
 source builds or target dependency resolution; no product runtime/pin changed.
 
+On December 5, docs/BUILD_RESIDUE.md added a tested own-project build recipe.
+Keep intentional wheel/cache/log output outside the scan; Git ignores are not
+ResidueCheck exclusions. Fresh ignored build residue returned 1 despite a
+successful build/clean Git status; stable repeat returned 0, and replaced ignored
+metadata was MODIFIED. Exact Markdown shell preserves status under set -eu.
+No new fixture/gate/runtime/pin. Caller build requirements remain caller-owned.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

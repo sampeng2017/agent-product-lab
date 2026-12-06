@@ -3650,3 +3650,80 @@ Final warning-strict portfolio passed the same 145 product tests (one expected
 optional skip), twelve reproducible builds, six installs, release/behavior
 contracts and complete wheel integrity. All 97 checked local links/anchors and
 diff checks passed. Eight focused tests remain separate from product CI coverage.
+
+## 2026-12-05 19:58 PST — inspect actual ignored build residue
+
+Started clean/synchronized at 57eff7c. Inspected Git/history, memory,
+README/STATUS/DAILY_LOG/NEXT_RUN, product docs/handoffs, implementation/tests,
+active To-Sam, opportunities, workflow/validator, public issues/CI/remote/license.
+No new Sam reply or public issue; optional outreach request remains attempt 1/3
+and does not block implementation. GitHub reports public/MIT and successful
+baseline 47477614459. No messages, issues, outreach, or recruitment sent.
+
+Warning-strict full baseline passed 145 product tests (one expected optional
+pytest skip), twelve byte-reproducible wheel builds, six isolated installs,
+release/behavior contracts, and complete wheel integrity.
+
+Selected a concrete own-project ResidueCheck recipe over another disposable
+replay or internal gate. The existing quick start did not show how to place
+intentional build outputs/logs outside the scan or preserve the checker exit.
+Abandonment gate: do not retain unless a real local setuptools build exposes
+ignored metadata through the unchanged public checker and the exact shell works.
+
+Installed ResidueCheck 1.0.0 from public 84e76faa7f837a858fe6b6efdea9da8c24856b99
+in an owned temporary environment; verified installed direct_url.json commit.
+Reused the existing release-demo sample only in temporary Git repositories with
+build/ and *.egg-info/ ignored. A successful real pip wheel command produced
+six CREATED files while git status --porcelain was empty. Stable repeat returned
+0; replacing stale ignored PKG-INFO reported one MODIFIED file, still clean in
+Git. Intended wheel output stayed outside the root. Separate checks confirmed
+command exit 7 maps to wrapper 1 with its original code in the report, preflight
+entry bound returns 2 without running its marker command, and clean no-op is 0.
+These six acceptance groups passed; no frozen runtime defect was asserted.
+
+Added docs/BUILD_RESIDUE.md with caller backend requirements, external
+wheel/cache/log paths, POSIX exit capture, diagnostic table, literal exclusions,
+bounds, no rollback and boundary-only limits. Directly linked root README,
+installation guide and product README, plus ProofRun's ignored-file recovery
+boundary. Updated STATUS/NEXT_RUN/opportunity record.
+No new persistent fixture, test gate, dependency, schema, version, source pin,
+or workflow. All six product runtimes and previous examples remain unchanged.
+
+Extracted the actual Markdown sh blocks and executed them under /bin/sh with
+set -eu, exposed checker-only PATH, a separate caller Python, and paths containing
+spaces. Fresh/repeat/modified builds preserved exits 1/0/1, diagnostic Git rule
+matched, and combined logs/cache/wheels stayed outside the measured root. An
+initial harness postcondition mistakenly included macOS's unrelated temporary
+xcrun_db file; corrected it to inspect the exact printed output paths and reran
+all three groups successfully. Product/recipe behavior did not change for that.
+Local evidence is macOS/Python 3.11/setuptools 78.1.0 only, not Windows, arbitrary
+backends, hosted recipe execution, outside use, or retention.
+
+Inspection and validation commands:
+
+```sh
+git status --short --branch
+git log -4 --oneline
+gh run list --repo sampeng2017/agent-product-lab --limit 2 --json databaseId,headSha,status,conclusion,url
+gh issue list --repo sampeng2017/agent-product-lab --limit 10
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=products/releasefact/src python3.11 -B -m releasefact releasefact.toml
+git diff --check
+```
+
+Runnable adopter command and exact shell are in docs/BUILD_RESIDUE.md. The build
+command is python -B -m pip wheel --no-index --no-deps --no-build-isolation
+--wheel-dir EXTERNAL_OUTPUT ., wrapped with residuecheck --root . --exclude .venv
+and its preserved exit. Manual acceptance scripts/environments are temporary,
+not new mandatory coverage. Next: genuine first-use friction/feedback and the
+December 19 platform checkpoint; keep outreach permission independent.
+
+Final review also clarified a comparison limit in the guide and product README:
+regular files compare bytes/permission bits, links compare targets/permission
+bits. Timestamp-only and directory-only changes are not residue reports, although
+directories count for bounds. Installed acceptance confirmed clean after an
+mtime change plus empty-directory creation, and MODIFIED after a file permission
+change. A separate post-command bound test returned 2 and retained its generated
+file, as the diagnostic table states. The caller Python had setuptools 78.1.0
+and no residuecheck module. All 57 checked local links/anchors across seven
+current entry points/handoffs, ten release claims and diff checks passed.

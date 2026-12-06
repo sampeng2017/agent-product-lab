@@ -17,6 +17,10 @@ exits 1. Invalid input, an unavailable command, or a scan that exceeds a bound
 exits 2. Every completed check reports entry and hashed-byte scope for both
 snapshots. Command output remains live; ResidueCheck bounds only its own report.
 
+[Inspect a real wheel build](../../docs/BUILD_RESIDUE.md) with the intended wheel
+and log outside the scan root. The guide explains ignored metadata, repeat
+builds, literal exclusions, and how to distinguish residue from a failed build.
+
 ## Safety and scope
 
 - `.git` is always excluded. Additional `--exclude PATH` values are literal
@@ -24,6 +28,9 @@ snapshots. Command output remains live; ResidueCheck bounds only its own report.
 - Defaults cap traversal at 10,000 entries, each regular file at 16 MiB, total
   hashed content per snapshot at 256 MiB, and displayed changes at 100.
 - Directory symlinks are fingerprinted as links and never followed.
+- Regular-file fingerprints include contents and permission bits; symlink
+  fingerprints include targets and permission bits. Timestamp-only and
+  directory-only changes are not reported; directories count toward entry bounds.
 - File contents are streamed into SHA-256 fingerprints and never retained.
 - The preflight snapshot completes before the command starts. A post-command
   bound failure is reported as an inspection error; the command's own changes

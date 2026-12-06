@@ -1002,3 +1002,23 @@ through fresh Git-backed verification. Keep original schema/hashes, informationa
 status, command recording, and unborn repositories. Reuse existing unit and
 portfolio coverage rather than add a gate. Refresh only ProofRun's consumer pin
 after exact-source public acceptance. This is correctness, not outside adoption.
+
+## Inspect a real build without confusing intended output — 2026-12-05
+
+Compared more command-only replay work, another internal release gate, and a
+usable own-project build-residue recipe. The prior replay gap is closed and no
+new correctness defect or feedback was found. ResidueCheck's short quick start
+still required adopters to invent the output/log placement and exit handling.
+
+Selected docs/BUILD_RESIDUE.md with direct links from existing entry points.
+Abandon if a real setuptools build with the public checker cannot expose ignored
+metadata while keeping intended artifacts outside the scan, or if the recipe
+needs runtime expansion. Six installed acceptance groups and three exact-shell
+build runs passed, including changed pre-existing ignored metadata and stable
+repeat behavior. Git status stayed clean while ignored metadata changed.
+
+Git's --ignored can list ignored paths but does not provide this command-boundary
+content comparison. Retain that narrow difference without a cleanup feature,
+new replay fixture, broad runner, or mandatory gate. Upstream pip documents
+in-place backend artifacts and caller-owned build requirements; links are in
+the guide. This is internal usability evidence, not an outside-user trial.
