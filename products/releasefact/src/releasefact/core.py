@@ -60,8 +60,9 @@ def load_contract(path: Path) -> Contract:
 
     _require_table(data, "contract")
     _reject_unknown(data, {"schema_version", "canonical", "claim"}, "contract")
-    if data.get("schema_version") != 1:
-        raise ContractError("schema_version must be 1")
+    schema_version = data.get("schema_version")
+    if type(schema_version) is not int or schema_version != 1:
+        raise ContractError("schema_version must be the integer 1")
 
     root = manifest_path.parent
     canonical = _require_table(data.get("canonical"), "[canonical]")

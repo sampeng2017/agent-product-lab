@@ -1,6 +1,6 @@
 # ReleaseFact
 
-ReleaseFact v1.0.0 is a dependency-free, read-only local MVP for Python
+ReleaseFact v1.0.1 is a dependency-free, read-only local MVP for Python
 maintainers who repeat a current release version across package code, installed
 behavior contracts, and documentation. It checks those explicit claims against
 one canonical string in a TOML file and reports every drift in one run.
@@ -17,6 +17,12 @@ to install this package alone. Create a contract for your project using the
 example below, then run `releasefact releasefact.toml` from your project.
 
 ## Contract
+
+`schema_version` must be the integer `1`. Starting in 1.0.1, boolean `true`,
+float `1.0` (including `1e0`), string `"1"`, and missing or unsupported versions
+are setup errors (exit 2) before canonical/claim inspection. Use
+`schema_version = 1`; schema v1, version-string comparisons and drift exits
+are unchanged.
 
 ```toml
 schema_version = 1
@@ -87,7 +93,7 @@ and reusable. That met the bounded experiment's retention threshold.
 
 ## Release boundary
 
-The v1.0.0 command, schema v1 contract, deterministic diagnostics, and exit
+The original v1.0.0 command, schema v1 contract, deterministic diagnostics, and exit
 codes 0/1/2 are frozen. A disposable seven-claim version-bump rehearsal guided
 every update and caught one initially missed documentation claim; the unchanged
 contract then passed. The wheel contents, metadata, installed command, source

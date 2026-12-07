@@ -1022,3 +1022,13 @@ content comparison. Retain that narrow difference without a cleanup feature,
 new replay fixture, broad runner, or mandatory gate. Upstream pip documents
 in-place backend artifacts and caller-owned build requirements; links are in
 the guide. This is internal usability evidence, not an outside-user trial.
+
+## Reject malformed protocol declarations before a green audit — 2026-12-06
+
+Reproduced both WheelFact and ReleaseFact producing successful results for
+boolean true or float 1.0 schema versions. This carries stronger correctness
+evidence than another onboarding guide. Require integer 1 before downstream
+inspection, with regressions that fail old code and test stdlib/fallback paths.
+Keep schema v1 and existing matching/drift/integrity behavior. Do not coerce
+values, add a schema framework, or expand the fallback parser. Exact-source
+installation must pass before refreshing only these two consumer pins.

@@ -2,11 +2,16 @@
 
 ## Product shape
 
-WheelFact v1.0.3 is a frozen local MVP. It reads one existing wheel, verifies
+WheelFact v1.0.4 is a frozen local MVP. It reads one existing wheel, verifies
 its complete `RECORD`, and checks exact scalar metadata, console scripts, and
 non-`.dist-info` payload members against one strict TOML contract.
 
 ## Release evidence
+
+- The v1.0.4 correction rejects non-integer schema versions before wheel
+  inspection. Native true/1.0 and fallback 1.0 previously produced successful
+  audits. Regressions exercise both parsers and require no artifact inspection
+  for invalid declarations. Schema v1 and integrity verification remain intact.
 
 - The v1.0.1 maintenance release accepts the standard core-metadata
   `License-Expression` header produced by PEP 639 packaging metadata while
@@ -55,8 +60,7 @@ non-`.dist-info` payload members against one strict TOML contract.
 
 ## Decision
 
-Freeze v1.0.3. The demonstrated integrity blind spot justified a narrow
-artifact-validation correction and portfolio-wide reuse without changing
-schema v1, the exact-contract CLI, or exit semantics. Keep exact schema v1 and
-exits 0/1/2 stable; reopen only for another concrete correctness or safety
-defect.
+Freeze v1.0.4. The reproduced schema-type acceptance justified a narrow
+contract-validation correction. Preserve the schema-v1 exact-contract CLI,
+independent integrity API, and exits 0/1/2. Reopen only for another reproduced
+correctness or safety defect.

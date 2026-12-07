@@ -1,4 +1,4 @@
-# WheelFact 1.0.3
+# WheelFact 1.0.4
 
 WheelFact is a dependency-free, read-only CLI that checks one existing Python
 wheel against an exact TOML contract. It compares distribution metadata,
@@ -36,6 +36,11 @@ tool.
 
 ## Contract
 
+`schema_version` must be the integer `1`. Starting in 1.0.4, boolean `true`,
+float `1.0` (including `1e0`), string `"1"`, and missing or unsupported versions
+are setup errors (exit 2) before wheel inspection. Use `schema_version = 1`;
+the schema-v1 contract, metadata comparisons and integrity API are unchanged.
+
 ```toml
 schema_version = 1
 
@@ -65,7 +70,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m wheelfact --help
 ```
 
-Version 1.0.3 is the frozen local MVP. Real contracts for ResidueCheck and
+Version 1.0.4 is the frozen local MVP. Real contracts for ResidueCheck and
 AgentScope exercise the same schema across two independent wheels, while the
 contract-independent library hook protects all six portfolio artifacts. Its
 exact CLI contract, integrity validation, diagnostics, bounds, and exit 0/1/2

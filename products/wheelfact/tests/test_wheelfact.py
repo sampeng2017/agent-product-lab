@@ -272,6 +272,28 @@ class WheelFactTests(unittest.TestCase):
         with self.assertRaisesRegex(ContractError, "exactly one .dist-info"):
             check_wheel(ambiguous, load_contract(contract))
 
+    def test_schema_version_requires_integer_one_before_artifact_inspection(self) -> None:
+        parsers = [("fallback", None)]
+        if wheelfact.core.tomllib is not None:
+            parsers.insert(0, ("stdlib", wheelfact.core.tomllib))
+        declarations = ("true", "false", "1.0", "1e0", '"1"', "0", "2", "-1", "[1]", None)
+        for parser_name, parser in parsers:
+            for declaration in declarations:
+                with self.subTest(parser=parser_name, schema_version=declaration):
+                    contract = self.write_contract()
+                    original = contract.read_text(encoding="utf-8")
+                    replacement = "" if declaration is None else f"schema_version = {declaration}\n"
+                    contract.write_text(original.replace("schema_version = 1\n", replacement, 1), encoding="utf-8")
+                    with (
+                        patch.object(wheelfact.core, "tomllib", parser),
+                        patch("wheelfact.cli.check_wheel", return_value=()) as inspect,
+                    ):
+                        code, stdout, stderr = self.run_cli(contract, self.root / "unread.whl")
+                    self.assertEqual(code, 2)
+                    self.assertEqual(stdout, "")
+                    self.assertIn("wheelfact: error:", stderr)
+                    inspect.assert_not_called()
+
     def test_contract_is_strict_and_rejects_unsafe_or_duplicate_members(self) -> None:
         contract = self.write_contract()
         original = contract.read_text(encoding="utf-8")

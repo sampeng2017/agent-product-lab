@@ -95,16 +95,18 @@ is clean; keep intentional artifacts outside the scan and inspect what changed.
   not boolean or float lookalikes. Checked-in contracts cover AgentScope and
   WheelContract itself; the schema remains frozen since 2026-09-15.
 - [ReleaseFact](products/releasefact/README.md) — explicit current release-
-  version consistency. The v1.0.0 local MVP was frozen on 2026-09-17.
+  version consistency. The current maintenance release is v1.0.1.
+  The local MVP was frozen on 2026-09-17; 1.0.1 rejects non-integer schema versions.
 - [ResidueCheck](products/residuecheck/README.md) — bounded before/after
   filesystem residue checks around one command. The v1.0.0 local MVP reports
   created, modified, and removed files even when Git ignores them, with explicit
   before/after scan scope. It was frozen on 2026-09-19.
 - [WheelFact](products/wheelfact/README.md) — exact contracts for existing Python
   wheel metadata, console entry points, and payload members. The local MVP was
-  frozen on 2026-09-21; v1.0.3 verifies complete `RECORD` hashes, membership,
+  frozen on 2026-09-21; v1.0.4 verifies complete `RECORD` hashes, membership,
   and declared sizes for every portfolio wheel while preserving exact contracts
-  for the two artifacts that need stable fact expectations.
+  for the two artifacts that need stable fact expectations. It also rejects
+  non-integer schema versions before inspecting the wheel.
 - [GrammarCheck](products/grammarcheck/README.md) — archived v0.1.0 experiment
   in bounded older-grammar checks. The 2026-09-23 rehearsal found that a small
   direct AST loop gave equivalent diagnostics and Ruff gave richer ones, so it

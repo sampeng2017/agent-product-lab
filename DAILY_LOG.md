@@ -3727,3 +3727,71 @@ change. A separate post-command bound test returned 2 and retained its generated
 file, as the diagnostic table states. The caller Python had setuptools 78.1.0
 and no residuecheck module. All 57 checked local links/anchors across seven
 current entry points/handoffs, ten release claims and diff checks passed.
+
+## 2026-12-06 19:58 PST — preserve schema types in release checks
+
+Started clean/synchronized at 4401efd. Inspected Git/history, memory, root README,
+STATUS/DAILY_LOG/NEXT_RUN, product docs/handoffs, implementations/tests, active
+To-Sam, opportunity record, workflow/validator and public GitHub surface. Latest
+47606638271 green; public/MIT; no issue or new Sam reply. Optional outreach
+attempt 1/3 remains independent; no contact, issue posting or permission request.
+Warning-strict baseline passed 145 product tests (one optional pytest skip),
+twelve reproducible builds, six installs, all contracts and integrity checks.
+
+Compared more onboarding documentation with actual contract correctness.
+Reproduced WheelFact 1.0.3 accepting schema_version=true and 1.0 while reporting
+7/7 matched facts against a valid fixture wheel. ReleaseFact 1.0.0 independently
+accepted the same declarations and reported 2/2 matched claims. Forced fallback
+accepted 1.0 in both tools. Python equality was collapsing protocol types.
+This is malformed-configuration acceptance, not incorrect metadata comparison
+or an artifact-authenticity defect. TOML distinguishes integers, floats and
+booleans: https://toml.io/en/v1.0.0 .
+
+Selected exact integer-v1 validation in the two affected loaders. Abandon scope
+expansion if existing v1 behavior, mismatch/drift exits or integrity API changes.
+Added one regression method to each existing suite first. Each old suite failed
+five subcases: stdlib true/1.0/1e0 and fallback 1.0/1e0. Require setup exit 2,
+empty stdout and no downstream artifact/claim inspection for invalid schema.
+No assertion relies only on an implementation detail: it pins the rejected
+protocol and prevents a false-green result or unnecessary input inspection.
+
+Runtime now requires type(schema_version) is int and value == 1 with an
+integer-1 diagnostic. Versioned WheelFact 1.0.4 and ReleaseFact 1.0.1. Focused
+10+6 tests pass warning-strict on Python 3.11 and 3.14, including forced fallback
+and existing valid-contract, metadata mismatch, drift and integrity behavior.
+Fallback syntax remains intentionally restricted; lowercase booleans already
+fail parsing there, while floats now also fail the shared post-parse guard.
+
+Updated current product/root/index/handoff versions. Root ReleaseFact claim
+still has seven selectors but now records current maintenance version separately
+from the original MVP freeze date. No historical release date or log rewritten.
+Schema v1, standard comparison behavior, other four runtime versions, independent
+integrity API, fixtures, dependency set, workflows and mandatory gates stay.
+Previously tested public installation pins remain until exact new-source
+installation succeeds; update only the two corrected consumers afterward.
+
+Inspection/run commands:
+
+```sh
+git status --short --branch
+git log -4 --oneline
+gh run list --repo sampeng2017/agent-product-lab --limit 2 --json databaseId,headSha,status,conclusion,url
+gh issue list --repo sampeng2017/agent-product-lab --limit 10
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/wheelfact/src python3.11 -B -m unittest discover -s products/wheelfact/tests -v
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/releasefact/src python3.11 -B -m unittest discover -s products/releasefact/tests -v
+```
+
+Repeat the focused commands with python3.14 for the second interpreter. For
+adopters: wheelfact CONTRACT WHEEL and releasefact CONTRACT. Use the integer
+schema_version = 1; wrong-type declarations must fail as setup 2. Public install
+acceptance/pin refresh and final CI are recorded below when complete. Next:
+continue concrete correctness/first-use work without broad schema engines or
+unapproved outreach; preserve December 19 review.
+
+Full post-change warning-strict portfolio passed 147 product tests (one expected
+optional skip), twelve byte-reproducible builds, six installed commands, all
+release/behavior contracts, and complete integrity for all six wheels. Modified
+runtime/test files parse with Python 3.10 grammar. Diff checks passed. Publish
+this validated source, then verify exact public installations before changing
+consumer pins; no test failure is being bypassed.

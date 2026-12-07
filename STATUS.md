@@ -2,92 +2,86 @@
 
 ## Current direction
 
-Make ResidueCheck useful on an adopter's actual build. A copyable own-project
-recipe keeps intentional wheel/cache/log output outside the scan and separates
-successful-build residue from command failure.
+Reject malformed schema declarations before a release check can report success.
+WheelFact 1.0.4 and ReleaseFact 1.0.1 require integer schema_version = 1, rather
+than treating boolean true or floating 1.0 as the same protocol declaration.
 
 ## Product shape
 
-ReleaseFact v1.0.0 is the portfolio's fourth frozen local MVP.
+ReleaseFact v1.0.1 is the portfolio's fourth frozen local MVP.
 
 - Six maintained products; GrammarCheck remains archived.
-- ResidueCheck stays 1.0.0, WheelContract 1.0.6, ProofRun 1.8.3, AgentScope 1.0.0.
-- All runtime sources, schemas, pins, workflows, and gates unchanged.
-- Existing command-only replays and exact-artifact handoff remain available.
+- WheelFact 1.0.4 and ReleaseFact 1.0.1 are narrow correctness releases.
+- ProofRun 1.8.3, WheelContract 1.0.6, AgentScope 1.0.0, ResidueCheck 1.0.0 stay.
+- Both affected contracts retain schema v1 and exits 0/1/2. No new dependency,
+  fixture, workflow, or release gate. Existing suites include the regressions.
 - Ubuntu 24.04 / Python 3.10–3.15 and December 19 platform review remain.
 
-## Work today (2026-12-05, started 19:58 PST)
+## Work today (2026-12-06, started 19:58 PST)
 
-- Started clean/synchronized at 57eff7c. Inspected Git/history, memory,
-  root/product docs, implementation/tests, To-Sam, workflow/validator and public
-  issues/CI/remote. No new reply or issues; baseline 47477614459 green. GitHub
-  detects the public repository's MIT license.
-- Warning-strict baseline passed 145 product tests (one expected optional skip),
-  twelve reproducible builds, six installs, all contracts and wheel integrity.
-- Reproduced a local setuptools build passing while Git status stayed empty
-  and six ignored files were created. A stable repeat was clean; rebuilding
-  stale ignored PKG-INFO reported one modification.
-- Added docs/BUILD_RESIDUE.md: caller-owned build requirements, output outside
-  the scan, wrapper status capture under set -e, residue versus command failure,
-  literal exclusions, scan bounds and boundary-only observations.
-- Linked the recipe from root/install/ResidueCheck entry points. No lab checkout
-  is required to use it on an existing package.
+- Started clean/synchronized at 4401efd. Inspected Git/history, memory,
+  root/product docs, implementation/tests, To-Sam, opportunities, workflow and
+  validator plus public GitHub issues/CI/license. Baseline 47606638271 green,
+  public/MIT, no new issue or Sam reply; outreach remains optional, attempt 1/3.
+- Full warning-strict baseline passed 145 product tests (one optional skip),
+  twelve reproducible builds, six installs, release/behavior contracts/integrity.
+- Reproduced both CLIs accepting schema_version=true and 1.0 and reporting
+  clean results. Forced Python 3.10 fallback also accepted 1.0.
+- Added regressions first: each suite failed five subcases on the old runtime.
+  Check invalid declarations return 2, empty stdout, and no artifact/claim check.
+- Require type(value) is int and value == 1. Focused 10 WheelFact and 6
+  ReleaseFact tests passed warning-strict on Python 3.11 and 3.14, including
+  forced fallback. Existing valid-contract, mismatch, integrity and drift tests pass.
+- Updated runtime/package versions and current product/root claims. Root release
+  claim now names the current maintenance version separately from the original
+  MVP freeze date. Existing selectors/count remain; no historical dates rewritten.
 
 ## Changes since the prior run
 
-The prior run removed duplicate checker installation from WheelContract's
-replay. This run supplies an own-project ResidueCheck workflow rather than
-another replay or release gate. No runtime or source pin changed.
+The prior run documented an own-project build-residue workflow. This run fixes
+two reproduced false-green configuration cases in frozen release checkers.
+Schema selection is type-sensitive; ordinary metadata/version comparisons stay.
 
 ## External-user value
 
-Maintainers can identify the exact ignored files a successful build leaves or
-changes without confusing intended wheel/log output with source-tree residue.
-The guide explains what to inspect next and how to preserve the checker result.
+A generated or edited contract with the wrong schema type now fails clearly as
+invalid configuration instead of appearing to pass a release audit. Correct the
+line to schema_version = 1 and rerun; valid existing contracts need no migration.
 
 ## Known issues
 
-- Recipe acceptance is macOS / Python 3.11 / setuptools 78.1.0. No Windows,
-  arbitrary-backend, or hosted-recipe coverage is inferred.
-- Caller must provide pip and the project's declared backend; checker
-  installation does not provision build requirements.
-- The scan observes its bounded root at command boundaries. It does not detect
-  restored transient writes, clean old files, or roll back a command.
-- Timestamp-only and directory-only changes are not reported. File contents,
-  permission bits, and link state form the comparison, rather than every write.
-- No new mandatory gate or persistent fixture. Live recipe checks are separate
-  from the 145 product tests and existing root CI.
-- No outside users, feedback, outreach, issue posting, or demand claim.
+- Python 3.10 uses each tool's existing restricted TOML fallback. The fix does
+  not expand its supported syntax; lowercase booleans already fail its parser.
+- This enforces declaration type, not a signature, artifact authenticity, or
+  broad TOML/schema validation service. Existing scope/bounds remain.
+- Public install pins remain on their previously tested revisions until the
+  new public source is available and exact-source installation passes this run.
+- No outside feedback, adoption, outreach, or retention is claimed.
 
 ## Decisions
 
-- Reuse the existing sample only in owned temporary acceptance copies. Do not
-  add a replay framework or require adopters to clone the lab.
-- Keep outputs and exclusions explicit. Do not hide metadata or clean user
-  files to obtain a green result; a measured build can intentionally leave files.
-- Preserve the public 1.0.0 pin and runtime; documentation fixes the first-use gap.
-- Optional outreach approval is unrelated to repository implementation.
+- Fix the two independently reproduced loader defects together; do not add a
+  shared framework, coerce values, or silently repair user declarations.
+- Keep the integrity-only API and normal version strings independent of schema
+  validation. Use existing tests/validator instead of creating another gate.
+- Publish source only after validation, then test that exact source before
+  updating installation guidance. Other four products keep their current pins.
 
 ## Validation
 
-- Seven public-pin installed groups passed: fresh build, stable repeat, modified
-  ignored metadata, command exit 7, preflight bound, clean no-op, and post-command
-  scan bound with command effects preserved.
-- Boundary probes confirmed timestamp/empty-directory changes stay clean and a
-  regular-file permission change is reported. Public guide/reference state it.
-- Exact Markdown shell blocks passed fresh/repeat/modified builds under /bin/sh
-  with set -eu and paths containing spaces. Wheel/cache/log output remained
-  outside the root; ignored-path diagnostics matched the Git rule.
-- Full baseline passed as above. All 57 checked local links/anchors across seven
-  entry points/handoffs, ten release claims, and diff checks passed. Caller
-  Python had setuptools 78.1.0 and no residuecheck module. Fixture, runtime,
-  contract, validator, and workflows remain intact.
+- Full post-change warning-strict portfolio passed 147 product tests (one
+  optional skip), twelve reproducible builds, six installs, all release/behavior
+  contracts and complete wheel integrity. Exact public-source acceptance follows
+  source publication before consumer pin updates.
+- Native/fallback regressions cover true/false, floats, scientific notation,
+  quoted strings, unsupported integers, arrays and missing declarations.
 
 ## Recommended next steps
 
-1. Select the next change from actual first-use failures rather than add examples
-   merely to cover every tool.
-2. Preserve caller/checker/target boundaries and explicit inspection scope.
-3. Read genuine feedback; keep outreach limits and December 19 platform review.
+1. Use concrete defects or first-use feedback to choose work; preserve the
+   type-sensitive schema boundary in future loader changes.
+2. Keep artifact integrity, metadata comparison, release drift and configuration
+   errors distinct. No user file rewriting or broad feature expansion.
+3. Preserve optional outreach limits and the December 19 platform checkpoint.
 
 No human input is required for repository implementation.

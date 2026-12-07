@@ -43,6 +43,30 @@ class ReleaseFactTests(unittest.TestCase):
         )
         return manifest
 
+    def test_schema_version_requires_integer_one_before_claim_inspection(self) -> None:
+        parsers = [("fallback", None)]
+        if releasefact.core.tomllib is not None:
+            parsers.insert(0, ("stdlib", releasefact.core.tomllib))
+        declarations = ("true", "false", "1.0", "1e0", '"1"', "0", "2", "-1", "[1]", None)
+        for parser_name, parser in parsers:
+            for declaration in declarations:
+                with self.subTest(parser=parser_name, schema_version=declaration):
+                    manifest = self.write_project()
+                    original = manifest.read_text(encoding="utf-8")
+                    replacement = "" if declaration is None else f"schema_version = {declaration}\n"
+                    manifest.write_text(original.replace("schema_version = 1\n", replacement, 1), encoding="utf-8")
+                    stdout, stderr = io.StringIO(), io.StringIO()
+                    with (
+                        patch.object(releasefact.core, "tomllib", parser),
+                        patch("releasefact.cli.check_contract", return_value=("1.2.3", ())) as inspect,
+                        redirect_stdout(stdout), redirect_stderr(stderr),
+                    ):
+                        code = main([str(manifest)])
+                    self.assertEqual(code, 2)
+                    self.assertEqual(stdout.getvalue(), "")
+                    self.assertIn("releasefact: error:", stderr.getvalue())
+                    inspect.assert_not_called()
+
     def test_matching_claims_pass_in_declaration_order(self) -> None:
         manifest = self.write_project()
 

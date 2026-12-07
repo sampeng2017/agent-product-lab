@@ -1,8 +1,8 @@
 # Next run: assess concrete user friction on the stable CI baseline
 
 GrammarCheck remains archived. The six maintained products are frozen.
-ReleaseFact v1.0.0 is now frozen as the fourth local MVP.
-WheelFact v1.0.3 now provides contract-independent integrity coverage for all
+ReleaseFact v1.0.1 is now frozen as the fourth local MVP.
+WheelFact v1.0.4 now provides contract-independent integrity coverage for all
 six built wheels while retaining exact contracts for ResidueCheck and
 AgentScope.
 ReleaseFact now checks local runtime and frozen product-document version claims
@@ -115,6 +115,15 @@ ResidueCheck exclusions. Fresh ignored build residue returned 1 despite a
 successful build/clean Git status; stable repeat returned 0, and replaced ignored
 metadata was MODIFIED. Exact Markdown shell preserves status under set -eu.
 No new fixture/gate/runtime/pin. Caller build requirements remain caller-owned.
+
+On December 6, reproduced false-green schema declarations in both WheelFact
+and ReleaseFact. WheelFact 1.0.4 and ReleaseFact 1.0.1 require actual integer 1
+before artifact/canonical/claim inspection; booleans/floats are setup exit 2.
+Schema v1, normal version strings, drift/mismatch semantics, integrity-only API,
+and fallback syntax remain. Both regressions failed old code and pass native/
+fallback paths. Update only these products' install pins after exact public
+source acceptance. Root release claim now separates maintenance version from
+original MVP freeze date; seven claims remain.
 
 ## Required starting inspection
 

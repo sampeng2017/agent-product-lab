@@ -2,11 +2,20 @@
 
 ## Product shape
 
-ReleaseFact v1.0.0 is a frozen local MVP.
+ReleaseFact v1.0.1 is a frozen local MVP.
 
 It reads one canonical string from a dotted key in TOML, evaluates named exact
 one-line `{version}` templates in explicit files, and reports every actual value
 that differs. It is dependency-free, deterministic, and read-only.
+
+## Maintenance correction — 2026-12-06
+
+Reproduced schema_version=true and 1.0 producing a clean release check because
+Python equated those values with integer 1. Version 1.0.1 requires the actual
+integer before canonical/claim inspection and returns setup exit 2 otherwise.
+Regression coverage exercises native/fallback parsers and confirms no claim
+inspection for invalid declarations. Valid schema v1, string comparisons,
+declaration order and exits 0/1/2 remain; no file is modified by the checker.
 
 ## Completed on 2026-09-17
 

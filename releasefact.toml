@@ -22,7 +22,7 @@ template = "ReleaseFact v{version} is a frozen local MVP."
 [[claim]]
 name = "portfolio readme"
 file = "README.md"
-template = "  version consistency. The v{version} local MVP was frozen on 2026-09-17."
+template = "  version consistency. The current maintenance release is v{version}."
 
 [[claim]]
 name = "portfolio status"

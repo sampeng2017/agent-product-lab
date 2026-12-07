@@ -58,8 +58,9 @@ def load_contract(path: Path) -> Contract:
         raise ContractError(f"cannot parse {path}: {exc}") from exc
     root = _require_table(data, "contract")
     _reject_unknown(root, {"schema_version", "wheel"}, "contract")
-    if root.get("schema_version") != 1:
-        raise ContractError("schema_version must be 1")
+    schema_version = root.get("schema_version")
+    if type(schema_version) is not int or schema_version != 1:
+        raise ContractError("schema_version must be the integer 1")
     wheel = _require_table(root.get("wheel"), "[wheel]")
     _reject_unknown(
         wheel,

@@ -4,11 +4,11 @@
 - `agentscope/` — completed AgentScope v1.0.0 instruction-scope debugger.
 - `wheelcontract/` — completed WheelContract v1.0.6 installed-artifact behavior
   contract local MVP.
-- `releasefact/` — completed ReleaseFact v1.0.0 read-only release-version
+- `releasefact/` — completed ReleaseFact v1.0.1 read-only release-version
   consistency local MVP.
 - `residuecheck/` — completed ResidueCheck v1.0.0 bounded command-residue local
   MVP.
-- `wheelfact/` — completed WheelFact v1.0.3 exact wheel-structure and `RECORD`
+- `wheelfact/` — completed WheelFact v1.0.4 exact wheel-structure and `RECORD`
   integrity contract local MVP; its tested integrity core also checks every
   portfolio wheel without duplicate exact contracts.
 - `grammarcheck/` — archived GrammarCheck v0.1.0 target-grammar experiment;
