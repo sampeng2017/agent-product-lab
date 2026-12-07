@@ -121,8 +121,10 @@ and ReleaseFact. WheelFact 1.0.4 and ReleaseFact 1.0.1 require actual integer 1
 before artifact/canonical/claim inspection; booleans/floats are setup exit 2.
 Schema v1, normal version strings, drift/mismatch semantics, integrity-only API,
 and fallback syntax remain. Both regressions failed old code and pass native/
-fallback paths. Update only these products' install pins after exact public
-source acceptance. Root release claim now separates maintenance version from
+fallback paths. Exact public-source pipx acceptance passed for both; their pins
+select cac20b3b6741a2bf20bd79e942910671ca0fac93. Other four pins stay. Source CI
+47746762065 passed all six Python jobs. Root release claim separates the
+maintenance version from
 original MVP freeze date; seven claims remain.
 
 ## Required starting inspection

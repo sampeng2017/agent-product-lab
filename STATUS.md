@@ -54,8 +54,8 @@ line to schema_version = 1 and rerun; valid existing contracts need no migration
   not expand its supported syntax; lowercase booleans already fail its parser.
 - This enforces declaration type, not a signature, artifact authenticity, or
   broad TOML/schema validation service. Existing scope/bounds remain.
-- Public install pins remain on their previously tested revisions until the
-  new public source is available and exact-source installation passes this run.
+- Corrected-tool installation and checkout guidance select tested source
+  cac20b3b6741a2bf20bd79e942910671ca0fac93. Other four pins remain unchanged.
 - No outside feedback, adoption, outreach, or retention is claimed.
 
 ## Decisions
@@ -71,10 +71,17 @@ line to schema_version = 1 and rerun; valid existing contracts need no migration
 
 - Full post-change warning-strict portfolio passed 147 product tests (one
   optional skip), twelve reproducible builds, six installs, all release/behavior
-  contracts and complete wheel integrity. Exact public-source acceptance follows
-  source publication before consumer pin updates.
+  contracts and complete wheel integrity. Exact public-source acceptance passed
+  after publication and before consumer pin updates, as detailed below.
 - Native/fallback regressions cover true/false, floats, scientific notation,
   quoted strings, unsupported integers, arrays and missing declarations.
+- Exact public-source pipx installs passed on macOS/Python 3.11/pipx 1.7.1.
+  Each CLI passed valid/mismatch/restored contracts and nine invalid-schema
+  cases with absent inputs; installed metadata confirmed the source commit.
+  WheelFact's independent integrity API passed and the checked wheel stayed intact.
+- Source CI 47746762065 passed Python 3.10–3.15. All 51 checked local links and
+  anchors, thirteen release claims, source-pin preservation, and diff checks pass.
+- No Windows or hosted app-manager acceptance is inferred from local installs.
 
 ## Recommended next steps
 

@@ -3795,3 +3795,34 @@ release/behavior contracts, and complete integrity for all six wheels. Modified
 runtime/test files parse with Python 3.10 grammar. Diff checks passed. Publish
 this validated source, then verify exact public installations before changing
 consumer pins; no test failure is being bypassed.
+
+Published correction source cac20b3b6741a2bf20bd79e942910671ca0fac93 after that
+validation. Its hosted CI 47746762065 passed Python 3.10–3.15. Installed both
+requirements from that exact public commit with pipx 1.7.1/Python 3.11 in owned
+temporary PIPX/XDG/cache/bin/man paths, without startup/PATH configuration changes.
+Installed direct_url.json for each product confirmed the exact source commit.
+
+Installed WheelFact 1.0.4 checked a real ResidueCheck wheel built from a temporary
+source copy. Installed ReleaseFact 1.0.1 checked a temporary two-claim release
+project. Both passed valid/restored contracts, returned 1 for ordinary mismatch
+or drift, and returned setup 2 with empty stdout plus the integer-1 diagnostic
+for nine invalid declarations (true, false, 1.0, 1e0, quoted 1, 0, 2, array,
+missing). Deliberately absent wheel/canonical inputs still produced schema
+diagnostics, verifying early rejection in actual CLIs. Integrity-only API passed;
+checked wheel hash stayed unchanged. Exposed app/project/output paths contained
+spaces. This is local internal acceptance, not an external-user trial or Windows
+or hosted pipx coverage.
+
+After successful exact-source acceptance, refreshed only ReleaseFact/WheelFact
+install and checkout pins, preserved old section anchors, and updated product
+links. Other four pins remain unchanged. All 51 checked local links/anchors
+across seven entry points, thirteen current release claims and diff checks pass.
+The original MVP date remains historical; current maintenance version now has
+its own root selector. No new mandatory gate or dependency was introduced.
+
+Public-source acceptance installation commands (with disposable PIPX paths):
+
+```sh
+pipx install --python python3.11 "wheelfact @ git+https://github.com/sampeng2017/agent-product-lab.git@cac20b3b6741a2bf20bd79e942910671ca0fac93#subdirectory=products/wheelfact"
+pipx install --python python3.11 "releasefact @ git+https://github.com/sampeng2017/agent-product-lab.git@cac20b3b6741a2bf20bd79e942910671ca0fac93#subdirectory=products/releasefact"
+```

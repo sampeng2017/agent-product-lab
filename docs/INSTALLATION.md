@@ -54,7 +54,7 @@ are measuring, or ignore/exclude it in your project as appropriate.
 | Find files a command creates, modifies, or removes, including ignored files | [ResidueCheck](../products/residuecheck/README.md) | `residuecheck` |
 | Check an existing wheel's metadata, exact payload, and internal integrity | [WheelFact](../products/wheelfact/README.md) | `wheelfact` |
 
-Run only the install command for the tool you choose. Four tools pin source
+Run only the install command for the tool you choose. Two tools pin source
 to public commit `84e76faa7f837a858fe6b6efdea9da8c24856b99`, whose portfolio CI
 passed Python 3.10–3.14 when selected. Current compatibility coverage extends
 through 3.15. The full revision keeps the source selection stable as
@@ -65,6 +65,9 @@ actionable Git process-start setup errors.
 WheelContract instead uses the validated v1.0.6 revision
 `18a6492fd55d66f77095d95475fbb8f6789fd291` to include its assertion,
 launch-error, and schema-version type fixes.
+ReleaseFact 1.0.1 and WheelFact 1.0.4 use the tested correction revision
+`cac20b3b6741a2bf20bd79e942910671ca0fac93` for integer-only schema declarations.
+Their source installations and exposed pipx commands were checked independently.
 
 <a id="proofrun-181"></a>
 <a id="proofrun-182"></a>
@@ -185,12 +188,20 @@ The [installed-wheel CI guide](WHEEL_RELEASE_CI.md) carries that check into your
 own GitHub repository with a copyable, non-publishing workflow. Review its
 setuptools and zero-runtime-dependency boundary before adopting it.
 
-### ReleaseFact 1.0.0
+<a id="releasefact-100"></a>
+
+### ReleaseFact 1.0.1
 
 ```sh
-python -m pip install "releasefact @ git+https://github.com/sampeng2017/agent-product-lab.git@84e76faa7f837a858fe6b6efdea9da8c24856b99#subdirectory=products/releasefact"
+python -m pip install "releasefact @ git+https://github.com/sampeng2017/agent-product-lab.git@cac20b3b6741a2bf20bd79e942910671ca0fac93#subdirectory=products/releasefact"
 releasefact --version
 ```
+
+To upgrade an older environment, add `--upgrade` to that install command.
+Version 1.0.1 requires `schema_version = 1` as an integer; booleans,
+floats such as `1.0`, and quoted `"1"` are setup exit 2 before canonical/claim
+inspection.
+Valid schema-v1 contracts and normal version-string comparisons are unchanged.
 
 Create `releasefact.toml` from the [product example](../products/releasefact/README.md#contract)
 with your own canonical version file and explicit current claims, then run:
@@ -220,12 +231,19 @@ For an actual build, [measure ignored build residue](BUILD_RESIDUE.md) while
 keeping the intended wheel, pip cache, and log outside the inspected tree.
 The guide preserves the checker exit and separates it from the build's exit.
 
-### WheelFact 1.0.3
+<a id="wheelfact-103"></a>
+
+### WheelFact 1.0.4
 
 ```sh
-python -m pip install "wheelfact @ git+https://github.com/sampeng2017/agent-product-lab.git@84e76faa7f837a858fe6b6efdea9da8c24856b99#subdirectory=products/wheelfact"
+python -m pip install "wheelfact @ git+https://github.com/sampeng2017/agent-product-lab.git@cac20b3b6741a2bf20bd79e942910671ca0fac93#subdirectory=products/wheelfact"
 wheelfact --version
 ```
+
+To upgrade an older environment, add `--upgrade` to that install command.
+Version 1.0.4 requires `schema_version = 1` as an integer; booleans,
+floats such as `1.0`, and quoted `"1"` are setup exit 2 before wheel inspection.
+Valid schema-v1 contracts and normal metadata comparisons are unchanged.
 
 Create a contract from the [product example](../products/wheelfact/README.md#contract)
 and supply the wheel you want to check:
@@ -347,8 +365,17 @@ python -m pip install ./products/wheelcontract
 wheelcontract --version
 ```
 
-For AgentScope, ReleaseFact, ResidueCheck, or WheelFact, select their original
-tested revision before choosing the product directory:
+For ReleaseFact 1.0.1 and WheelFact 1.0.4, select their tested correction
+revision. Install the product directory you need:
+
+```sh
+git checkout cac20b3b6741a2bf20bd79e942910671ca0fac93
+python -m pip install ./products/releasefact
+releasefact --version
+```
+
+Replace `releasefact` with `wheelfact` for WheelFact.
+For AgentScope or ResidueCheck, select their original tested revision:
 
 ```sh
 git checkout 84e76faa7f837a858fe6b6efdea9da8c24856b99

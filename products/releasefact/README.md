@@ -12,7 +12,7 @@ historical mention is stale. Maintainers declare only current claims.
 
 ## Install
 
-Use the [tested Git installation guide](../../docs/INSTALLATION.md#releasefact-100)
+Use the [tested Git installation guide](../../docs/INSTALLATION.md#releasefact-101)
 to install this package alone. Create a contract for your project using the
 example below, then run `releasefact releasefact.toml` from your project.
 
