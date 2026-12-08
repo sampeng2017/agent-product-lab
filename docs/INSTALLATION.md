@@ -62,9 +62,9 @@ through 3.15. The full revision keeps the source selection stable as
 ProofRun uses the validated v1.8.3 correction revision
 `c53ef4f7b2788bc8accc1c561b8c8df5c78c2f79` for fail-closed Git evidence and
 actionable Git process-start setup errors.
-WheelContract instead uses the validated v1.0.6 revision
-`18a6492fd55d66f77095d95475fbb8f6789fd291` to include its assertion,
-launch-error, and schema-version type fixes.
+WheelContract uses the validated v1.0.7 revision
+`522a66790c1347257e2624ba094ee3a469793f7a` for installed-child executable priority,
+retaining its JSON, launch-error, and schema-version type corrections.
 ReleaseFact 1.0.1 and WheelFact 1.0.4 use the tested correction revision
 `cac20b3b6741a2bf20bd79e942910671ca0fac93` for integer-only schema declarations.
 Their source installations and exposed pipx commands were checked independently.
@@ -144,15 +144,21 @@ after correcting its target pattern.
 <a id="wheelcontract-103"></a>
 <a id="wheelcontract-104"></a>
 <a id="wheelcontract-105"></a>
+<a id="wheelcontract-106"></a>
 
-### WheelContract 1.0.6
+### WheelContract 1.0.7
 
 ```sh
-python -m pip install "wheelcontract-cli @ git+https://github.com/sampeng2017/agent-product-lab.git@18a6492fd55d66f77095d95475fbb8f6789fd291#subdirectory=products/wheelcontract"
+python -m pip install "wheelcontract-cli @ git+https://github.com/sampeng2017/agent-product-lab.git@522a66790c1347257e2624ba094ee3a469793f7a#subdirectory=products/wheelcontract"
 wheelcontract --version
 ```
 
 To upgrade an older environment, add `--upgrade` to that command.
+Version 1.0.7 puts the installed environment's script directory first on each
+case's `PATH`, so child Python and packaged helpers prefer that environment.
+Host tools remain available afterward; use a direct case to require a helper's
+installed presence. It does not install runtime dependencies or alter your PATH.
+
 Version 1.0.2 rejects bare NaN/Infinity/-Infinity in JSON assertion output and
 retains the boolean/number correction from 1.0.1. Numeric value equality and
 quoted strings remain compatible. Old section anchors remain available for
@@ -271,7 +277,7 @@ proofrun --help
 ```
 
 ```sh
-pipx install --python python3.11 "wheelcontract-cli @ git+https://github.com/sampeng2017/agent-product-lab.git@18a6492fd55d66f77095d95475fbb8f6789fd291#subdirectory=products/wheelcontract"
+pipx install --python python3.11 "wheelcontract-cli @ git+https://github.com/sampeng2017/agent-product-lab.git@522a66790c1347257e2624ba094ee3a469793f7a#subdirectory=products/wheelcontract"
 wheelcontract --version
 ```
 
@@ -356,11 +362,11 @@ git checkout c53ef4f7b2788bc8accc1c561b8c8df5c78c2f79
 python -m pip install ./products/proofrun
 ```
 
-That revision selects ProofRun 1.8.3. For WheelContract 1.0.6, select its
+That revision selects ProofRun 1.8.3. For WheelContract 1.0.7, select its
 independently tested correction revision before installing:
 
 ```sh
-git checkout 18a6492fd55d66f77095d95475fbb8f6789fd291
+git checkout 522a66790c1347257e2624ba094ee3a469793f7a
 python -m pip install ./products/wheelcontract
 wheelcontract --version
 ```

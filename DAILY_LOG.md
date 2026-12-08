@@ -3893,3 +3893,48 @@ and tests parse with Python 3.10 grammar. Full post-change portfolio passed
 builds, six isolated installs, release/behavior contracts and complete integrity
 for all six wheels. Diff checks passed. Publish validated source before exact
 public-source acceptance and consumer-pin changes.
+
+Published validated correction source 522a66790c1347257e2624ba094ee3a469793f7a.
+Installed that exact source using pipx 1.7.1/Python 3.11 in owned temporary app,
+bin/man/cache/config/state/log paths; no user startup or PATH configuration was
+changed. Installed direct_url.json confirmed the commit; --version was 1.0.7.
+Public CLI passed four positive packaged-helper/Python/direct-helper/external-
+fallback cases, rejected the host-output assertion while continuing later cases,
+and passed the helper/Python cases with empty and absent PATH. A host-only direct
+command remained an installed-command failure. Injected PYTHONPATH did not leak
+into the target import. Checked wheel hash stayed unchanged; space-containing
+project/app exposure/output paths worked. No backend injection into the checker.
+
+The existing --installed-command replay passed its full unchanged missing-
+command/correction sequence. Extracted and executed the exact existing external
+starter build/check shell against the real broken sample and a packaging-only
+correction: exits 1/0, two failures/two passes, unchanged contract hash, and no
+remaining cli-wheel temporary directories. This was local macOS acceptance,
+not a hosted starter run or Windows execution. Source CI 47984154767 passed
+Python 3.10–3.15 on the existing Ubuntu baseline.
+
+Only after that acceptance, refreshed WheelContract's normal/pipx/checkout
+requirements and the external template to the public correction revision.
+Updated current install links and retained the old 1.0.6 section alias. All
+other five product source pins stay. No dependency, schema, active workflow,
+new gate, external contact or adoption claim.
+
+Public install and example acceptance commands (using disposable PIPX paths):
+
+```sh
+pipx install --python python3.11 "wheelcontract-cli @ git+https://github.com/sampeng2017/agent-product-lab.git@522a66790c1347257e2624ba094ee3a469793f7a#subdirectory=products/wheelcontract"
+python examples/wheelcontract-entry-point/demo.py --installed-command
+```
+
+The copyable starter shell remains in docs/templates/wheelcontract-ci.yml; its
+only executable change is the validated checker source pin. The root product
+positioning and guide now explain installed command priority and host fallback
+without claiming a hermetic environment. Next work should come from actual
+workflow failures/feedback; maintain the December 19 checkpoint and outreach limits.
+
+Final documentation checks passed 65 local links/anchors across eight entry
+points, ten current release claims, old installation-alias compatibility,
+correct starter/consumer source pin and preservation of the other five pins.
+Runtime/tests/package metadata are unchanged from the accepted public source.
+Diff checks passed; final guidance commit is followed through hosted CI before
+the delivery report. Temporary app/build/acceptance files remain disposable.

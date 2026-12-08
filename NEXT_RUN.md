@@ -134,8 +134,11 @@ Prepend the case environment's script directory, retaining host PATH afterward.
 Do not resolve the venv Python symlink to find that directory. Caller state and
 import-leak cleanup stay; absent/empty PATH has no added empty path component.
 Host fallback remains: require a helper as a direct case if it must be shipped.
-No schema/dependency/CLI expansion. Refresh only WheelContract source consumers
-and the external starter after exact public-source acceptance.
+No schema/dependency/CLI expansion. Exact public-source pipx, real-wheel,
+installed-command replay and starter-shell acceptance passed. Current consumers
+select 522a66790c1347257e2624ba094ee3a469793f7a; other five pins stay unchanged.
+Source CI 47984154767 passed all six Python jobs. Preserve host fallback and
+require helpers via direct cases when their installed presence is mandatory.
 
 ## Required starting inspection
 

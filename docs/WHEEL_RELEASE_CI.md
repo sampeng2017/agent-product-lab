@@ -52,13 +52,17 @@ covers explicit failure exits, stderr, JSON fields, and `{manifest_dir}` fixture
 ## What the workflow checks
 
 - The outer job installs setuptools and the tested
-  [WheelContract 1.0.6 revision](INSTALLATION.md#wheelcontract-106).
+  [WheelContract 1.0.7 revision](INSTALLATION.md#wheelcontract-107).
 - `pip wheel` builds the project into a fresh temporary directory. Exactly one
   `.whl` must exist, so a stale wheel in your repository's `dist/` cannot be
   selected accidentally.
 - `--wheel` selects that artifact, regardless of `[artifact].source`. Its
   case commands run outside the checkout with Python import-leak variables
   removed. The source checkout is not the application import path.
+- Each case's `PATH` starts with the installed environment's executables.
+  Child Python and helpers prefer those installed versions. Host tools remain
+  fallback candidates; include a direct case for any helper that must be
+  installed, as described in the [contract reference](../products/wheelcontract/README.md#contract).
 - A failed contract makes the step fail; there is no `continue-on-error` or
   shell fallback that turns it into success. The exit trap removes temporary
   wheel output on normal completion and ordinary failure; a forcibly killed

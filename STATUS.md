@@ -83,8 +83,20 @@ environment. The caller's active project/app environment remains unchanged.
   149 tests (one optional skip), twelve reproducible builds, six installs,
   release/behavior contracts, and all-wheel integrity before source publication.
 - Real built-wheel corrected matrix passed locally; caller environment unchanged.
-- Exact public-source installation and starter/replay acceptance follow before
-  consumer guidance is refreshed. Other five source pins stay unchanged.
+- Public source 522a66790c1347257e2624ba094ee3a469793f7a installed with pipx
+  1.7.1/Python 3.11 on macOS. Installed metadata confirmed that exact commit.
+- Actual CLI passed packaged-helper/Python and host-fallback cases, rejected
+  host-shadow output and host-only direct commands, and passed with empty or
+  absent PATH. A leaking PYTHONPATH did not override the installed package.
+  Checked wheel hash stayed unchanged; paths containing spaces passed.
+- Existing installed-command replay retained two failures then two passes.
+  Exact external starter shell failed the broken sample and passed after its
+  packaging-only correction, with unchanged contract and temporary-wheel cleanup.
+- Source CI 47984154767 passed all six Python jobs. Only WheelContract's
+  installation/checkout/starter pin advanced; other five source pins remain.
+- All 65 checked local links/anchors across eight entry points, ten current
+  release claims, source-pin preservation and diff checks passed. Runtime/test
+  source is unchanged from the exact public commit used in acceptance.
 
 ## Recommended next steps
 
