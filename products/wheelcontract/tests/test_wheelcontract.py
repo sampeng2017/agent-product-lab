@@ -79,6 +79,94 @@ class WheelContractTests(unittest.TestCase):
         )
         return manifest
 
+    @unittest.skipIf(os.name == "nt", "host shadow fixture uses a POSIX executable")
+    def test_child_commands_prefer_the_installed_environment(self) -> None:
+        with zipfile.ZipFile(self.wheel, "a") as archive:
+            archive.writestr(
+                "fixture_cli/path_helpers.py",
+                "import subprocess\n"
+                "def helper():\n    print('installed helper')\n    return 0\n"
+                "def parent():\n    return subprocess.call(['wc-test-helper'])\n"
+                "def python_child():\n"
+                "    return subprocess.call(['python', '-c', "
+                "\"import fixture_cli.path_helpers; print('installed python')\"])\n",
+            )
+            archive.writestr(
+                "fixture_cli-1.0.0.dist-info/entry_points.txt",
+                "[console_scripts]\n"
+                "wc-test-parent = fixture_cli.path_helpers:parent\n"
+                "wc-test-helper = fixture_cli.path_helpers:helper\n"
+                "wc-test-python = fixture_cli.path_helpers:python_child\n",
+            )
+        host = self.root / "host tools with spaces"
+        host.mkdir()
+        helper = host / "wc-test-helper"
+        helper.write_text("#!/bin/sh\nprintf 'host shadow\\n'\n", encoding="utf-8")
+        helper.chmod(0o755)
+        manifest = self.write_contract('''
+[[case]]
+name = "packaged-helper"
+argv = ["wc-test-parent"]
+stdout_contains = ["installed helper"]
+[[case]]
+name = "host-helper-must-not-pass"
+argv = ["wc-test-parent"]
+stdout_contains = ["host shadow"]
+[[case]]
+name = "child-python"
+argv = ["wc-test-python"]
+stdout_contains = ["installed python"]
+[[case]]
+name = "direct-helper"
+argv = ["wc-test-helper"]
+stdout_contains = ["installed helper"]
+''')
+        inherited_path = str(host) + os.pathsep + os.environ.get("PATH", "")
+        with patch.dict(os.environ, {"PATH": inherited_path}):
+            results = run_contract(load_contract(manifest))
+            self.assertEqual(os.environ["PATH"], inherited_path)
+        self.assertEqual([result.passed for result in results], [True, False, True, True])
+        self.assertEqual(results[1].stdout, "installed helper\n")
+        self.assertEqual(results[1].exit_code, 0)
+        self.assertEqual(results[1].errors, ("stdout missing 'host shadow'",))
+
+    def test_case_path_handles_empty_or_absent_host_path_without_mutating_caller(self) -> None:
+        manifest = self.write_contract('''
+[[case]]
+name = "environment"
+argv = ["python"]
+''')
+        contract = load_contract(manifest)
+        environment = self.root / "environment with spaces"
+        scripts = str(wheelcontract.core._environment_python(environment).parent)
+        for host_path in ("host tools" + os.pathsep + "other tools", "", None):
+            with self.subTest(host_path=host_path):
+                caller = {name: "must-not-leak" for name in (
+                    "PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONINSPECT"
+                )}
+                caller["CASE_SENTINEL"] = "preserved"
+                if host_path is not None:
+                    caller["PATH"] = host_path
+                process = Mock()
+                process.wait.return_value = 0
+                with (
+                    patch.dict(os.environ, caller, clear=True),
+                    patch("wheelcontract.core.subprocess.Popen", return_value=process) as launch,
+                ):
+                    before = dict(os.environ)
+                    result = wheelcontract.core._run_case(
+                        contract.cases[0], contract, environment, self.root, self.root, 1
+                    )
+                    self.assertEqual(dict(os.environ), before)
+                child = launch.call_args.kwargs["env"]
+                expected = scripts + os.pathsep + host_path if host_path else scripts
+                self.assertEqual(child["PATH"], expected)
+                self.assertEqual(child["CASE_SENTINEL"], "preserved")
+                self.assertEqual(child["PYTHONDONTWRITEBYTECODE"], "1")
+                for name in ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONINSPECT"):
+                    self.assertNotIn(name, child)
+                self.assertTrue(result.passed)
+
     def test_schema_version_requires_integer_one_before_artifact_work(self) -> None:
         manifest = self.write_contract('''
 [[case]]

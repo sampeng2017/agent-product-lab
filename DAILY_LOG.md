@@ -3826,3 +3826,70 @@ Public-source acceptance installation commands (with disposable PIPX paths):
 pipx install --python python3.11 "wheelfact @ git+https://github.com/sampeng2017/agent-product-lab.git@cac20b3b6741a2bf20bd79e942910671ca0fac93#subdirectory=products/wheelfact"
 pipx install --python python3.11 "releasefact @ git+https://github.com/sampeng2017/agent-product-lab.git@cac20b3b6741a2bf20bd79e942910671ca0fac93#subdirectory=products/releasefact"
 ```
+
+## 2026-12-07 19:56 PST — run packaged child commands before host names
+
+Started clean/synchronized at c650523. Inspected Git/history, memory, root README,
+STATUS/DAILY_LOG/NEXT_RUN, current product docs/handoffs, code/tests, active To-Sam,
+opportunities, validator/workflow and public GitHub issues/CI/license/origin.
+Baseline 47747093511 green; public/MIT; no new Sam reply. Optional request remains
+attempt 1/3 and does not block implementation. No outreach or issue posting.
+Full warning-strict baseline passed 147 tests (one optional skip), twelve
+reproducible builds, six installs and all contracts/integrity checks.
+
+Selected a concrete installed workflow over more onboarding/validation work.
+WheelContract launched its primary command by absolute venv path, but gave the
+case its inherited host PATH. Reproduced using a real setuptools-built wheel
+with sibling parent/helper entry points plus a child Python command. A temporary
+host helper printed a different marker. Old results were [FAIL, PASS, FAIL, PASS]
+for correct helper output, intentionally wrong host-output assertion, child
+Python import, and direct helper respectively. Thus actual host behavior could
+satisfy a contract despite a different installed helper being present.
+
+Retention gate: correct that matrix to [PASS, FAIL, PASS, PASS] without changing
+the caller, host fallback, dependency policy, direct-command lookup or contract
+assertions. Added regressions before runtime work: live installed fixture plus
+normal/empty/missing PATH and import-variable/caller preservation. Old code
+failed three assertions and raised a missing-PATH KeyError in the new tests.
+The host-shadow integration fixture is POSIX-only and skips Windows; the case
+environment test is portable. No new persistent fixture tree or release gate.
+
+WheelContract 1.0.7 prepends the parent of its existing environment-Python path
+to per-case PATH. Do not resolve that Python symlink, which could select the base
+interpreter's directory. Preserve inherited PATH after it; absent/empty PATH
+contains only the target directory. Reuse all existing setup, bounded output,
+timeout cleanup and JSON/assertion behavior. Corrected the real-wheel matrix
+and confirmed the caller environment did not change.
+
+Documentation explains bin/Scripts priority and retained host fallback. A missing
+helper may still come from the host, so a required packaged helper needs its own
+direct case. This is not shell activation, a hermetic allowlist, dependency
+resolution or a sandbox. Current root positioning was shortened to the actual
+workflow instead of a patch-history catalog. Product/runtime/self-contract
+versions are 1.0.7; schema v1 and other five runtime versions remain.
+
+Inspection/run commands:
+
+```sh
+git status --short --branch
+git log -4 --oneline
+gh run list --repo sampeng2017/agent-product-lab --limit 2 --json databaseId,headSha,status,conclusion,url
+gh issue list --repo sampeng2017/agent-product-lab --state all --limit 10
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/wheelcontract/src python3.11 -B -m unittest discover -s products/wheelcontract/tests -v
+```
+
+The focused suite also runs with python3.14. Adopter command remains
+wheelcontract --wheel PATH_TO_WHEEL wheelcontract.toml. Validate source before
+publication, then exact public-source installs and existing starter/replay before
+changing only WheelContract consumer pins. No new permission or service is needed.
+The executable priority matches the mechanism documented by Python's venv guide:
+https://docs.python.org/3/library/venv.html#how-venvs-work . Next: preserve that
+boundary and continue demonstrated user-value work, with December 19 review.
+
+All 20 WheelContract tests passed warning-strict on Python 3.11 and 3.14. Code
+and tests parse with Python 3.10 grammar. Full post-change portfolio passed
+149 product tests (one expected optional skip), twelve reproducible wheel
+builds, six isolated installs, release/behavior contracts and complete integrity
+for all six wheels. Diff checks passed. Publish validated source before exact
+public-source acceptance and consumer-pin changes.

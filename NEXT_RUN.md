@@ -127,6 +127,16 @@ select cac20b3b6741a2bf20bd79e942910671ca0fac93. Other four pins stay. Source CI
 maintenance version from
 original MVP freeze date; seven claims remain.
 
+On December 7, WheelContract 1.0.7 corrected child command lookup. A real wheel
+had run a same-named host helper and falsely passed a host-output assertion;
+its packaged helper and child Python import failed under the old inherited PATH.
+Prepend the case environment's script directory, retaining host PATH afterward.
+Do not resolve the venv Python symlink to find that directory. Caller state and
+import-leak cleanup stay; absent/empty PATH has no added empty path component.
+Host fallback remains: require a helper as a direct case if it must be shipped.
+No schema/dependency/CLI expansion. Refresh only WheelContract source consumers
+and the external starter after exact public-source acceptance.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

@@ -82,6 +82,18 @@ Python import-leak variables removed. Cases default to exit 0, and repeated
 `stdout_contains` and `stderr_contains` fragments plus top-level scalar JSON
 fields are supported.
 
+Starting in 1.0.7, each case's `PATH` starts with the installed environment's
+`bin` directory (`Scripts` on Windows). Child commands such as `python` or a
+packaged helper prefer that environment, matching executable lookup in an
+activated virtual environment. The caller's environment is not modified.
+
+The inherited host `PATH` follows it, so external tools remain available. This
+is not a hermetic command allowlist: a helper absent from the wheel may still
+resolve on the host. If a helper must be shipped, include a direct case such as
+`argv = ["your-helper", "--version"]` as well as testing the parent command.
+Direct case commands must exist in the installed environment; they never fall
+back to the host. Runtime dependencies are still not installed automatically.
+
 Each case runs in a distinct process group. On timeout, WheelContract terminates
 the full group, waits for a short fixed grace period, then force-kills residual
 descendants before removing the disposable environment. Unix uses session and
@@ -155,7 +167,7 @@ directory.
 
 ## Maintenance status
 
-WheelContract v1.0.6 is a frozen local MVP. Its schema-v1 contract, exit
+WheelContract v1.0.7 is a frozen local MVP. Its schema-v1 contract, exit
 semantics, and synchronous process-lifecycle boundary remain stable. Resume
 feature work only for a reproduced installed-artifact defect; use the focused
 suite and portfolio validator as the release contract.

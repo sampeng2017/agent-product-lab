@@ -1032,3 +1032,17 @@ inspection, with regressions that fail old code and test stdlib/fallback paths.
 Keep schema v1 and existing matching/drift/integrity behavior. Do not coerce
 values, add a schema framework, or expand the fallback parser. Exact-source
 installation must pass before refreshing only these two consumer pins.
+
+## Measure installed child commands, not host shadows — 2026-12-07
+
+A real zero-dependency CLI wheel exposed a correctness gap stronger than another
+guide or gate: a packaged parent used its inherited PATH to launch a same-named
+host helper, yielding a false pass for host output and false failures for actual
+packaged helper/Python behavior. Select per-case executable-directory priority.
+
+Retain only if the actual built-wheel result flips from [FAIL,PASS,FAIL,PASS] to
+[PASS,FAIL,PASS,PASS] while caller state, host fallback, import cleanup and existing
+contracts remain. Keep required helper presence explicit via direct cases. Do
+not add shell activation, a hermetic allowlist or dependency orchestration.
+Exact public-source acceptance precedes WheelContract pin/starter refresh; other
+products stay frozen. This is internal correctness evidence, not outside use.

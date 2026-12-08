@@ -85,15 +85,11 @@ is clean; keep intentional artifacts outside the scan and inspect what changed.
   matrix with deterministic column chunking and display-only source-path and
   occurrence-state filtering for larger reviews. It was frozen on 2026-09-11.
 - [WheelContract](products/wheelcontract/README.md) — installed Python CLI wheel
-  behavior contracts. The v1.0.6 local MVP builds or accepts one wheel,
-  isolated-installs it, and checks explicit exit, stdout, stderr, and top-level
-  JSON behavior from strict TOML. Timed-out cases receive bounded process-tree
-  cleanup. JSON checks distinguish booleans from numbers and reject bare
-  nonstandard constants. Decoder-depth and command-launch failures are reported
-  per case so later checks still run. JSON checks reject malformed UTF-8 without
-  changing readable previews. Schema version declarations must be the integer 1,
-  not boolean or float lookalikes. Checked-in contracts cover AgentScope and
-  WheelContract itself; the schema remains frozen since 2026-09-15.
+  behavior contracts. Version 1.0.7 builds or accepts one wheel, installs it in
+  a disposable environment, and checks exit codes, text and strict JSON output
+  from TOML. Child Python and helper commands prefer the installed environment's
+  executables; host tools remain available afterward. Cases have bounded output
+  reads and timeout cleanup. The contract schema remains v1.
 - [ReleaseFact](products/releasefact/README.md) — explicit current release-
   version consistency. The current maintenance release is v1.0.1.
   The local MVP was frozen on 2026-09-17; 1.0.1 rejects non-integer schema versions.

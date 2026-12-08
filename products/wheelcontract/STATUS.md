@@ -2,10 +2,23 @@
 
 ## Product shape
 
-WheelContract v1.0.6 is a frozen, dependency-free local MVP for Python CLI
+WheelContract v1.0.7 is a frozen, dependency-free local MVP for Python CLI
 maintainers. It builds or accepts one wheel, installs it without dependencies in
 a disposable virtual environment, and checks explicit installed command
 behavior from strict schema-v1 TOML.
+
+## Maintenance correction — 2026-12-07
+
+- Reproduced a real wheel delegating to its packaged helper but running a
+  same-named host executable. The host-output contract falsely passed, while
+  correct helper output and a child Python import falsely failed.
+- Version 1.0.7 prepends the installed interpreter's script directory to each
+  case's PATH. It preserves host fallback, import-leak cleanup, caller state,
+  direct-command lookup, schema v1, dependency policy and exit semantics.
+- Regression coverage includes real installed sibling commands, a host shadow,
+  child Python, and empty/missing PATH plus caller/environment preservation.
+- This is executable lookup priority, not full shell activation or a hermetic
+  allowlist. Add a direct case to require any helper's installed presence.
 
 ## Correctness patch on 2026-10-20
 
@@ -128,7 +141,7 @@ behavior from strict schema-v1 TOML.
 
 ## Decisions
 
-- Freeze WheelContract at v1.0.6 and preserve schema v1 plus exit 0/1/2.
+- Freeze WheelContract at v1.0.7 and preserve schema v1 plus exit 0/1/2.
 - Keep the explicit installed-artifact focus; do not turn it into a general task
   runner or tox/nox replacement.
 - Resume work only for a reproducible installed-artifact defect.
@@ -136,9 +149,9 @@ behavior from strict schema-v1 TOML.
 ## Validation
 
 - The regression failed before the patch and passes afterward. The focused
-  suite now contains 18 tests.
+  suite now contains 20 tests.
 - The built wheel contains only package modules, license, entry point, and
-  standard distribution metadata; metadata reports version 1.0.6 and Python
+  standard distribution metadata; metadata reports version 1.0.7 and Python
   3.10+.
 - Portfolio validation builds and isolated-installs all six products, passes
   the WheelContract self-contract and six-case AgentScope contract, and retains

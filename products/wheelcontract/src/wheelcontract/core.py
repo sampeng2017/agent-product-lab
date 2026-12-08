@@ -258,6 +258,12 @@ def _run_case(
     stdout_path = temporary_root / f"case-{index}.stdout"
     stderr_path = temporary_root / f"case-{index}.stderr"
     environment_variables = _clean_environment()
+    # Entry-point shebangs select the main interpreter; child names still use PATH.
+    scripts = str(_environment_python(environment).parent)
+    inherited_path = environment_variables.get("PATH")
+    environment_variables["PATH"] = (
+        scripts + os.pathsep + inherited_path if inherited_path else scripts
+    )
     timed_out = False
     exit_code: int | None = None
     with stdout_path.open("wb") as stdout_file, stderr_path.open("wb") as stderr_file:

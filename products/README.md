@@ -2,7 +2,7 @@
 
 - `proofrun/` — completed ProofRun v1.8.3 local MVP.
 - `agentscope/` — completed AgentScope v1.0.0 instruction-scope debugger.
-- `wheelcontract/` — completed WheelContract v1.0.6 installed-artifact behavior
+- `wheelcontract/` — completed WheelContract v1.0.7 installed-artifact behavior
   contract local MVP.
 - `releasefact/` — completed ReleaseFact v1.0.1 read-only release-version
   consistency local MVP.
