@@ -147,7 +147,11 @@ with root-relative diff output. Do not move verification commands or manifest/
 store lookup, or break relative GIT_DIR/GIT_WORK_TREE settings. Normal root
 digests and schema v5 stay; old nested receipts need fresh verification. One
 root query is added per available snapshot (six usual tracked-path Git calls).
-Refresh only ProofRun consumer pins after exact public-source acceptance.
+Exact public-source acceptance passed, including prior root receipts, nested
+CLI drift/mutation/recovery, linked worktrees and the existing replay. ProofRun
+consumers select feaae83596512d89ba75fcf53e099ca0f1d52110; other five pins stay.
+Source CI 48227166192 passed Python 3.10–3.15; preserve schema v5, ordinary-root
+digest compatibility, invocation context and the explicit extra Git-root query.
 
 ## Required starting inspection
 

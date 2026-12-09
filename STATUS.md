@@ -83,8 +83,18 @@ already-dirty file is rejected. The command still runs where the user requested.
   the expected extra root query. Full post-change warning-strict portfolio passed
   153 tests (one optional skip), twelve reproducible builds, six installs, all
   release/behavior contracts and complete integrity before source publication.
-- Exact public-source installation and user-workflow acceptance follow before
-  installation guidance changes. Other five source pins remain unchanged.
+- Public source feaae83596512d89ba75fcf53e099ca0f1d52110 installed through pipx
+  1.7.1/Python 3.11 on macOS; installed metadata/module version confirmed it.
+- Actual CLI accepted an ordinary-root receipt created with the previous code,
+  detected nested untracked and shared-file drift, preserved command cwd,
+  rejected a successful tracked-file mutator, recovered on fresh verification,
+  and detected content drift in a linked worktree. Audits remained clean.
+- Existing installed-command stale-proof replay passed with a separate caller
+  Python environment. Only ProofRun source consumers advance; five other pins stay.
+- Local acceptance does not establish Windows execution or outside adoption.
+- Source CI 48227166192 passed Python 3.10–3.15. All 72 checked local links and
+  anchors across nine entry points, ten release claims, source-pin preservation
+  and diff checks passed. Runtime/tests remain exactly the accepted public source.
 
 ## Recommended next steps
 

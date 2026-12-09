@@ -4006,3 +4006,44 @@ optional skip), twelve byte-identical rebuilds, six isolated installs, all
 release/behavior contracts and complete wheel integrity. Modified runtime/tests
 parse with Python 3.10 grammar; diff checks passed. Publish this validated source,
 then verify exact public installation before consumer-pin updates.
+
+Published validated source feaae83596512d89ba75fcf53e099ca0f1d52110. Installed
+through pipx 1.7.1/Python 3.11 in owned temporary PIPX/XDG/bin/man/cache/log paths;
+installed direct_url.json and module version confirmed that source and 1.8.4.
+No user startup/PATH configuration changed. Actual public CLI acceptance passed:
+an ordinary-root schema-v5 receipt written by the previous 1.8.3 implementation
+remained valid/auditable; nested untracked content and dirty shared-file edits
+made status --require-valid exit 1 with Git-root-relative paths; command cwd
+stayed inside the package; a passing tracked-file mutator was rejected; audit
+and fresh-verification recovery passed. A linked worktree's nested project also
+detected existing-untracked-file content drift and retained a clean audit.
+
+The installed-command replay passed with its documented caller Python available
+on PATH. The initial acceptance preflight incorrectly assumed --version existed
+(ProofRun exposes --help instead); corrected the harness to inspect installed
+module metadata. Its first replay attempt lacked the fixture's plain python
+launcher and correctly returned command exit 127; reran successfully with an
+owned caller venv rather than changing product behavior or installing ProofRun
+into that caller. These were harness setup errors, separate from the reproduced
+fingerprint defect. No runtime correction was made for those expected results.
+
+Only after exact-source acceptance, refreshed the root quick start and ProofRun
+normal/pipx/checkout requirements, current install anchors, trial/recovery and
+replay links. Old 1.8.3 anchor remains compatible. Other five product source pins
+stay. Local acceptance is macOS-only; hosted Python coverage is reported from CI,
+not inferred for native Windows, app-manager execution or external adoption.
+
+Public install/replay commands (with disposable PIPX/caller paths):
+
+```sh
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@feaae83596512d89ba75fcf53e099ca0f1d52110#subdirectory=products/proofrun"
+python examples/proofrun-stale-proof/demo.py --installed-command
+```
+
+Source CI 48227166192 passed Python 3.10–3.15 on the unchanged Ubuntu baseline.
+Final checks passed 72 local links/anchors across nine entry points, ten release
+claims, current/legacy install anchors and preservation of the other five pins.
+Runtime/tests/package version are unchanged from the accepted public source.
+Final guidance is committed/pushed only after these checks, then followed through
+CI; temporary acceptance projects, linked worktree and app environments are owned
+by this run and removed afterward. No source or history cleanup is required of users.
