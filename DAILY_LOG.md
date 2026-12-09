@@ -3938,3 +3938,71 @@ correct starter/consumer source pin and preservation of the other five pins.
 Runtime/tests/package metadata are unchanged from the accepted public source.
 Diff checks passed; final guidance commit is followed through hosted CI before
 the delivery report. Temporary app/build/acceptance files remain disposable.
+
+## 2026-12-08 20:03 PST — bind nested-project evidence to actual Git inputs
+
+Started clean/synchronized at 480c73d. Inspected Git/history, memory, root README,
+STATUS/DAILY_LOG/NEXT_RUN, product docs/handoffs, code/tests, active To-Sam,
+opportunities, validator/workflow and public GitHub issues/CI/license/origin.
+Baseline 47984852397 green; public/MIT; all-state feedback query empty and no new
+Sam reply. Optional outreach attempt 1/3 remains independent; no contact sent.
+Full warning-strict baseline passed 149 product tests (one optional skip),
+twelve reproducible builds, six installs and all contracts/integrity checks.
+
+Selected a concrete ProofRun workflow defect over another lab gate or guide.
+From packages/api inside a parent Git repository, changing existing tracked and
+untracked contents left its fingerprint unchanged. Root invocation detected the
+edits. Git status returned packages/api/file paths but ProofRun read/diffed them
+relative to packages/api again, yielding unreadable sentinels or empty patches.
+This could leave a strict status VALID or accept a mutating successful check.
+
+Retention gate: nested and root Git snapshots must agree, content edits must
+stale evidence and mutate-during-check must reject proof, while commands remain
+in the requested directory. Four new regressions failed seven assertions on old
+code. Corrected state uses Git's own --show-toplevel result, reads untracked files
+from that root, and translates tracked pathspecs for the original Git invocation
+cwd. --no-relative fixes output paths even under diff.relative=true. Retain cwd
+for relative GIT_DIR/GIT_WORK_TREE settings rather than silently retarget Git.
+
+Root parsing removes only the output terminator (not path whitespace), supports
+space/newline root names on POSIX, and treats missing/invalid/nonzero root results
+as unavailable context. The existing unavailable-context gate remains fail closed;
+OS-level Git launch failures retain setup exit 2. Commands and local manifest/
+store resolution remain invocation-relative; evidence covers the whole Git tree.
+
+Versioned ProofRun 1.8.4. Four regressions plus existing suite passed 61 tests on
+Python 3.11 and 3.14 with warnings as errors (one optional pytest skip each).
+Coverage includes tracked/staged/untracked/shared edits, strict CLI status,
+mutation rejection, command cwd, relative Git overrides, diff.relative, root
+whitespace, unavailable-root handling and legacy root digests/fallback diffing.
+Normal root input digests and schema-v5 receipt/chain bytes stay. Old nested
+receipts require fresh verification after upgrading, not deletion/migration.
+
+Root discovery adds one Git process per available snapshot: the usual batched
+tracked path is now six calls, no tracked diff is two. Updated existing process-
+count expectations and public performance explanation; no hidden zero-cost claim.
+No new dependency, gate, discovery walk, CLI option or command-directory change.
+
+Inspection/run commands:
+
+```sh
+git status --short --branch
+git log -4 --oneline
+gh run list --repo sampeng2017/agent-product-lab --limit 2 --json databaseId,headSha,status,conclusion,url
+gh issue list --repo sampeng2017/agent-product-lab --state all --limit 10
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.11 -B -m unittest discover -s products/proofrun/tests -v
+```
+
+Repeat focused tests with python3.14 for the second interpreter. Adopters still
+use proofrun verify and proofrun status --require-valid from the intended project
+directory; no CLI changes. Exact public-source acceptance precedes updating only
+ProofRun consumers. Other five source pins and the December 19 review remain.
+Sources: https://git-scm.com/docs/git-status and
+https://git-scm.com/docs/git-rev-parse . No adoption claim is inferred.
+
+Full post-change warning-strict portfolio passed 153 product tests (one expected
+optional skip), twelve byte-identical rebuilds, six isolated installs, all
+release/behavior contracts and complete wheel integrity. Modified runtime/tests
+parse with Python 3.10 grammar; diff checks passed. Publish this validated source,
+then verify exact public installation before consumer-pin updates.

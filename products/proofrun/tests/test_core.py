@@ -211,6 +211,99 @@ class ProofRunTests(unittest.TestCase):
         self.assertEqual(failed["command_exit_code"], 127)
         self.assertTrue(store.read_bytes().startswith(original))
 
+    def test_nested_git_state_matches_root_and_tracks_content_edits(self) -> None:
+        package = self.root / "packages" / "api"
+        package.mkdir(parents=True)
+        tracked = package / "app.py"
+        outside = self.root / "shared.txt"
+        tracked.write_text("committed\n", encoding="utf-8")
+        outside.write_text("committed\n", encoding="utf-8")
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+        subprocess.run(["git", "commit", "-qm", "seed"], cwd=self.root, check=True)
+        tracked.write_text("first edit\n", encoding="utf-8")
+        untracked = package / "new file.txt"
+        untracked.write_text("first contents\n", encoding="utf-8")
+        before = git_state(package)
+        self.assertEqual(before, git_state(self.root))
+        for path in (tracked, untracked, outside):
+            with self.subTest(path=path.name):
+                path.write_text("changed contents\n", encoding="utf-8")
+                after = git_state(package)
+                self.assertNotEqual(before.fingerprint, after.fingerprint)
+                self.assertEqual(after, git_state(self.root))
+                before = after
+        subprocess.run(["git", "add", "packages/api/app.py"], cwd=self.root, check=True)
+        self.assertEqual(git_state(package), git_state(self.root))
+        subprocess.run(["git", "config", "diff.relative", "true"], cwd=self.root, check=True)
+        expected = git_state(self.root)
+        self.assertEqual(git_state(package), expected)
+        with patch.dict(os.environ, {
+            "GIT_DIR": os.path.relpath(self.root / ".git", package),
+            "GIT_WORK_TREE": os.path.relpath(self.root, package),
+        }):
+            self.assertEqual(git_state(package), expected)
+
+    def test_nested_check_detects_drift_and_mutation_without_moving_execution(self) -> None:
+        package = self.root / "packages" / "api"
+        package.mkdir(parents=True)
+        tracked = package / "app.py"
+        tracked.write_text("committed\n", encoding="utf-8")
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+        subprocess.run(["git", "commit", "-qm", "seed"], cwd=self.root, check=True)
+        source = package / "new.txt"
+        source.write_text("before\n", encoding="utf-8")
+        store = package / ".proofrun" / "receipts.jsonl"
+        code, receipt = run_check(
+            name="unit", cwd=package, store=store,
+            command=[sys.executable, "-c", "from pathlib import Path; "
+                     "Path('.proofrun/observed-cwd.txt').write_text(str(Path.cwd()))"],
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual((store.parent / "observed-cwd.txt").read_text(), str(package.resolve()))
+        self.assertEqual(assess_receipts([receipt], current=git_state(package), max_age_hours=24)[0]["state"], "valid")
+        source.write_text("after\n", encoding="utf-8")
+        assessed = assess_receipts([receipt], current=git_state(package), max_age_hours=24)[0]
+        self.assertEqual(assessed["state"], "stale")
+        self.assertEqual(assessed["working_tree_paths"]["untracked"], ["packages/api/new.txt"])
+        with patch("proofrun.cli.Path.cwd", return_value=package), redirect_stdout(io.StringIO()):
+            self.assertEqual(main(["status", "--require-valid", "unit"]), 1)
+        tracked.write_text("dirty before\n", encoding="utf-8")
+        code, receipt = run_check(
+            name="mutator", cwd=package, store=store,
+            command=[sys.executable, "-c", "from pathlib import Path; Path('app.py').write_text('changed during check')"],
+        )
+        self.assertEqual(code, 1)
+        self.assertEqual(receipt["command_exit_code"], 0)
+        self.assertEqual(receipt["repository_mutation"]["tracked_paths"], ["packages/api/app.py"])
+
+    def test_git_state_requires_a_valid_repository_root_lookup(self) -> None:
+        original = proofrun.core._git
+        for returncode, output in ((128, b""), (0, b"\n"), (0, b"relative\n")):
+            with self.subTest(returncode=returncode, output=output):
+                def lookup(cwd, *args, **kwargs):
+                    if args == ("rev-parse", "--show-toplevel"):
+                        return subprocess.CompletedProcess(args, returncode, output, b"")
+                    return original(cwd, *args, **kwargs)
+                with patch("proofrun.core._git", side_effect=lookup):
+                    state = git_state(self.root)
+                self.assertFalse(state.available)
+                self.assertIsNone(state.fingerprint)
+
+    def test_repository_root_lookup_preserves_path_whitespace(self) -> None:
+        names = ("work tree with spaces",) if os.name == "nt" else ("work tree with spaces", "work tree\n")
+        for name in names:
+            with self.subTest(name=name):
+                root = self.root / name
+                package = root / "package"
+                package.mkdir(parents=True)
+                subprocess.run(["git", "init", "-q", "--initial-branch=main"], cwd=root, check=True)
+                source = package / "input.txt"
+                source.write_text("before\n", encoding="utf-8")
+                before = git_state(package)
+                self.assertEqual(before, git_state(root))
+                source.write_text("after\n", encoding="utf-8")
+                self.assertNotEqual(before.fingerprint, git_state(package).fingerprint)
+
     def test_git_state_uses_one_status_scan_for_untracked_files(self) -> None:
         tracked = self.root / "tracked.py"
         tracked.write_text("committed\n", encoding="utf-8")
@@ -222,9 +315,9 @@ class ProofRunTests(unittest.TestCase):
         with patch("proofrun.core._git", wraps=proofrun.core._git) as git:
             state = git_state(self.root)
 
-        self.assertEqual(git.call_count, 1)
+        self.assertEqual(git.call_count, 2)
         self.assertEqual(
-            git.call_args.args[1:],
+            git.call_args_list[0].args[1:],
             (
                 "status",
                 "--porcelain=v2",
@@ -233,6 +326,7 @@ class ProofRunTests(unittest.TestCase):
                 "-z",
             ),
         )
+        self.assertEqual(git.call_args_list[1].args[1:], ("rev-parse", "--show-toplevel"))
         self.assertTrue(state.dirty)
         self.assertEqual(state.branch, "main")
         self.assertEqual(state.tracked_changes, {})
@@ -295,7 +389,7 @@ class ProofRunTests(unittest.TestCase):
             actual = git_state(self.root)
 
         self.assertEqual(actual.tracked_changes, expected)
-        self.assertEqual(git.call_count, 5)
+        self.assertEqual(git.call_count, 6)
 
         with patch("proofrun.core._split_diff_blocks", return_value=[]):
             fallback = git_state(self.root)

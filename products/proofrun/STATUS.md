@@ -1,8 +1,22 @@
 # ProofRun status
 
-> Current frozen release: ProofRun v1.8.3.
+> Current frozen release: ProofRun v1.8.4.
 > The original v1.8.1 MVP was frozen on 2026-08-20. Active portfolio direction
 > lives in the root `STATUS.md`.
+
+## Correctness patch on 2026-12-08
+
+- Reproduced unchanged fingerprints and valid gates after tracked/untracked
+  content edits when invoked inside a package directory of a parent Git tree.
+- Discover the working-tree root, read untracked bytes from it, and translate
+  root-relative status paths for Git diff while retaining invocation context.
+  Force root-relative diff output despite diff.relative configuration.
+- Commands and local manifest/store lookup stay in the invocation directory.
+  Evidence/drift paths cover the whole Git working tree. Schema v5 and ordinary
+  root fingerprints stay; old nested receipts need fresh verification, not deletion.
+- Normal tracked snapshots now use six Git processes including root discovery,
+  still constant in file count; one status scan remains. Invalid root discovery
+  yields unavailable context, preserving fail-closed status behavior.
 
 ## Correctness patch on 2026-12-02
 

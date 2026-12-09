@@ -140,6 +140,15 @@ select 522a66790c1347257e2624ba094ee3a469793f7a; other five pins stay unchanged.
 Source CI 47984154767 passed all six Python jobs. Preserve host fallback and
 require helpers via direct cases when their installed presence is mandatory.
 
+On December 8, ProofRun 1.8.4 corrected nested-directory false-valid evidence.
+Git status paths are root-relative. Discover the working-tree root, read
+untracked bytes there, and translate tracked pathspecs for the original Git cwd
+with root-relative diff output. Do not move verification commands or manifest/
+store lookup, or break relative GIT_DIR/GIT_WORK_TREE settings. Normal root
+digests and schema v5 stay; old nested receipts need fresh verification. One
+root query is added per available snapshot (six usual tracked-path Git calls).
+Refresh only ProofRun consumer pins after exact public-source acceptance.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

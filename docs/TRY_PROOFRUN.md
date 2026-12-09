@@ -24,6 +24,11 @@ the tool takes longer. No lab checkout is needed.
 
 From your project's root, review existing changes; do not reset or clean them:
 
+If the project is nested in a larger Git working tree, use ProofRun 1.8.4 or
+newer. Commands run in your project directory, while evidence covers the whole
+Git tree. See [nested-project recovery](PROOFRUN_TROUBLESHOOTING.md#verification-inside-a-nested-project)
+if you already recorded evidence with an older version.
+
 If `proofrun.toml` already exists, **do not overwrite it**. Skip initialization
 and substitute an existing check name for `trial` in step 2 onward. Do not use
 `--force` just to complete this trial.

@@ -50,6 +50,27 @@ Git launch error is setup exit 2 with a diagnostic, not a traceback. Help,
 audit, history, and initialization preview do not require Git. A missing
 verification command still records exit 127; it is not a missing-Git setup error.
 
+## Verification inside a nested project
+
+Use ProofRun 1.8.4 or newer if your project directory is inside a larger Git
+working tree. Earlier versions could keep evidence valid after content edits
+to already-dirty tracked files or existing untracked files in that situation.
+Upgrade using the [installation guide](INSTALLATION.md), then run fresh
+verification from the project directory with its existing manifest and store:
+
+```sh
+proofrun verify unit
+proofrun status --require-valid unit
+proofrun audit
+```
+
+Substitute your actual check name. History stays readable; do not delete receipts
+or reset source changes. Commands and relative check directories still use the
+directory where you invoked ProofRun. Manifest/store lookup does not walk upward.
+Git evidence covers the whole working tree, so changes outside the package can
+also make it stale. Drift and mutation paths are relative to Git's root, as
+described by the [Git status format](https://git-scm.com/docs/git-status).
+
 ## Tests passed, but the check changed files
 
 For example, a formatter or generator can finish successfully while changing

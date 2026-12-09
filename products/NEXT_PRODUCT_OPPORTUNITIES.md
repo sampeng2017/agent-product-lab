@@ -1046,3 +1046,18 @@ contracts remain. Keep required helper presence explicit via direct cases. Do
 not add shell activation, a hermetic allowlist or dependency orchestration.
 Exact public-source acceptance precedes WheelContract pin/starter refresh; other
 products stay frozen. This is internal correctness evidence, not outside use.
+
+## Preserve evidence inside nested project directories — 2026-12-08
+
+Reproduced a stronger workflow correctness issue than another guide/gate:
+ProofRun invoked from packages/api missed content edits to existing tracked and
+untracked paths, because Git status paths were applied to the wrong base.
+Select root-anchored file reads and cwd-relative Git pathspecs, preserving the
+actual command location and explicit relative Git environment settings.
+
+Retain only if root/nested state agrees, stale and mutation gates work, ordinary
+root digest compatibility remains, and no manifest search/directory move is
+introduced. Four regressions fail old code and pass the correction. Accept the
+explicit extra root query rather than trade correctness for the old process
+count. Test exact public source before changing only ProofRun pins; no new
+product, dependency, mandatory gate, or external-user claim.

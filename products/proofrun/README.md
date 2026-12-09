@@ -1,6 +1,6 @@
 # ProofRun
 
-> **Portfolio status:** ProofRun v1.8.3 is the current frozen local MVP.
+> **Portfolio status:** ProofRun v1.8.4 is the current frozen local MVP.
 > The original v1.8.1 MVP moved into this product folder on 2026-08-20.
 > Development commands below should be run from this directory.
 
@@ -110,8 +110,19 @@ chunks, so performance remains proportional to the bytes covered without
 weakening drift detection or changing existing receipt fingerprints.
 Tracked working-tree and staged patches are collected in batches and split into
 their original per-path byte ranges, reducing the normal tracked-change path to
-five Git subprocesses regardless of file count. If unusual Git output cannot be
-split safely, ProofRun falls back to exact per-path diffing.
+six Git subprocesses including repository-root discovery, regardless of file
+count. If unusual Git output cannot be split safely, ProofRun falls back to
+exact per-path diffing.
+
+Version 1.8.4 anchors file reads and diff paths to Git's working-tree root, even
+when invoked from a nested package directory. Evidence covers the whole Git
+working tree; drift and mutation paths are Git-root-relative. Commands, local
+manifest/store lookup, and relative check directories still use the invocation
+directory. No automatic directory change or manifest search is introduced.
+
+Earlier nested-directory receipts may have missed content-only edits. Run fresh
+verification after upgrading; existing history and audits remain readable.
+Receipt schema v5 and ordinary repository-root fingerprints are unchanged.
 
 Use `--max-age-hours 0` to disable the age limit and `--json` for
 machine-readable output. When a receipt goes stale because the working tree

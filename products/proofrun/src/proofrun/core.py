@@ -140,19 +140,28 @@ def _file_digest(path: Path, relative: str) -> str:
 
 
 def _tracked_change_digests(
-    cwd: Path, relative_paths: Iterable[str]
+    cwd: Path, relative_paths: Iterable[str], *, repository_root: Path | None = None
 ) -> dict[str, str]:
     paths = tuple(relative_paths)
     if not paths:
         return {}
     hashers = {relative: hashlib.sha256(os.fsencode(relative)) for relative in paths}
     expected = set(paths)
+    pathspecs: dict[str, str] = {}
+    for relative in paths:
+        path = (repository_root or cwd) / relative
+        try:
+            pathspecs[relative] = os.path.relpath(path, cwd)
+        except ValueError:  # Different Windows drives under an explicit Git context.
+            pathspecs[relative] = str(path)
 
     for cached in (False, True):
         prefix = ("diff", "--cached") if cached else ("diff",)
-        patch = _git(cwd, *prefix, "--binary", "--", *paths, check=False)
+        patch = _git(
+            cwd, *prefix, "--no-relative", "--binary", "--", *pathspecs.values(), check=False
+        )
         names = _git(
-            cwd, *prefix, "--name-only", "-z", "--", *paths, check=False
+            cwd, *prefix, "--no-relative", "--name-only", "-z", "--", *pathspecs.values(), check=False
         )
         blocks = _split_diff_blocks(patch.stdout) if patch.returncode == 0 else []
         changed_paths = [
@@ -173,7 +182,9 @@ def _tracked_change_digests(
             continue
 
         for relative in paths:
-            result = _git(cwd, *prefix, "--binary", "--", relative, check=False)
+            result = _git(
+                cwd, *prefix, "--no-relative", "--binary", "--", pathspecs[relative], check=False
+            )
             if result.returncode == 0:
                 hashers[relative].update(result.stdout)
 
@@ -226,8 +237,21 @@ def git_state(cwd: Path) -> GitState:
     if status is None:
         return GitState(False, None, None, False, None, {}, {})
 
-    tracked_changes = _tracked_change_digests(cwd, status.tracked_paths)
-    untracked_files = _untracked_file_digests(cwd, status.untracked_paths)
+    top_level = _git(cwd, "rev-parse", "--show-toplevel", check=False)
+    root_bytes = top_level.stdout.removesuffix(b"\n")
+    if os.name == "nt":
+        root_bytes = root_bytes.removesuffix(b"\r")
+    if top_level.returncode != 0 or not root_bytes or b"\0" in root_bytes:
+        return GitState(False, None, None, False, None, {}, {})
+    repository_root = Path(os.fsdecode(root_bytes))
+    if not repository_root.is_absolute():
+        return GitState(False, None, None, False, None, {}, {})
+
+    # Status paths are root-relative; retain cwd for relative Git environment settings.
+    tracked_changes = _tracked_change_digests(
+        cwd, status.tracked_paths, repository_root=repository_root
+    )
+    untracked_files = _untracked_file_digests(repository_root, status.untracked_paths)
     dirty = bool(tracked_changes or untracked_files)
     return GitState(
         True,
