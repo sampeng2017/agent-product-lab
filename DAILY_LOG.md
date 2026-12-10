@@ -4047,3 +4047,66 @@ Runtime/tests/package version are unchanged from the accepted public source.
 Final guidance is committed/pushed only after these checks, then followed through
 CI; temporary acceptance projects, linked worktree and app environments are owned
 by this run and removed afterward. No source or history cleanup is required of users.
+
+## 2026-12-09 19:59 PST — fingerprint untracked links as links
+
+Started clean/synchronized at 33ee1a8. Inspected Git/history, memory, root README,
+STATUS/DAILY_LOG/NEXT_RUN, product docs/handoffs, implementation/tests, active
+To-Sam, opportunities, validator/workflow and public issues/CI/license/origin.
+Latest 48227722944 green; public/MIT; all-state feedback empty, no new Sam reply.
+Optional outreach attempt 1/3 remains independent; no messages/issues sent.
+Full warning-strict baseline passed 153 tests (one optional pytest skip), twelve
+reproducible builds, six installs and all contracts/integrity checks.
+
+Selected a concrete input-evidence defect over more internal gates/onboarding.
+An untracked symlink could switch between equal-byte files and keep strict
+proof VALID because _file_digest followed its destination. Broken/directory
+links shared the unreadable sentinel, and link/file replacements with equal
+bytes also collided. The Git-visible link target/type changed even though the
+old map value did not. Destination data outside Git should not be silently
+included only because an untracked link happens to reference it.
+
+Retention gate: retargets/type changes must stale proof and check mutations must
+be rejected, without changing regular-file digests, nested-root behavior, schema
+v5 or receipt history. Four regressions failed six assertions on old code.
+Corrected hashing checks symlink type, hashes os.readlink text using filesystem
+encoding, and prefixes link state with symlink:. Regular-file hash bytes and
+streaming are unchanged; link destinations are never opened. A regular file's
+hex digest cannot collide with the explicitly tagged link state value.
+
+Targeted and full focused suites pass on Python 3.11/3.14: 65 tests each, one
+optional skip. Coverage includes equal-content file targets, directory and broken
+targets, file/link replacement and reverse recovery, strict status and mutation
+rejection, audit consistency, no destination open, external target changes staying
+outside the Git map, and regular-file digest compatibility. Real symlink tests
+skip native Windows; no Windows/junction or outside-user claim is inferred.
+
+Updated ProofRun to 1.8.5 in runtime/package/current docs/index. Public docs
+explain symlink target/type state, the symlink: map-value marker, fresh verification
+for old untracked-link receipts and the external/ignored target-data boundary.
+Git-visible destination files still have their own normal checks. No recursive
+link traversal, new dependency, CLI, schema fields, receipt migration or gate.
+
+Inspection/run commands:
+
+```sh
+git status --short --branch
+git log -4 --oneline
+gh run list --repo sampeng2017/agent-product-lab --limit 2 --json databaseId,headSha,status,conclusion,url
+gh issue list --repo sampeng2017/agent-product-lab --state all --limit 10
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.11 -B -m unittest discover -s products/proofrun/tests -v
+```
+
+Repeat focused tests with python3.14. Adopter commands remain proofrun verify
+and proofrun status --require-valid. Publish validated source, test exact public
+installation, then update only ProofRun consumers. Other five pins and December
+19 review stay. Primary references: Git link entry type at
+https://git-scm.com/docs/index-format and target-text API at
+https://docs.python.org/3/library/os.html#os.readlink .
+
+Full post-change warning-strict validation passed 157 product tests (one expected
+optional skip), twelve byte-identical rebuilds, six installs, all release/behavior
+contracts and complete wheel integrity. Modified runtime/tests parse with Python
+3.10 grammar; diff checks passed. Publish validated source, then test its exact
+public installation before consumer-pin changes.

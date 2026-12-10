@@ -211,6 +211,89 @@ class ProofRunTests(unittest.TestCase):
         self.assertEqual(failed["command_exit_code"], 127)
         self.assertTrue(store.read_bytes().startswith(original))
 
+    @unittest.skipIf(os.name == "nt", "live symlink fixture requires POSIX permissions")
+    def test_untracked_symlink_retargets_change_file_directory_and_broken_state(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            outside = Path(directory)
+            for name in ("a", "b"):
+                (outside / name).write_bytes(b"same bytes\n")
+                (outside / (name + "-dir")).mkdir()
+            targets = (
+                (str(outside / "a"), str(outside / "b")),
+                (str(outside / "a-dir"), str(outside / "b-dir")),
+                ("missing-a", "missing-b"),
+            )
+            link = self.root / "selected"
+            for first, second in targets:
+                with self.subTest(first=first):
+                    link.unlink(missing_ok=True)
+                    link.symlink_to(first)
+                    before = git_state(self.root)
+                    link.unlink()
+                    link.symlink_to(second)
+                    after = git_state(self.root)
+                    self.assertNotEqual(before.fingerprint, after.fingerprint)
+                    self.assertEqual(set(after.untracked_files), {"selected"})
+
+    @unittest.skipIf(os.name == "nt", "live symlink fixture requires POSIX permissions")
+    def test_untracked_symlink_drift_and_mutation_are_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            outside = Path(directory)
+            for name in ("a", "b"):
+                (outside / name).write_bytes(b"same bytes\n")
+            link = self.root / "selected"
+            link.symlink_to(outside / "a")
+            store = self.root / ".proofrun" / "receipts.jsonl"
+            code, receipt = run_check(name="unit", command=[sys.executable, "-c", "pass"], cwd=self.root, store=store)
+            self.assertEqual(code, 0)
+            link.unlink()
+            link.symlink_to(outside / "b")
+            state = assess_receipts([receipt], current=git_state(self.root), max_age_hours=24)[0]
+            self.assertEqual(state["state"], "stale")
+            self.assertEqual(state["working_tree_paths"]["untracked"], ["selected"])
+            with patch("proofrun.cli.Path.cwd", return_value=self.root), redirect_stdout(io.StringIO()):
+                self.assertEqual(main(["status", "--require-valid", "unit"]), 1)
+            command = [sys.executable, "-c", "from pathlib import Path; "
+                       f"p=Path('selected'); p.unlink(); p.symlink_to({str(outside / 'a')!r})"]
+            code, receipt = run_check(name="mutator", command=command, cwd=self.root, store=store)
+            self.assertEqual(code, 1)
+            self.assertEqual(receipt["command_exit_code"], 0)
+            self.assertEqual(receipt["repository_mutation"]["untracked_paths"], ["selected"])
+            self.assertTrue(all(item["state"] == "valid" for item in audit_receipts(load_receipts(store))))
+
+    @unittest.skipIf(os.name == "nt", "live symlink fixture requires POSIX permissions")
+    def test_untracked_symlink_destinations_are_not_read(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "outside.txt"
+            target.write_bytes(b"before\n")
+            link = self.root / "selected"
+            link.symlink_to(target)
+            with patch.object(Path, "open", side_effect=AssertionError("destination read")):
+                value = proofrun.core._file_digest(link, "selected")
+            self.assertTrue(value.startswith("symlink:"))
+            before = git_state(self.root)
+            target.write_bytes(b"after\n")
+            self.assertEqual(before, git_state(self.root))
+
+    @unittest.skipIf(os.name == "nt", "live symlink fixture requires POSIX permissions")
+    def test_untracked_file_symlink_type_changes_keep_regular_file_digests(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            payload = b"same bytes\n"
+            target = Path(directory) / "target.txt"
+            target.write_bytes(payload)
+            selected = self.root / "selected"
+            selected.write_bytes(payload)
+            regular = git_state(self.root)
+            expected = hashlib.sha256(os.fsencode("selected") + payload).hexdigest()
+            self.assertEqual(regular.untracked_files["selected"], expected)
+            selected.unlink()
+            selected.symlink_to(target)
+            linked = git_state(self.root)
+            self.assertNotEqual(regular.fingerprint, linked.fingerprint)
+            selected.unlink()
+            selected.write_bytes(payload)
+            self.assertEqual(regular, git_state(self.root))
+
     def test_nested_git_state_matches_root_and_tracks_content_edits(self) -> None:
         package = self.root / "packages" / "api"
         package.mkdir(parents=True)

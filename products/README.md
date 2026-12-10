@@ -1,6 +1,6 @@
 # Products
 
-- `proofrun/` — completed ProofRun v1.8.4 local MVP.
+- `proofrun/` — completed ProofRun v1.8.5 local MVP.
 - `agentscope/` — completed AgentScope v1.0.0 instruction-scope debugger.
 - `wheelcontract/` — completed WheelContract v1.0.7 installed-artifact behavior
   contract local MVP.

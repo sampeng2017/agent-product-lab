@@ -1,6 +1,6 @@
 # ProofRun
 
-> **Portfolio status:** ProofRun v1.8.4 is the current frozen local MVP.
+> **Portfolio status:** ProofRun v1.8.5 is the current frozen local MVP.
 > The original v1.8.1 MVP moved into this product folder on 2026-08-20.
 > Development commands below should be run from this directory.
 
@@ -86,7 +86,8 @@ true:
 - Git state is available both in the receipt and for the current directory;
 - the receipt is newer than the selected maximum age;
 - the Git commit is unchanged;
-- tracked changes and untracked file contents are unchanged.
+- tracked changes, untracked regular-file contents, and untracked symbolic-link
+  targets/types are unchanged.
 
 Version 1.8.2 fixes a false-valid gate outside Git repositories. When Git starts
 but either snapshot is unavailable, status reports `repository state unavailable` and
@@ -105,9 +106,9 @@ without Git; their read/preview behavior is unchanged. This is distinct from
 Git starting successfully but reporting an unavailable repository context.
 
 Repository metadata and changed-path discovery use one NUL-safe Git status
-snapshot. Untracked contents are still hashed exactly, in bounded-memory
-chunks, so performance remains proportional to the bytes covered without
-weakening drift detection or changing existing receipt fingerprints.
+snapshot. Untracked regular-file contents are hashed exactly in bounded-memory
+chunks. Untracked symbolic links use their target text without reading the
+destination, including broken links and links to directories.
 Tracked working-tree and staged patches are collected in batches and split into
 their original per-path byte ranges, reducing the normal tracked-change path to
 six Git subprocesses including repository-root discovery, regardless of file
@@ -123,6 +124,18 @@ directory. No automatic directory change or manifest search is introduced.
 Earlier nested-directory receipts may have missed content-only edits. Run fresh
 verification after upgrading; existing history and audits remain readable.
 Receipt schema v5 and ordinary repository-root fingerprints are unchanged.
+
+Version 1.8.5 fixes untracked symbolic-link evidence. Retargeting a link now
+stales its proof even if both destinations contain identical bytes, are
+directories, or do not exist. Replacing a regular file with a link also changes
+its state. Link digests in `untracked_files` carry a `symlink:` type prefix so
+a regular file with the same bytes cannot be mistaken for a link.
+
+The link's destination contents are not covered through the link: Git-visible
+destination files are checked under their own paths, while ignored or external
+destinations remain outside this Git-state boundary. If earlier evidence
+includes an untracked symlink, upgrade and run fresh verification. Schema v5,
+receipt history/audits and regular-file fingerprints are preserved.
 
 Use `--max-age-hours 0` to disable the age limit and `--json` for
 machine-readable output. When a receipt goes stale because the working tree

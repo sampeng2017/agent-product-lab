@@ -126,17 +126,23 @@ def _file_digest(path: Path, relative: str) -> str:
     encoded_relative = os.fsencode(relative)
     digest = hashlib.sha256()
     digest.update(encoded_relative)
+    is_symlink = False
     try:
-        with path.open("rb") as handle:
-            while chunk := handle.read(FILE_HASH_CHUNK_SIZE):
-                digest.update(chunk)
+        is_symlink = path.is_symlink()
+        if is_symlink:
+            digest.update(os.fsencode(os.readlink(path)))
+        else:
+            with path.open("rb") as handle:
+                while chunk := handle.read(FILE_HASH_CHUNK_SIZE):
+                    digest.update(chunk)
     except (OSError, IsADirectoryError):
-        # Discard any partial read so an unreadable file retains the exact
+        # Discard any partial read so an unreadable regular file retains the exact
         # sentinel digest used by earlier ProofRun releases.
         digest = hashlib.sha256()
         digest.update(encoded_relative)
         digest.update(b"<unreadable>")
-    return digest.hexdigest()
+    # A link and a regular file with equal bytes are different Git inputs.
+    return ("symlink:" if is_symlink else "") + digest.hexdigest()
 
 
 def _tracked_change_digests(

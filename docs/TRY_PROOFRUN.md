@@ -99,6 +99,11 @@ Ignored-file changes and edits fully restored before a check finishes are
 outside this Git-state boundary. Audit checks receipt consistency, not whether
 old proof is current. Keep these limits in mind when deciding whether it helps.
 
+For untracked symbolic links, use 1.8.5 or newer. Evidence covers the link target
+text/type, with Git-visible destination files checked under their own paths.
+Ignored/external destination bytes are not covered through the link. See
+[symlink recovery](PROOFRUN_TROUBLESHOOTING.md#an-untracked-symbolic-link-changed).
+
 ## 4. Tell us what actually happened
 
 [Open the voluntary first-use feedback form](https://github.com/sampeng2017/agent-product-lab/issues/new?template=proofrun-first-use.yml).

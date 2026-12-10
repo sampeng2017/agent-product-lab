@@ -1061,3 +1061,14 @@ introduced. Four regressions fail old code and pass the correction. Accept the
 explicit extra root query rather than trade correctness for the old process
 count. Test exact public source before changing only ProofRun pins; no new
 product, dependency, mandatory gate, or external-user claim.
+
+## Bind untracked link evidence to Git-visible target/type — 2026-12-09
+
+Reproduced false VALID after retargeting an untracked link between equal-byte
+files, with the same issue for directory/broken targets and file/link replacement.
+This has stronger user-workflow evidence than another guide or gate. Select
+readlink text plus an explicit type tag, retaining regular-file digests and
+schema-v5 history. Test observable stale/mutation/audit behavior, not only hashes.
+Keep ignored/external destination data outside the Git-bound evidence model;
+never silently traverse destinations. Retain only if existing regular/nested
+behavior stays and public-source acceptance passes before consumer-pin changes.

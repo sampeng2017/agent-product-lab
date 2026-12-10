@@ -71,6 +71,21 @@ Git evidence covers the whole working tree, so changes outside the package can
 also make it stale. Drift and mutation paths are relative to Git's root, as
 described by the [Git status format](https://git-scm.com/docs/git-status).
 
+## An untracked symbolic link changed
+
+Use ProofRun 1.8.5 or newer for untracked symbolic links. Earlier versions could
+keep proof valid when a link was retargeted between equal-content files, broken
+destinations, or directories. After upgrading, review the current link target
+and run fresh verification with the existing check and store. Do not delete or
+rewrite receipt history; earlier receipts remain readable and auditable.
+
+Evidence covers the link's target text and its distinction from a regular file.
+It does not read destination contents through the link. A destination that is
+Git-visible is checked under its own path; ignored/external destination contents
+are outside this Git-state boundary. A verifier that uses those contents still
+needs fresh verification after they change; status cannot observe them via the
+link alone.
+
 ## Tests passed, but the check changed files
 
 For example, a formatter or generator can finish successfully while changing

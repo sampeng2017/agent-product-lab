@@ -1,8 +1,21 @@
 # ProofRun status
 
-> Current frozen release: ProofRun v1.8.4.
+> Current frozen release: ProofRun v1.8.5.
 > The original v1.8.1 MVP was frozen on 2026-08-20. Active portfolio direction
 > lives in the root `STATUS.md`.
+
+## Correctness patch on 2026-12-09
+
+- Reproduced false VALID after an untracked symlink switched between equal-byte
+  destinations. Broken/directory link retargets also retained unreadable sentinels.
+- Hash link target text with an explicit symlink type tag, without opening the
+  destination. File/link transitions, status drift and check mutations are detected.
+- Keep regular-file digests, schema v5, chain history, root/nested lookup and Git
+  process counts. Earlier untracked-link receipts need fresh verification.
+- Destination bytes are covered only when Git-visible under their own paths.
+  Ignored/external contents are outside the Git-state boundary, as for tracked links.
+- Live symlink fixtures require POSIX permissions and skip Windows; no native
+  Windows or junction coverage is inferred.
 
 ## Correctness patch on 2026-12-08
 

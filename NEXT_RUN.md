@@ -153,6 +153,15 @@ consumers select feaae83596512d89ba75fcf53e099ca0f1d52110; other five pins stay.
 Source CI 48227166192 passed Python 3.10–3.15; preserve schema v5, ordinary-root
 digest compatibility, invocation context and the explicit extra Git-root query.
 
+On December 9, ProofRun 1.8.5 corrected untracked symlink evidence. Hash
+readlink target text, not destination contents, and prefix the state value with
+symlink: so regular files and links cannot collide. Equal-byte, broken and
+directory retargets now stale proof; link-changing checks are rejected. Keep
+regular-file digests, schema v5, old history/audits and nested-root behavior.
+Old link-containing receipts need fresh verification. Git-visible destination
+files remain covered under their own paths; ignored/external contents are not
+implicitly covered through a link. Refresh only ProofRun pins after public acceptance.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`
