@@ -160,7 +160,11 @@ directory retargets now stale proof; link-changing checks are rejected. Keep
 regular-file digests, schema v5, old history/audits and nested-root behavior.
 Old link-containing receipts need fresh verification. Git-visible destination
 files remain covered under their own paths; ignored/external contents are not
-implicitly covered through a link. Refresh only ProofRun pins after public acceptance.
+implicitly covered through a link. Exact public-source/legacy receipt/nested CLI
+and replay acceptance passed. Current ProofRun pins select
+9bb84c5b5503143ccac0f04f71b2f3c4d4d7d570; other five remain unchanged.
+Source CI 48470043058 passed all six Python versions. Preserve regular-file
+digest compatibility and the explicit Git-visible link/destination boundary.
 
 ## Required starting inspection
 

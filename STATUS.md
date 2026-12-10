@@ -81,7 +81,19 @@ no longer reads potentially large or external destination contents through it.
   passed 157 tests (one optional skip), twelve reproducible builds, six installs,
   all contracts and complete integrity before publication. Modified code/tests
   parse with Python 3.10 grammar; diff checks passed.
-- Public installed acceptance precedes consumer pin refresh.
+- Public installed acceptance passed before consumer pin refresh.
+- Public source 9bb84c5b5503143ccac0f04f71b2f3c4d4d7d570 installed through pipx
+  1.7.1/Python 3.11 on macOS; metadata/module version confirmed the exact source.
+  Actual CLI passed file/directory/broken retarget, file/link transition,
+  mutation rejection, recovery and audit checks from a nested project.
+- Previous regular-file receipts remained valid; previous link receipts stayed
+  auditable and recovered through fresh verification. External destination data
+  changes stayed outside the Git map. Existing installed-command replay passed.
+- Only ProofRun install/checkout/current-document pins advance; other five stay.
+- Source CI 48470043058 passed Python 3.10–3.15. All 74 checked local links and
+  anchors across nine entry points, ten release claims, old install aliases,
+  source-pin preservation and diff checks pass. Runtime/tests remain exactly
+  the accepted public source.
 
 ## Recommended next steps
 

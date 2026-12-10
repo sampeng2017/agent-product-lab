@@ -10,7 +10,7 @@ evidence is stale; it does not mean that ProofRun found a code defect.
 
 ## Replay the example
 
-[Install ProofRun](../../docs/INSTALLATION.md#proofrun-184) and use that Python
+[Install ProofRun](../../docs/INSTALLATION.md#proofrun-185) and use that Python
 environment. You also need Git on PATH and a checkout of this repository for
 the example files. From the lab root:
 
