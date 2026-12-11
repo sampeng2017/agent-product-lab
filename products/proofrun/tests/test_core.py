@@ -211,6 +211,124 @@ class ProofRunTests(unittest.TestCase):
         self.assertEqual(failed["command_exit_code"], 127)
         self.assertTrue(store.read_bytes().startswith(original))
 
+    def test_untracked_read_error_stops_check_and_json_output(self) -> None:
+        source = self.root / "input.txt"
+        source.write_text("input\n", encoding="utf-8")
+        store = self.root / ".proofrun" / "receipts.jsonl"
+        marker = store.parent / "ran"
+        command = [sys.executable, "-c", "from pathlib import Path; Path('.proofrun/ran').touch()"]
+        (self.root / "proofrun.toml").write_text(
+            "[checks.unit]\ncommand = " + json.dumps(command) + "\n", encoding="utf-8"
+        )
+        original = Path.open
+        def denied(path, *args, **kwargs):
+            if path == source.resolve():
+                raise PermissionError(13, "Permission denied")
+            return original(path, *args, **kwargs)
+        output, errors = io.StringIO(), io.StringIO()
+        with (
+            patch.object(Path, "open", autospec=True, side_effect=denied),
+            patch("proofrun.cli.Path.cwd", return_value=self.root),
+            redirect_stdout(output), redirect_stderr(errors),
+        ):
+            self.assertEqual(main(["verify", "--json", "unit"]), 2)
+        self.assertFalse(marker.exists())
+        self.assertEqual(load_receipts(store), [])
+        self.assertEqual(output.getvalue(), "")
+        self.assertIn("cannot fingerprint untracked input 'input.txt'", errors.getvalue())
+        self.assertIn("not started", errors.getvalue())
+        self.assertNotIn("Traceback", errors.getvalue())
+
+    def test_tracked_diff_errors_require_complete_per_path_fallback(self) -> None:
+        for name in ("a.txt", "b.txt"):
+            (self.root / name).write_text("committed\n", encoding="utf-8")
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+        subprocess.run(["git", "commit", "-qm", "seed"], cwd=self.root, check=True)
+        for name in ("a.txt", "b.txt"):
+            (self.root / name).write_text("changed contents\n", encoding="utf-8")
+        expected = git_state(self.root)
+        original = proofrun.core._git
+        def failed_batch(cwd, *args, **kwargs):
+            if args[0] == "diff" and len(args[args.index("--") + 1:]) > 1:
+                return subprocess.CompletedProcess(args, 128 if "--binary" in args else 0, b"", b"read failed")
+            return original(cwd, *args, **kwargs)
+        with patch("proofrun.core._git", side_effect=failed_batch):
+            self.assertEqual(git_state(self.root), expected)
+        def failed_diff(cwd, *args, **kwargs):
+            if args[0] == "diff":
+                return subprocess.CompletedProcess(args, 128 if "--binary" in args else 0, b"", b"read failed")
+            return original(cwd, *args, **kwargs)
+        with patch("proofrun.core._git", side_effect=failed_diff):
+            with self.assertRaisesRegex(RuntimeError, "cannot fingerprint tracked input"):
+                git_state(self.root)
+
+    def test_post_check_snapshot_error_preserves_effects_and_history(self) -> None:
+        source = self.root / "input.txt"
+        source.write_text("input\n", encoding="utf-8")
+        store = self.root / ".proofrun" / "receipts.jsonl"
+        run_check(name="prior", command=[sys.executable, "-c", "pass"], cwd=self.root, store=store)
+        before = store.read_bytes()
+        marker = store.parent / "ran"
+        original = Path.open
+        def denied_after_run(path, *args, **kwargs):
+            if path == source.resolve() and marker.exists():
+                raise PermissionError(13, "Permission denied")
+            return original(path, *args, **kwargs)
+        for command_exit in (0, 7):
+            with self.subTest(command_exit=command_exit):
+                marker.unlink(missing_ok=True)
+                command = [sys.executable, "-c", "from pathlib import Path; "
+                           f"Path('.proofrun/ran').touch(); raise SystemExit({command_exit})"]
+                with patch.object(Path, "open", autospec=True, side_effect=denied_after_run):
+                    with self.assertRaisesRegex(RuntimeError, f"already ran.*command exit {command_exit}"):
+                        run_check(name="incomplete", command=command, cwd=self.root, store=store)
+                self.assertTrue(marker.exists())
+                self.assertEqual(store.read_bytes(), before)
+        self.assertTrue(all(item["state"] == "valid" for item in audit_receipts(load_receipts(store))))
+
+    def test_partial_file_and_link_read_errors_never_return_sentinel_digests(self) -> None:
+        source = self.root / "input.txt"
+        source.write_bytes(b"content")
+        class PartialReader(io.BytesIO):
+            def read(self, size=-1):
+                if self.tell():
+                    raise OSError(5, "read failed")
+                return super().read(1)
+        with patch.object(Path, "open", return_value=PartialReader(b"content")):
+            with self.assertRaisesRegex(RuntimeError, "cannot fingerprint untracked input"):
+                proofrun.core._file_digest(source, "input.txt")
+        with (
+            patch.object(Path, "is_symlink", return_value=True),
+            patch("proofrun.core.os.readlink", side_effect=PermissionError(13, "Permission denied")),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "cannot fingerprint untracked input"):
+                proofrun.core._file_digest(source, "input.txt")
+
+    @unittest.skipIf(os.name == "nt" or getattr(os, "geteuid", lambda: 0)() == 0,
+                     "mode-000 denial requires a non-root POSIX account")
+    def test_real_unreadable_inputs_fail_before_command(self) -> None:
+        tracked = self.root / "tracked.txt"
+        tracked.write_text("committed\n", encoding="utf-8")
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+        subprocess.run(["git", "commit", "-qm", "seed"], cwd=self.root, check=True)
+        tracked.write_text("dirty contents with a different length\n", encoding="utf-8")
+        untracked = self.root / "input.txt"
+        untracked.write_text("input\n", encoding="utf-8")
+        marker = self.root / ".proofrun" / "ran"
+        for source in (tracked, untracked):
+            with self.subTest(source=source.name):
+                source.chmod(0)
+                try:
+                    errors = io.StringIO()
+                    with patch("proofrun.cli.Path.cwd", return_value=self.root), redirect_stderr(errors):
+                        code = main(["run", "--name", "unit", "--", sys.executable, "-c",
+                                     "from pathlib import Path; Path('.proofrun/ran').touch()"])
+                    self.assertEqual(code, 2)
+                    self.assertFalse(marker.exists())
+                    self.assertIn("cannot fingerprint", errors.getvalue())
+                finally:
+                    source.chmod(0o600)
+
     @unittest.skipIf(os.name == "nt", "live symlink fixture requires POSIX permissions")
     def test_untracked_symlink_retargets_change_file_directory_and_broken_state(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

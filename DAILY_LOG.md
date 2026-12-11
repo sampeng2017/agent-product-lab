@@ -4145,3 +4145,67 @@ Public installation/replay commands (using disposable PIPX/caller paths):
 pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@9bb84c5b5503143ccac0f04f71b2f3c4d4d7d570#subdirectory=products/proofrun"
 python examples/proofrun-stale-proof/demo.py --installed-command
 ```
+
+## 2026-12-10 20:05 PST — reject incomplete input snapshots
+
+Started clean/synchronized at c881f2a. Inspected Git/history, memory, root README,
+STATUS/DAILY_LOG/NEXT_RUN, product docs/handoffs, code/tests, active To-Sam,
+opportunities, validator/workflow and public GitHub issues/CI/license/origin.
+Baseline 48470739238 green; public/MIT; all-state feedback empty, no new Sam reply.
+Optional outreach request remains attempt 1/3 and is not an implementation blocker.
+Full warning-strict baseline passed 157 tests (one optional skip), twelve
+reproducible builds, six installs and all release/behavior/integrity checks.
+
+Selected a real incomplete-evidence defect over further guides/gates. Reproduced
+mode-000 unreadable inputs as the non-root host user. Kept a writable descriptor
+open, denied reads, and changed bytes: untracked proof remained VALID; tracked
+Git status returned 0 while diff returned 128, and its fingerprint also stayed
+unchanged. The untracked sentinel and ignored diff failures substituted stable
+values for unknown contents. These were actual permission probes, not only mocks.
+
+Retention gate: no valid evidence for incomplete input inspection, with correct
+pre/post execution messaging, preserved prior history and readable-input hashes.
+Five new regressions failed seven assertions on old code. They cover untracked
+preflight JSON failure/no command, complete per-path recovery after a failed
+batch versus unrecoverable tracked diffs, post-command failure for exits 0/7
+with preserved effects/store bytes, partial file reads and readlink failures,
+and real POSIX tracked/untracked permission denial.
+
+InputSnapshotError now raises on untracked inspection I/O and unrecoverable
+per-path tracked diff errors. Fast batch success also requires the patch command
+to succeed, not just an empty compatible name list. Keep legitimate per-path
+fallback. CLI catches the new explicit error as setup exit 2 with relative-path
+repair guidance. Before-snapshot errors run no affected command or append;
+after-snapshot errors state that the command already ran, include its observed
+exit and append no incomplete receipt. Prior/concurrent completed checks may
+retain their receipts. Effects are not rolled back and no retry/permission change
+is performed by the product. Existing Git invocation and unavailable-context
+semantics remain separate.
+
+Versioned ProofRun 1.8.6 and updated product/root/index and recovery/trial docs.
+Schema v5, receipt/chain history, successful file/link digest bytes, nested context,
+normal process counts and dependencies stay. Earlier placeholder receipts need
+fresh verification after repair, not deletion or migration. JSON setup errors
+leave stdout empty, diagnostic on stderr; no fabricated suite JSON/evidence.
+
+Inspection/run commands:
+
+```sh
+git status --short --branch
+git log -4 --oneline
+gh run list --repo sampeng2017/agent-product-lab --limit 2 --json databaseId,headSha,status,conclusion,url
+gh issue list --repo sampeng2017/agent-product-lab --state all --limit 10
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.11 -B -m unittest discover -s products/proofrun/tests -v
+```
+
+Repeat focused tests with python3.14. Adopter commands remain proofrun verify and
+proofrun status --require-valid. Validate before publication, then exact public
+installation before updating only ProofRun consumers. No external contact,
+new gate, visibility change or adoption claim; December 19 review remains.
+
+All 70 focused tests passed warning-strict on Python 3.11/3.14 with one optional
+skip each. Full post-change validation passed 162 product tests (one optional
+skip), twelve byte-identical rebuilds, six installs, all contracts and complete
+integrity. Modified runtime/CLI/tests parse with Python 3.10 grammar and diff
+checks passed. Publish validated source before exact-source acceptance/pin refresh.

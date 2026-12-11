@@ -1072,3 +1072,15 @@ schema-v5 history. Test observable stale/mutation/audit behavior, not only hashe
 Keep ignored/external destination data outside the Git-bound evidence model;
 never silently traverse destinations. Retain only if existing regular/nested
 behavior stays and public-source acceptance passes before consumer-pin changes.
+
+## Refuse stable placeholders for unreadable evidence — 2026-12-10
+
+Real permission probes showed tracked and untracked byte edits could retain
+valid proof while the inputs were unreadable. Git metadata success did not mean
+diff/content inspection succeeded. This has stronger correctness evidence than
+another onboarding guide or validation gate. Select explicit snapshot failure,
+complete-only per-path fallback, and actionable pre/post execution context.
+Keep success hashes, schema/history and normal failure semantics. No permission
+repair, silent exclusion, retry, incomplete receipt or new mandatory gate.
+Retain only with preflight no-execution, postflight effect/history preservation,
+portable fault coverage, live POSIX checks and exact public-source acceptance.

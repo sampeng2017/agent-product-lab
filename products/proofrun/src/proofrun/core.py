@@ -28,6 +28,10 @@ class GitInvocationError(RuntimeError):
     """The Git process could not be started to inspect repository state."""
 
 
+class InputSnapshotError(RuntimeError):
+    """A Git-visible input could not be fingerprinted completely."""
+
+
 @dataclass(frozen=True)
 class GitState:
     available: bool
@@ -135,12 +139,12 @@ def _file_digest(path: Path, relative: str) -> str:
             with path.open("rb") as handle:
                 while chunk := handle.read(FILE_HASH_CHUNK_SIZE):
                     digest.update(chunk)
-    except (OSError, IsADirectoryError):
-        # Discard any partial read so an unreadable regular file retains the exact
-        # sentinel digest used by earlier ProofRun releases.
-        digest = hashlib.sha256()
-        digest.update(encoded_relative)
-        digest.update(b"<unreadable>")
+    except OSError as exc:
+        reason = exc.strerror or type(exc).__name__
+        raise InputSnapshotError(
+            f"cannot fingerprint untracked input {relative!r}: {reason}. "
+            "Restore input access and verify again."
+        ) from exc
     # A link and a regular file with equal bytes are different Git inputs.
     return ("symlink:" if is_symlink else "") + digest.hexdigest()
 
@@ -178,7 +182,8 @@ def _tracked_change_digests(
         # matching name-only output. If an external driver or unusual merge
         # format breaks that contract, retain the older exact per-path path.
         if (
-            names.returncode == 0
+            patch.returncode == 0
+            and names.returncode == 0
             and len(changed_paths) == len(blocks)
             and len(changed_paths) == len(set(changed_paths))
             and set(changed_paths) <= expected
@@ -191,8 +196,13 @@ def _tracked_change_digests(
             result = _git(
                 cwd, *prefix, "--no-relative", "--binary", "--", pathspecs[relative], check=False
             )
-            if result.returncode == 0:
-                hashers[relative].update(result.stdout)
+            if result.returncode != 0:
+                raise InputSnapshotError(
+                    f"cannot fingerprint tracked input {relative!r}: "
+                    f"Git diff failed (exit {result.returncode}). "
+                    "Check input access and Git diff configuration, then verify again."
+                )
+            hashers[relative].update(result.stdout)
 
     return {relative: digest.hexdigest() for relative, digest in hashers.items()}
 
@@ -463,7 +473,12 @@ def run_check(
     env_overrides = dict(sorted((env or {}).items()))
     process_env = os.environ.copy()
     process_env.update(env_overrides)
-    state_before = git_state(repository_cwd)
+    try:
+        state_before = git_state(repository_cwd)
+    except InputSnapshotError as exc:
+        raise InputSnapshotError(
+            f"{exc} Check {name!r} was not started; no receipt was appended."
+        ) from exc
     started_at = datetime.now(timezone.utc)
     start = time.monotonic()
     try:
@@ -478,7 +493,13 @@ def run_check(
     except FileNotFoundError:
         command_exit_code = 127
     duration_ms = round((time.monotonic() - start) * 1000)
-    state_after = git_state(repository_cwd)
+    try:
+        state_after = git_state(repository_cwd)
+    except InputSnapshotError as exc:
+        raise InputSnapshotError(
+            f"{exc} Check {name!r} already ran (command exit {command_exit_code}); "
+            "no receipt was appended."
+        ) from exc
     mutation = _repository_mutation(state_before, state_after)
     exit_code = 1 if command_exit_code == 0 and mutation["detected"] else command_exit_code
     try:

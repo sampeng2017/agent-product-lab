@@ -27,6 +27,7 @@ check the diagnostic, working directory, store, and check name first.
 | --- | --- |
 | `no receipt` / `MISSING` | Check the name and store. Run the intended check; status itself does not verify. |
 | `cannot start Git` (1.8.3+) | Setup exit 2: check Git installation, PATH, and working-directory access. A failed initial Git snapshot runs no check and appends no receipt. |
+| `cannot fingerprint ... input` (1.8.6+) | Setup exit 2: restore input access or repair Git diff configuration. The diagnostic says whether the check ran; no new receipt is appended for that incomplete check. |
 | `failed` | Read the test/command failure and `receipt.command_exit_code`. Fix it, then verify again. |
 | `repository state unavailable` (1.8.2+) | Check `git status` in the intended project. Restore Git access and verify again; an old receipt with `receipt.git.available = false` cannot prove the current code. |
 | `repository changed during check` | Inspect the receipt's mutation paths. Move intentional edits before verification. |
@@ -49,6 +50,29 @@ The unavailable-context result assumes Git can start. Since 1.8.3, an OS-level
 Git launch error is setup exit 2 with a diagnostic, not a traceback. Help,
 audit, history, and initialization preview do not require Git. A missing
 verification command still records exit 127; it is not a missing-Git setup error.
+
+## An input could not be fingerprinted
+
+ProofRun 1.8.6 stops with setup exit 2 if it cannot read an untracked input or
+obtain a complete tracked diff. Earlier versions could use stable unreadable or
+empty digests and incorrectly keep proof valid after content changes. A failed
+batch diff can still recover if all per-path diffs succeed.
+
+If this happens before a check starts, that check does not run. If it happens
+afterward, the diagnostic includes the observed command exit code and says the
+command already ran. Its effects remain; review them before repeating it. No
+incomplete receipt is appended, and earlier history stays intact. Earlier or
+concurrent checks may have completed and retained their own receipts.
+
+Restore the named input's intended accessibility or repair its Git diff setup;
+do not ignore source files just to get a green gate. After repair, run fresh
+verification with your existing check. Audit/history remain useful while current
+inputs are unreadable, but audit alone does not establish current validity.
+Receipts that previously used unreadable placeholders also need fresh verification.
+
+JSON modes leave stdout empty for these setup errors, with the diagnostic on
+stderr. A command that already ran can also have produced output on stderr.
+Regular successful snapshots, symlink target handling and schema v5 are unchanged.
 
 ## Verification inside a nested project
 

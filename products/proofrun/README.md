@@ -1,6 +1,6 @@
 # ProofRun
 
-> **Portfolio status:** ProofRun v1.8.5 is the current frozen local MVP.
+> **Portfolio status:** ProofRun v1.8.6 is the current frozen local MVP.
 > The original v1.8.1 MVP moved into this product folder on 2026-08-20.
 > Development commands below should be run from this directory.
 
@@ -84,6 +84,7 @@ PYTHONPATH=src python3 -m proofrun status --require-valid unit
 true:
 
 - Git state is available both in the receipt and for the current directory;
+- inputs for the current snapshot can be fingerprinted completely;
 - the receipt is newer than the selected maximum age;
 - the Git commit is unchanged;
 - tracked changes, untracked regular-file contents, and untracked symbolic-link
@@ -136,6 +137,24 @@ destination files are checked under their own paths, while ignored or external
 destinations remain outside this Git-state boundary. If earlier evidence
 includes an untracked symlink, upgrade and run fresh verification. Schema v5,
 receipt history/audits and regular-file fingerprints are preserved.
+
+Version 1.8.6 reports incomplete input snapshots as setup exit 2. Unreadable
+untracked files/link text and unrecoverable tracked-file diff failures no longer
+produce stable placeholder digests that can hide content changes. A batch diff
+failure can still recover through complete per-path diffs.
+
+If the initial snapshot fails, the affected check does not run or append a
+receipt. If its final snapshot fails, the diagnostic says the command already
+ran and includes its exit code; effects remain and no incomplete receipt is
+appended. Earlier/concurrent checks may retain their own completed receipts.
+Status/report also exit 2 when current inputs cannot be inspected, instead of
+reporting valid evidence. History and audit remain usable without a snapshot.
+Library callers receive `InputSnapshotError` for these input failures.
+
+Restore input access or repair Git diff configuration, review any command
+effects, then verify again. Keep existing history. Earlier receipts that used
+unreadable placeholders need fresh verification after repair. Schema v5 and
+successfully read file/link digests are unchanged.
 
 Use `--max-age-hours 0` to disable the age limit and `--json` for
 machine-readable output. When a receipt goes stale because the working tree

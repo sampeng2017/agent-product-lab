@@ -78,6 +78,11 @@ unavailable. A passing command outside Git is not evidence for your project.
 If tests fail or proof is rejected, use the
 [recovery guide](PROOFRUN_TROUBLESHOOTING.md); a blocked result is useful feedback.
 
+Version 1.8.6 reports an unreadable input or incomplete Git diff as setup exit 2,
+instead of creating unverifiable proof. Check whether the diagnostic says the
+command already ran, review its effects, repair access and verify again. See
+[input-read recovery](PROOFRUN_TROUBLESHOOTING.md#an-input-could-not-be-fingerprinted).
+
 ## 3. Check evidence after your next normal edit
 
 Do not create a fake bug or discard real work for the trial. After an ordinary

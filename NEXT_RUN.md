@@ -166,6 +166,15 @@ and replay acceptance passed. Current ProofRun pins select
 Source CI 48470043058 passed all six Python versions. Preserve regular-file
 digest compatibility and the explicit Git-visible link/destination boundary.
 
+On December 10, ProofRun 1.8.6 corrected false-valid unreadable inputs.
+Raise InputSnapshotError/setup exit 2 for incomplete untracked reads/readlink or
+tracked diffs. A failed batch may recover only through complete per-path diffs.
+Initial failure runs no affected check; final failure reports that the command
+already ran and its exit, keeps effects and appends no incomplete receipt.
+Preserve prior history, successful digests, schema v5 and nested/symlink behavior.
+Repair access/configuration and verify freshly, including old placeholder proof.
+Refresh only ProofRun pins after exact public-source acceptance.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

@@ -1,8 +1,22 @@
 # ProofRun status
 
-> Current frozen release: ProofRun v1.8.5.
+> Current frozen release: ProofRun v1.8.6.
 > The original v1.8.1 MVP was frozen on 2026-08-20. Active portfolio direction
 > lives in the root `STATUS.md`.
+
+## Correctness patch on 2026-12-10
+
+- Reproduced VALID evidence after unreadable tracked/untracked contents changed.
+  Untracked I/O errors used a stable sentinel; failed Git diffs could leave empty
+  path digests while repository metadata remained available.
+- Raise InputSnapshotError and return CLI setup exit 2 instead. Require a
+  successful batch or complete per-path fallback; keep recoverable fallback.
+- Initial snapshot failure runs no affected check or receipt append. Final
+  failure reports the command already ran and its exit, preserves effects, and
+  appends no incomplete receipt. Existing history is unchanged.
+- Status/report cannot claim current validity without complete input inspection.
+  Audit/history/help/preview remain available. Successful digests, schema v5,
+  nested/symlink behavior and normal command-failure handling remain.
 
 ## Correctness patch on 2026-12-09
 

@@ -11,6 +11,7 @@ from .core import (
     CheckDefinition,
     DEFAULT_STORE,
     GitInvocationError,
+    InputSnapshotError,
     assess_receipts,
     audit_receipts,
     git_state,
@@ -314,7 +315,7 @@ def _init_preview(
 def main(argv: Sequence[str] | None = None) -> int:
     try:
         return _dispatch(argv)
-    except GitInvocationError as exc:
+    except (GitInvocationError, InputSnapshotError) as exc:
         print(f"proofrun: {exc}", file=sys.stderr)
         return 2
 
