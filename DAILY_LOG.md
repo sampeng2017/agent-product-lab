@@ -4040,6 +4040,13 @@ pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/
 python examples/proofrun-stale-proof/demo.py --installed-command
 ```
 
+Source CI 48712371096 passed Python 3.10–3.15 on the unchanged Ubuntu baseline.
+Final checks passed 76 local links/anchors across nine entry points, ten current
+release claims, old install aliases and preservation of the other five pins.
+Runtime/CLI/tests/package version remain exactly the accepted public source.
+Final guidance is committed/pushed after validation, followed through hosted CI,
+and the owned temporary app/permission-fixture environments are removed afterward.
+
 Source CI 48470043058 passed Python 3.10–3.15 on the unchanged Ubuntu baseline.
 Final checks passed 74 local links/anchors across nine entry points, ten current
 release claims, legacy install aliases and other-five-pin preservation. Runtime,
@@ -4209,3 +4216,36 @@ skip each. Full post-change validation passed 162 product tests (one optional
 skip), twelve byte-identical rebuilds, six installs, all contracts and complete
 integrity. Modified runtime/CLI/tests parse with Python 3.10 grammar and diff
 checks passed. Publish validated source before exact-source acceptance/pin refresh.
+
+Published ce893d898110817271f69e7fad71468cb892a9a6 after validation. Exact
+public-source pipx 1.7.1/Python 3.11 installation passed in owned temporary
+PIPX/XDG/bin/man/cache/log paths. Metadata/module version confirmed the revision
+and 1.8.6; CLI help passed. No startup/PATH configuration or external contacts.
+
+Actual installed CLI acceptance used a nested project with real tracked and
+untracked mode-000 inputs. Preflight verify --json exited 2 with empty stdout,
+no command marker and unchanged store bytes. Current status/report also exited
+2 without a report export. Audit/history/help remained usable. After permission
+repair, fresh verification/strict status passed. Post-command tests wrote input
+bytes, denied access and exited 0 or 7: CLI returned setup 2, stated already-ran
+and the observed exit, kept effects, and left prior receipt bytes unchanged.
+After fixture repair, prior proof was stale and fresh verification recovered.
+Ordinary readable-input command exit 7 still returned/recorded 7 with intact audit.
+
+A previous 1.8.5 readable regular/link receipt stayed valid and auditable. A
+broken-link input remained valid link metadata rather than an unreadable target.
+Existing installed-command replay passed with an owned caller Python environment.
+Acceptance was local macOS, not native Windows or outside adoption evidence.
+No permission changes or retries are performed by the product; only fixtures
+were repaired by the acceptance harness for cleanup and recovery checks.
+
+Only after that acceptance, refreshed the root quick start and ProofRun normal/
+pipx/checkout requirements and current product/trial/recovery/replay links.
+Old 1.8.5 install anchor remains; other five product source pins stay unchanged.
+
+Public install/replay commands (using disposable PIPX/caller paths):
+
+```sh
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@ce893d898110817271f69e7fad71468cb892a9a6#subdirectory=products/proofrun"
+python examples/proofrun-stale-proof/demo.py --installed-command
+```

@@ -27,7 +27,7 @@ For example, install ProofRun from a tested public revision:
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@9bb84c5b5503143ccac0f04f71b2f3c4d4d7d570#subdirectory=products/proofrun"
+python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@ce893d898110817271f69e7fad71468cb892a9a6#subdirectory=products/proofrun"
 proofrun --help
 ```
 

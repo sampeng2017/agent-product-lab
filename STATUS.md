@@ -82,7 +82,19 @@ so they can review effects and repair access before repeating work.
   on Python 3.11/3.14, and 162 portfolio tests (one optional skip), twelve
   reproducible builds, six installs, all contracts and complete integrity.
 - Modified runtime/CLI/tests parse with Python 3.10 grammar; diff checks passed.
-- Public installed acceptance precedes pin refresh; other five pins remain.
+- Public installed acceptance passed before pin refresh; other five pins remain.
+- Public source ce893d898110817271f69e7fad71468cb892a9a6 installed through pipx
+  1.7.1/Python 3.11 on macOS; metadata/module version confirmed the exact source.
+- Actual CLI passed real tracked/untracked permission-denial checks: preflight
+  no command/receipt, blocked current status/report, usable audit/history/help,
+  and repair/recovery. Post-command exits 0/7 reported execution, retained
+  effects/store bytes, and recovered after repair. Normal failure still recorded 7.
+- Previous readable file/link receipts stayed valid/auditable and the existing
+  installed-command replay passed. Only ProofRun consumers advance; other five stay.
+- Source CI 48712371096 passed Python 3.10–3.15. All 76 checked local links and
+  anchors across nine entry points, ten release claims, old install aliases,
+  source-pin preservation and diff checks pass. Runtime/tests remain exactly
+  the accepted public source; no native Windows execution is inferred.
 
 ## Recommended next steps
 

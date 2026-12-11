@@ -173,7 +173,11 @@ Initial failure runs no affected check; final failure reports that the command
 already ran and its exit, keeps effects and appends no incomplete receipt.
 Preserve prior history, successful digests, schema v5 and nested/symlink behavior.
 Repair access/configuration and verify freshly, including old placeholder proof.
-Refresh only ProofRun pins after exact public-source acceptance.
+Exact public-source/legacy receipt/real permission/replay acceptance passed.
+ProofRun consumers select ce893d898110817271f69e7fad71468cb892a9a6; other five
+pins stay. Keep pre/post command distinction and no incomplete receipt append.
+Source CI 48712371096 passed all six supported Python versions. Preserve
+successful digest/schema compatibility and complete-only batch fallback.
 
 ## Required starting inspection
 

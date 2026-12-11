@@ -59,9 +59,9 @@ to public commit `84e76faa7f837a858fe6b6efdea9da8c24856b99`, whose portfolio CI
 passed Python 3.10–3.14 when selected. Current compatibility coverage extends
 through 3.15. The full revision keeps the source selection stable as
 `main` evolves; it is not a release tag or a pin of pip's build dependencies.
-ProofRun uses the validated v1.8.5 correction revision
-`9bb84c5b5503143ccac0f04f71b2f3c4d4d7d570` for untracked symlink evidence,
-retaining nested-project input evidence and actionable Git process-start errors.
+ProofRun uses the validated v1.8.6 correction revision
+`ce893d898110817271f69e7fad71468cb892a9a6` to reject incomplete input snapshots,
+retaining nested-project and symbolic-link state checks.
 WheelContract uses the validated v1.0.7 revision
 `522a66790c1347257e2624ba094ee3a469793f7a` for installed-child executable priority,
 retaining its JSON, launch-error, and schema-version type corrections.
@@ -73,13 +73,20 @@ Their source installations and exposed pipx commands were checked independently.
 <a id="proofrun-182"></a>
 <a id="proofrun-183"></a>
 <a id="proofrun-184"></a>
+<a id="proofrun-185"></a>
 
-### ProofRun 1.8.5
+### ProofRun 1.8.6
 
 ```sh
-python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@9bb84c5b5503143ccac0f04f71b2f3c4d4d7d570#subdirectory=products/proofrun"
+python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@ce893d898110817271f69e7fad71468cb892a9a6#subdirectory=products/proofrun"
 proofrun --help
 ```
+
+Version 1.8.6 reports unreadable inputs or incomplete Git diffs as setup exit 2.
+The diagnostic says whether the affected command already ran; review effects,
+repair access/configuration and verify again. No incomplete receipt is appended;
+existing history and successful input hashes stay unchanged. See
+[input-read recovery](PROOFRUN_TROUBLESHOOTING.md#an-input-could-not-be-fingerprinted).
 
 Version 1.8.5 detects changes to untracked symlink targets and file/link type
 without reading the destination. After upgrading, run fresh verification for
@@ -286,7 +293,7 @@ entire quoted source requirement from the chosen tool's section. For example,
 choose either of these, not a same-named package from an index:
 
 ```sh
-pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@9bb84c5b5503143ccac0f04f71b2f3c4d4d7d570#subdirectory=products/proofrun"
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@ce893d898110817271f69e7fad71468cb892a9a6#subdirectory=products/proofrun"
 proofrun --help
 ```
 
@@ -372,11 +379,11 @@ Clone the repository, select a revision, then install one product directory:
 ```sh
 git clone https://github.com/sampeng2017/agent-product-lab.git
 cd agent-product-lab
-git checkout 9bb84c5b5503143ccac0f04f71b2f3c4d4d7d570
+git checkout ce893d898110817271f69e7fad71468cb892a9a6
 python -m pip install ./products/proofrun
 ```
 
-That revision selects ProofRun 1.8.5. For WheelContract 1.0.7, select its
+That revision selects ProofRun 1.8.6. For WheelContract 1.0.7, select its
 independently tested correction revision before installing:
 
 ```sh
