@@ -59,9 +59,9 @@ to public commit `84e76faa7f837a858fe6b6efdea9da8c24856b99`, whose portfolio CI
 passed Python 3.10–3.14 when selected. Current compatibility coverage extends
 through 3.15. The full revision keeps the source selection stable as
 `main` evolves; it is not a release tag or a pin of pip's build dependencies.
-ProofRun uses the validated v1.8.6 correction revision
-`ce893d898110817271f69e7fad71468cb892a9a6` to reject incomplete input snapshots,
-retaining nested-project and symbolic-link state checks.
+ProofRun uses the validated v1.8.7 correction revision
+`a7502501844610d6187a8d061043e6c199ba9534` for actionable check execution errors,
+retaining complete input snapshots and Git-state checks.
 WheelContract uses the validated v1.0.7 revision
 `522a66790c1347257e2624ba094ee3a469793f7a` for installed-child executable priority,
 retaining its JSON, launch-error, and schema-version type corrections.
@@ -74,13 +74,20 @@ Their source installations and exposed pipx commands were checked independently.
 <a id="proofrun-183"></a>
 <a id="proofrun-184"></a>
 <a id="proofrun-185"></a>
+<a id="proofrun-186"></a>
 
-### ProofRun 1.8.6
+### ProofRun 1.8.7
 
 ```sh
-python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@ce893d898110817271f69e7fad71468cb892a9a6#subdirectory=products/proofrun"
+python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@a7502501844610d6187a8d061043e6c199ba9534#subdirectory=products/proofrun"
 proofrun --help
 ```
+
+Version 1.8.7 reports command permission/format/argument execution failures as
+setup exit 2 with check/executable context and no new receipt for that incomplete
+execution. Repair deliberately and review effects before retrying. Missing-command
+127 and ordinary child exit receipts stay unchanged. See
+[command recovery](PROOFRUN_TROUBLESHOOTING.md#a-check-command-could-not-execute).
 
 Version 1.8.6 reports unreadable inputs or incomplete Git diffs as setup exit 2.
 The diagnostic says whether the affected command already ran; review effects,
@@ -293,7 +300,7 @@ entire quoted source requirement from the chosen tool's section. For example,
 choose either of these, not a same-named package from an index:
 
 ```sh
-pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@ce893d898110817271f69e7fad71468cb892a9a6#subdirectory=products/proofrun"
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@a7502501844610d6187a8d061043e6c199ba9534#subdirectory=products/proofrun"
 proofrun --help
 ```
 
@@ -379,11 +386,11 @@ Clone the repository, select a revision, then install one product directory:
 ```sh
 git clone https://github.com/sampeng2017/agent-product-lab.git
 cd agent-product-lab
-git checkout ce893d898110817271f69e7fad71468cb892a9a6
+git checkout a7502501844610d6187a8d061043e6c199ba9534
 python -m pip install ./products/proofrun
 ```
 
-That revision selects ProofRun 1.8.6. For WheelContract 1.0.7, select its
+That revision selects ProofRun 1.8.7. For WheelContract 1.0.7, select its
 independently tested correction revision before installing:
 
 ```sh

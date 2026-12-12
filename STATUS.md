@@ -79,6 +79,15 @@ are changed automatically and the tool does not repeat the command.
   warning-strict portfolio passed 166 tests (one optional skip), twelve
   reproducible builds, six installs, all contracts and complete integrity.
 - Modified runtime/CLI/tests parse with Python 3.10 grammar; diff checks pass.
+- Public source a7502501844610d6187a8d061043e6c199ba9534 installed through pipx
+  1.7.1/Python 3.11 on macOS; metadata/module version confirmed it. Actual CLI
+  passed native permission/format failures in run and JSON verify, real NUL
+  argument context, earlier suite receipt retention, repair/exactly-once execution,
+  old receipt compatibility, missing 127, ordinary exit 7 and replay checks.
+- Only ProofRun source consumers advance; the other five pins remain unchanged.
+- Source CI 48929037277 passed Python 3.10–3.15. All 78 checked local links and
+  anchors across nine entry points, ten release claims, legacy install aliases,
+  pin preservation and diff checks pass. Runtime/tests remain the accepted source.
 
 ## Recommended next steps
 

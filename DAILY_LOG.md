@@ -4040,6 +4040,13 @@ pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/
 python examples/proofrun-stale-proof/demo.py --installed-command
 ```
 
+Source CI 48929037277 passed Python 3.10–3.15 on the unchanged Ubuntu baseline.
+Final checks passed 78 local links/anchors across nine entry points, ten current
+release claims, legacy install aliases and other-five-pin preservation. Runtime,
+CLI/tests/package version remain exactly the accepted public source. Final
+guidance is committed/pushed after validation, followed through hosted CI; owned
+temporary app/native-script/replay environments are removed afterward.
+
 Source CI 48712371096 passed Python 3.10–3.15 on the unchanged Ubuntu baseline.
 Final checks passed 76 local links/anchors across nine entry points, ten current
 release claims, old install aliases and preservation of the other five pins.
@@ -4310,3 +4317,31 @@ skip), twelve byte-identical rebuilds, six installs, all release/behavior
 contracts and complete integrity. Modified runtime/CLI/tests parse with Python
 3.10 grammar; diff checks passed. Publish validated source before exact public
 installation and consumer-pin refresh.
+
+Published validated source a7502501844610d6187a8d061043e6c199ba9534. Exact
+public-source pipx 1.7.1/Python 3.11 installation passed in owned temporary
+PIPX/XDG/bin/man/cache/log paths. Metadata/module version confirmed the revision
+and 1.8.7. No user startup/PATH settings or external contacts were changed.
+
+Actual CLI acceptance used a nested project and tracked script path with spaces.
+Permission-denied and valid-shell-text-without-header format failures returned
+setup 2 in both run and JSON verify: no traceback, no command marker and unchanged
+prior store bytes. A real manifest NUL argument error named its check and kept
+stdout empty. A two-check suite retained its first completed receipt when the
+second could not execute, without fabricating a partial suite JSON/result.
+Deliberate fixture repair executed the script exactly once and restored valid
+proof. Missing-command 127 and ordinary exit 7 still recorded their actual
+legacy outcomes with an intact audit. A prior 1.8.6 receipt stayed valid/auditable;
+the existing installed-command replay passed with an owned caller Python.
+
+Only after public acceptance, refreshed ProofRun normal/pipx/checkout/root quick-
+start requirements and current product/trial/recovery/replay links. Retained old
+1.8.6 install alias; other five pins stay. This is local macOS acceptance, not
+native Windows execution or outside-user adoption.
+
+Public install/replay commands (with disposable PIPX/caller paths):
+
+```sh
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@a7502501844610d6187a8d061043e6c199ba9534#subdirectory=products/proofrun"
+python examples/proofrun-stale-proof/demo.py --installed-command
+```

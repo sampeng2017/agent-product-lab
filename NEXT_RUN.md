@@ -185,7 +185,12 @@ CheckExecutionError and CLI setup exit 2 with check/executable context. No
 incomplete receipt is appended; earlier completed suite receipts remain.
 Preserve FileNotFound-to-127, actual child exits, schema v5, input digests and
 subprocess cleanup. No shell fallback, permission repair or retry. Refresh only
-ProofRun consumers after exact public-source acceptance.
+ProofRun consumers after exact public-source acceptance. That acceptance passed,
+including actual permission/format/NUL cases, repair, prior receipt compatibility,
+earlier suite results, legacy exits and the existing replay. Current consumers
+select a7502501844610d6187a8d061043e6c199ba9534; other five pins stay unchanged.
+Source CI 48929037277 passed all six Python jobs. Keep incomplete execution,
+completed child failure and prior receipt audit as distinct outcomes.
 
 ## Required starting inspection
 
