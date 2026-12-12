@@ -1084,3 +1084,14 @@ Keep success hashes, schema/history and normal failure semantics. No permission
 repair, silent exclusion, retry, incomplete receipt or new mandatory gate.
 Retain only with preflight no-execution, postflight effect/history preservation,
 portable fault coverage, live POSIX checks and exact public-source acceptance.
+
+## Explain verification executable failures without tracebacks — 2026-12-11
+
+Real non-executable and bad-format scripts exposed an adoption blocker: ProofRun
+raised raw OS exceptions. Invalid argument errors also lacked check context.
+Select narrowly wrapped execution setup errors with no fabricated receipt,
+retaining missing-command 127 and normal child exits. Keep subprocess.run's
+existing lifecycle instead of adding a new process manager. Retain only with
+real repair, history preservation, JSON behavior, ordinary failure controls and
+exact public-source acceptance before consumer-pin changes. No automatic chmod,
+shell inference, repeat execution, new dependency or mandatory gate.

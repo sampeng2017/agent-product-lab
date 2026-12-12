@@ -83,6 +83,10 @@ instead of creating unverifiable proof. Check whether the diagnostic says the
 command already ran, review its effects, repair access and verify again. See
 [input-read recovery](PROOFRUN_TROUBLESHOOTING.md#an-input-could-not-be-fingerprinted).
 
+If the command itself cannot execute, 1.8.7 names the check/executable and returns
+setup exit 2. Review its launcher, permissions, arguments and any effects before
+retrying; see [command recovery](PROOFRUN_TROUBLESHOOTING.md#a-check-command-could-not-execute).
+
 ## 3. Check evidence after your next normal edit
 
 Do not create a fake bug or discard real work for the trial. After an ordinary

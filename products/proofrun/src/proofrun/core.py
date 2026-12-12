@@ -32,6 +32,10 @@ class InputSnapshotError(RuntimeError):
     """A Git-visible input could not be fingerprinted completely."""
 
 
+class CheckExecutionError(RuntimeError):
+    """The check command could not complete execution reliably."""
+
+
 @dataclass(frozen=True)
 class GitState:
     available: bool
@@ -492,6 +496,13 @@ def run_check(
         command_exit_code = completed.returncode
     except FileNotFoundError:
         command_exit_code = 127
+    except (OSError, ValueError) as exc:
+        reason = (exc.strerror if isinstance(exc, OSError) else str(exc)) or type(exc).__name__
+        raise CheckExecutionError(
+            f"check {name!r} could not complete command {command[0]!r}: {reason}. "
+            "No receipt was appended. Check executable permissions, interpreter, "
+            "arguments and working-directory access; review any effects before retrying."
+        ) from exc
     duration_ms = round((time.monotonic() - start) * 1000)
     try:
         state_after = git_state(repository_cwd)

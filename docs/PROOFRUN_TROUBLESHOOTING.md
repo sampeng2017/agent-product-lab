@@ -28,6 +28,7 @@ check the diagnostic, working directory, store, and check name first.
 | `no receipt` / `MISSING` | Check the name and store. Run the intended check; status itself does not verify. |
 | `cannot start Git` (1.8.3+) | Setup exit 2: check Git installation, PATH, and working-directory access. A failed initial Git snapshot runs no check and appends no receipt. |
 | `cannot fingerprint ... input` (1.8.6+) | Setup exit 2: restore input access or repair Git diff configuration. The diagnostic says whether the check ran; no new receipt is appended for that incomplete check. |
+| `could not complete command` (1.8.7+) | Setup exit 2: review the named check's executable permissions, interpreter, arguments and directory access. No receipt is added for incomplete execution; review effects before retrying. |
 | `failed` | Read the test/command failure and `receipt.command_exit_code`. Fix it, then verify again. |
 | `repository state unavailable` (1.8.2+) | Check `git status` in the intended project. Restore Git access and verify again; an old receipt with `receipt.git.available = false` cannot prove the current code. |
 | `repository changed during check` | Inspect the receipt's mutation paths. Move intentional edits before verification. |
@@ -50,6 +51,25 @@ The unavailable-context result assumes Git can start. Since 1.8.3, an OS-level
 Git launch error is setup exit 2 with a diagnostic, not a traceback. Help,
 audit, history, and initialization preview do not require Git. A missing
 verification command still records exit 127; it is not a missing-Git setup error.
+
+## A check command could not execute
+
+ProofRun 1.8.7 reports OS execution errors and invalid subprocess arguments as
+setup exit 2 with the check name and executable. Common examples are a script
+without executable permission, a file with an invalid executable format, or an
+argument containing a NUL. These failures no longer expose a traceback or only
+an unqualified argument error.
+
+Review the script's intended launcher/header, executable permissions, arguments
+and working directory. Repair the command deliberately, review any effects, then
+verify again. ProofRun does not change permissions, infer a shell or repeat the
+command. No receipt is fabricated when execution cannot complete reliably;
+earlier or concurrent completed checks can retain their own receipts.
+
+Missing-command errors keep their recorded exit 127, and ordinary child failures
+keep their actual exit codes and receipts. JSON setup errors leave stdout empty
+and put the diagnostic on stderr. Audit/history remain available. There is no
+receipt migration or deletion required.
 
 ## An input could not be fingerprinted
 

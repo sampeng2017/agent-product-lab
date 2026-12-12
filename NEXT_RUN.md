@@ -179,6 +179,14 @@ pins stay. Keep pre/post command distinction and no incomplete receipt append.
 Source CI 48712371096 passed all six supported Python versions. Preserve
 successful digest/schema compatibility and complete-only batch fallback.
 
+On December 11, ProofRun 1.8.7 corrected unhandled check execution failures.
+OS/ValueError failures from the existing subprocess.run call raise
+CheckExecutionError and CLI setup exit 2 with check/executable context. No
+incomplete receipt is appended; earlier completed suite receipts remain.
+Preserve FileNotFound-to-127, actual child exits, schema v5, input digests and
+subprocess cleanup. No shell fallback, permission repair or retry. Refresh only
+ProofRun consumers after exact public-source acceptance.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

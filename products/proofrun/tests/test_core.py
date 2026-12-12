@@ -211,6 +211,97 @@ class ProofRunTests(unittest.TestCase):
         self.assertEqual(failed["command_exit_code"], 127)
         self.assertTrue(store.read_bytes().startswith(original))
 
+    def test_check_execution_errors_are_setup_errors_without_new_receipts(self) -> None:
+        store = self.root / ".proofrun" / "receipts.jsonl"
+        (self.root / "proofrun.toml").write_text(
+            '[checks.unit]\ncommand = ["fixture-runner"]\n', encoding="utf-8"
+        )
+        run_check(name="prior", command=[sys.executable, "-c", "pass"], cwd=self.root, store=store)
+        before = store.read_bytes()
+        original = subprocess.run
+        for error in (PermissionError(13, "Permission denied"), OSError(8, "Exec format error"), ValueError("embedded null byte")):
+            with self.subTest(error=type(error).__name__):
+                def cannot_execute(argv, **kwargs):
+                    if argv[0] == "fixture-runner":
+                        raise error
+                    return original(argv, **kwargs)
+                output, errors = io.StringIO(), io.StringIO()
+                with (
+                    patch("proofrun.core.subprocess.run", side_effect=cannot_execute),
+                    patch("proofrun.cli.Path.cwd", return_value=self.root),
+                    redirect_stdout(output), redirect_stderr(errors),
+                ):
+                    self.assertEqual(main(["verify", "--json", "unit"]), 2)
+                self.assertEqual(output.getvalue(), "")
+                self.assertIn("could not complete command", errors.getvalue())
+                self.assertIn("No receipt was appended", errors.getvalue())
+                self.assertNotIn("Traceback", errors.getvalue())
+                self.assertEqual(store.read_bytes(), before)
+        self.assertTrue(all(item["state"] == "valid" for item in audit_receipts(load_receipts(store))))
+
+    @unittest.skipIf(os.name == "nt", "live executable-format fixture uses POSIX scripts")
+    def test_real_check_permission_and_format_errors_recover_without_rewriting_history(self) -> None:
+        script = self.root / "check script.sh"
+        store = self.root / ".proofrun" / "receipts.jsonl"
+        marker = store.parent / "ran"
+        for name, body, mode in (
+            ("permission", "#!/bin/sh\n: > .proofrun/ran\n", 0o600),
+            ("format", "not an executable format\n", 0o700),
+        ):
+            with self.subTest(name=name):
+                script.write_text(body, encoding="utf-8")
+                script.chmod(mode)
+                output, errors = io.StringIO(), io.StringIO()
+                with patch("proofrun.cli.Path.cwd", return_value=self.root), redirect_stdout(output), redirect_stderr(errors):
+                    code = main(["run", "--name", name, "--", str(script)])
+                self.assertEqual(code, 2)
+                self.assertEqual(output.getvalue(), "")
+                self.assertIn("could not complete command", errors.getvalue())
+                self.assertFalse(marker.exists())
+                self.assertEqual(load_receipts(store), [])
+        script.write_text("#!/bin/sh\n: > .proofrun/ran\n", encoding="utf-8")
+        script.chmod(0o700)
+        with patch("proofrun.cli.Path.cwd", return_value=self.root), redirect_stdout(io.StringIO()):
+            self.assertEqual(main(["run", "--name", "repaired", "--", str(script)]), 0)
+        self.assertTrue(marker.exists())
+        self.assertEqual([item["name"] for item in load_receipts(store)], ["repaired"])
+
+    def test_missing_commands_and_ordinary_nonzero_exits_keep_receipt_behavior(self) -> None:
+        store = self.root / ".proofrun" / "receipts.jsonl"
+        for name, command, expected in (
+            ("missing", [str(self.root / "absent-command")], 127),
+            ("failed", [sys.executable, "-c", "raise SystemExit(7)"], 7),
+        ):
+            with self.subTest(name=name):
+                code, receipt = run_check(name=name, command=command, cwd=self.root, store=store)
+                self.assertEqual(code, expected)
+                self.assertEqual(receipt["command_exit_code"], expected)
+                self.assertEqual(receipt["schema_version"], 5)
+        self.assertEqual([item["name"] for item in load_receipts(store)], ["missing", "failed"])
+        self.assertTrue(all(item["state"] == "valid" for item in audit_receipts(load_receipts(store))))
+
+    def test_check_execution_error_keeps_earlier_completed_suite_receipts(self) -> None:
+        (self.root / "proofrun.toml").write_text(
+            "[checks.first]\ncommand = " + json.dumps([sys.executable, "-c", "pass"])
+            + '\n[checks.second]\ncommand = ["fixture-runner"]\n', encoding="utf-8"
+        )
+        original = subprocess.run
+        def cannot_execute(argv, **kwargs):
+            if argv[0] == "fixture-runner":
+                raise PermissionError(13, "Permission denied")
+            return original(argv, **kwargs)
+        errors = io.StringIO()
+        with (
+            patch("proofrun.core.subprocess.run", side_effect=cannot_execute),
+            patch("proofrun.cli.Path.cwd", return_value=self.root),
+            redirect_stdout(io.StringIO()), redirect_stderr(errors),
+        ):
+            self.assertEqual(main(["verify"]), 2)
+        receipts = load_receipts(self.root / ".proofrun" / "receipts.jsonl")
+        self.assertEqual([item["name"] for item in receipts], ["first"])
+        self.assertTrue(all(item["state"] == "valid" for item in audit_receipts(receipts)))
+        self.assertIn("second", errors.getvalue())
+
     def test_untracked_read_error_stops_check_and_json_output(self) -> None:
         source = self.root / "input.txt"
         source.write_text("input\n", encoding="utf-8")

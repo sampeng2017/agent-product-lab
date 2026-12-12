@@ -4249,3 +4249,64 @@ Public install/replay commands (using disposable PIPX/caller paths):
 pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@ce893d898110817271f69e7fad71468cb892a9a6#subdirectory=products/proofrun"
 python examples/proofrun-stale-proof/demo.py --installed-command
 ```
+
+## 2026-12-11 19:55 PST — actionable check execution errors
+
+Started clean/synchronized at 4973d29. Inspected Git/history, memory, root README,
+STATUS/DAILY_LOG/NEXT_RUN, product docs/handoffs, code/tests, active To-Sam,
+opportunities, validator/workflow and public GitHub issues/CI/license/origin.
+Baseline 48712991487 green; public/MIT; no all-state feedback or new Sam reply.
+Optional outreach attempt 1/3 remains separate; no messages/issues sent.
+Full warning-strict baseline passed 162 tests (one optional skip), twelve
+reproducible builds, six installs and all contracts/integrity checks.
+
+Selected actual verification setup friction over another internal gate/guide.
+A readable check script without executable bits raised PermissionError; an
+executable file without a valid format raised OSError; an embedded-NUL argument
+raised ValueError. Run/library execution could expose raw tracebacks; verify's
+old ValueError handler gave only generic text without check context. These are
+incomplete executions, not trustworthy child exit results to fabricate/store.
+
+Retention gate: clear setup 2/context, no new receipt for incomplete execution,
+unchanged prior history and ordinary failure semantics, plus successful repair.
+Four regressions first: old code failed one assertion and raised five errors;
+missing-command 127 and ordinary exit 7 already passed. Coverage checks portable
+PermissionError/format OSError/ValueError, JSON stdout/stderr, byte-identical prior
+store, real POSIX scripts and repair, and earlier completed suite receipts.
+
+CheckExecutionError now wraps only OS/ValueError failures around the existing
+subprocess.run call. FileNotFoundError remains the earlier legacy 127 path.
+Main CLI returns setup 2 with check, executable, failure reason and repair/effect
+review guidance. No receipt is appended for incomplete execution. Keep existing
+subprocess lifecycle/interrupt cleanup, snapshots, schema v5, successful hashes,
+ordinary child exits and prior/concurrent completed receipts. Do not claim every
+OS failure means the process never started; review effects before repeating.
+No automatic chmod, shell fallback, permission change or retry.
+
+Focused suites passed 74 tests on Python 3.11/3.14 with warnings as errors (one
+optional skip each). Updated ProofRun 1.8.7 package/runtime/current docs/index,
+plus trial and recovery guidance distinguishing setup 2, missing-command 127
+and actual command failure. Live executable fixtures skip Windows; portable
+injected-error coverage remains. No new dependency, CLI, workflow or gate.
+
+Inspection/run commands:
+
+```sh
+git status --short --branch
+git log -4 --oneline
+gh run list --repo sampeng2017/agent-product-lab --limit 2 --json databaseId,headSha,status,conclusion,url
+gh issue list --repo sampeng2017/agent-product-lab --state all --limit 10
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.11 -B -m unittest discover -s products/proofrun/tests -v
+```
+
+Repeat focused tests with python3.14. Adopter commands remain proofrun run/verify
+and proofrun status --require-valid. Validate before publication, then exact
+public-source acceptance before only ProofRun pin changes. Other five pins and
+December 19 review stay. No external outreach or adoption claim.
+
+Full post-change warning-strict portfolio passed 166 product tests (one optional
+skip), twelve byte-identical rebuilds, six installs, all release/behavior
+contracts and complete integrity. Modified runtime/CLI/tests parse with Python
+3.10 grammar; diff checks passed. Publish validated source before exact public
+installation and consumer-pin refresh.

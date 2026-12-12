@@ -9,6 +9,7 @@ from typing import Sequence
 
 from .core import (
     CheckDefinition,
+    CheckExecutionError,
     DEFAULT_STORE,
     GitInvocationError,
     InputSnapshotError,
@@ -315,7 +316,7 @@ def _init_preview(
 def main(argv: Sequence[str] | None = None) -> int:
     try:
         return _dispatch(argv)
-    except (GitInvocationError, InputSnapshotError) as exc:
+    except (CheckExecutionError, GitInvocationError, InputSnapshotError) as exc:
         print(f"proofrun: {exc}", file=sys.stderr)
         return 2
 

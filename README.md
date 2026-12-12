@@ -73,8 +73,8 @@ is clean; keep intentional artifacts outside the scan and inspect what changed.
 
 - [ProofRun](products/proofrun/README.md) — local-first verification receipts
   for agent-assisted development. The original local MVP was frozen on
-  2026-08-19; v1.8.6 reports incomplete input snapshots as setup errors,
-  retaining nested-project and symbolic-link evidence checks.
+  2026-08-19; v1.8.7 gives actionable errors when a check cannot execute,
+  retaining input-snapshot, nested-project and symbolic-link evidence checks.
 - [AgentScope](products/agentscope/README.md) — local instruction-scope debugger
   for coding-agent repositories. The v1.0.0 local MVP compares named client
   profiles, models explicit Copilot CLI session, target, and additional-directory

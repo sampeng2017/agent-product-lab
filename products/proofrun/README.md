@@ -1,6 +1,6 @@
 # ProofRun
 
-> **Portfolio status:** ProofRun v1.8.6 is the current frozen local MVP.
+> **Portfolio status:** ProofRun v1.8.7 is the current frozen local MVP.
 > The original v1.8.1 MVP moved into this product folder on 2026-08-20.
 > Development commands below should be run from this directory.
 
@@ -155,6 +155,20 @@ Restore input access or repair Git diff configuration, review any command
 effects, then verify again. Keep existing history. Earlier receipts that used
 unreadable placeholders need fresh verification after repair. Schema v5 and
 successfully read file/link digests are unchanged.
+
+Version 1.8.7 reports check execution setup failures without a traceback.
+Permission-denied executables, invalid executable formats, invalid arguments
+such as embedded NULs, and other OS execution errors return setup exit 2 with
+the check name, executable and repair guidance. The affected check appends no
+receipt, and earlier completed receipts remain intact. Library callers receive
+`CheckExecutionError` for these failures.
+
+Review the intended permissions, interpreter, arguments and directory access,
+then verify again. Review any command effects before repeating work; no automatic
+repair, shell fallback or retry is performed. JSON setup errors leave stdout
+empty and report the diagnostic on stderr. Missing-command errors retain the
+existing recorded exit 127; ordinary command exits, receipt schema v5, input
+fingerprints and audit/history behavior remain unchanged.
 
 Use `--max-age-hours 0` to disable the age limit and `--json` for
 machine-readable output. When a receipt goes stale because the working tree

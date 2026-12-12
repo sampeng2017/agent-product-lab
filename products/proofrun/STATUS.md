@@ -1,8 +1,20 @@
 # ProofRun status
 
-> Current frozen release: ProofRun v1.8.6.
+> Current frozen release: ProofRun v1.8.7.
 > The original v1.8.1 MVP was frozen on 2026-08-20. Active portfolio direction
 > lives in the root `STATUS.md`.
+
+## Correctness patch on 2026-12-11
+
+- Reproduced uncaught PermissionError/executable-format OSError and missing
+  command context for embedded-NUL ValueError. Run/library execution failures
+  could produce tracebacks; verify's old ValueError diagnostic was generic.
+- Wrap only OS/ValueError failures around command execution in CheckExecutionError;
+  CLI returns setup exit 2 with check/executable context and repair guidance.
+- No receipt is fabricated for incomplete execution; prior/completed suite
+  receipts remain. Missing-command exit 127 and actual child exits stay recorded.
+- Preserve subprocess execution/cleanup, snapshots, schema v5 and input hashes.
+  No automatic permission repair, shell fallback or repeated command execution.
 
 ## Correctness patch on 2026-12-10
 
