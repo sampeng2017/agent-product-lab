@@ -4040,6 +4040,13 @@ pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/
 python examples/proofrun-stale-proof/demo.py --installed-command
 ```
 
+Source CI 49065699066 passed Python 3.10–3.15 on the unchanged Ubuntu baseline.
+Final checks passed 80 local links/anchors across nine entry points, ten current
+release claims, legacy install aliases and other-five-pin preservation. Runtime,
+CLI/tests/package version remain exactly the accepted public source. Final
+guidance is committed/pushed after validation, followed through hosted CI; owned
+temporary app, permission-store, partial-tail and replay fixtures are removed.
+
 Source CI 48929037277 passed Python 3.10–3.15 on the unchanged Ubuntu baseline.
 Final checks passed 78 local links/anchors across nine entry points, ten current
 release claims, legacy install aliases and other-five-pin preservation. Runtime,
@@ -4410,3 +4417,35 @@ Full post-change warning-strict validation passed 170 product tests (one optiona
 skip), twelve byte-identical rebuilds, six installs, all contracts and complete
 integrity. Modified runtime/CLI/tests parse with Python 3.10 grammar; diff checks
 passed. Publish validated source before exact public acceptance and pin changes.
+
+Published validated source f4fe9cfee3db2e4b7b9a99fa4fafd172cff76956. Exact
+public-source pipx 1.7.1/Python 3.11 installation passed in owned temporary
+PIPX/XDG/bin/man/cache/log paths; metadata/module version confirmed the revision
+and 1.8.8. No user startup/PATH setting or external contacts changed.
+
+Actual installed CLI acceptance from a nested project passed store preparation
+failure before any command, then real read-only-store append errors after
+execution attempts with known results 0, 7 and legacy missing-command 127. Effects
+occurred exactly once for the two actual commands, prior store bytes stayed
+unchanged, and history/audit remained usable while writes were denied. Real
+store-read and sibling-lock denial returned setup 2 without false empty data or
+tracebacks; fixture repair restored inspection without history rewriting.
+
+A deliberately malformed partial-tail copy stayed unchanged and audit reported
+setup 2; this was a fixture, not a claim of native disk-full behavior. Portable
+unit fault probes separately cover actual partial append and complete-before-
+late-error paths. The public CLI retained old receipt validity/audit, normal
+missing 127 and failure 7 outcomes, fresh verification and the existing installed-
+command replay. No native Windows or outside-user adoption is inferred.
+
+Only after public acceptance, refreshed ProofRun root quick start, normal/pipx/
+checkout requirements and current product/trial/recovery/replay links. Retained
+old 1.8.7 alias; other five source pins stay. No store or command repair/retry
+is implemented by the product; all fixture permission repair was harness-owned.
+
+Public install/replay commands (with disposable PIPX/caller paths):
+
+```sh
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@f4fe9cfee3db2e4b7b9a99fa4fafd172cff76956#subdirectory=products/proofrun"
+python examples/proofrun-stale-proof/demo.py --installed-command
+```

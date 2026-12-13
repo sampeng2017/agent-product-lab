@@ -59,9 +59,9 @@ to public commit `84e76faa7f837a858fe6b6efdea9da8c24856b99`, whose portfolio CI
 passed Python 3.10–3.14 when selected. Current compatibility coverage extends
 through 3.15. The full revision keeps the source selection stable as
 `main` evolves; it is not a release tag or a pin of pip's build dependencies.
-ProofRun uses the validated v1.8.7 correction revision
-`a7502501844610d6187a8d061043e6c199ba9534` for actionable check execution errors,
-retaining complete input snapshots and Git-state checks.
+ProofRun uses the validated v1.8.8 correction revision
+`f4fe9cfee3db2e4b7b9a99fa4fafd172cff76956` for receipt storage failure diagnostics,
+retaining input and check execution error handling.
 WheelContract uses the validated v1.0.7 revision
 `522a66790c1347257e2624ba094ee3a469793f7a` for installed-child executable priority,
 retaining its JSON, launch-error, and schema-version type corrections.
@@ -75,13 +75,20 @@ Their source installations and exposed pipx commands were checked independently.
 <a id="proofrun-184"></a>
 <a id="proofrun-185"></a>
 <a id="proofrun-186"></a>
+<a id="proofrun-187"></a>
 
-### ProofRun 1.8.7
+### ProofRun 1.8.8
 
 ```sh
-python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@a7502501844610d6187a8d061043e6c199ba9534#subdirectory=products/proofrun"
+python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@f4fe9cfee3db2e4b7b9a99fa4fafd172cff76956#subdirectory=products/proofrun"
 proofrun --help
 ```
+
+Version 1.8.8 reports store preparation/read/lock/write failures as setup exit 2.
+A post-execution error says the attempt completed and persistence is unconfirmed:
+new data may be absent, partial or complete. Preserve the store, review effects
+and inspect history/audit after repair before repeating work. Successful bytes/
+schema stay compatible; see [storage recovery](PROOFRUN_TROUBLESHOOTING.md#receipt-storage-failed).
 
 Version 1.8.7 reports command permission/format/argument execution failures as
 setup exit 2 with check/executable context and no new receipt for that incomplete
@@ -300,7 +307,7 @@ entire quoted source requirement from the chosen tool's section. For example,
 choose either of these, not a same-named package from an index:
 
 ```sh
-pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@a7502501844610d6187a8d061043e6c199ba9534#subdirectory=products/proofrun"
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@f4fe9cfee3db2e4b7b9a99fa4fafd172cff76956#subdirectory=products/proofrun"
 proofrun --help
 ```
 
@@ -386,11 +393,11 @@ Clone the repository, select a revision, then install one product directory:
 ```sh
 git clone https://github.com/sampeng2017/agent-product-lab.git
 cd agent-product-lab
-git checkout a7502501844610d6187a8d061043e6c199ba9534
+git checkout f4fe9cfee3db2e4b7b9a99fa4fafd172cff76956
 python -m pip install ./products/proofrun
 ```
 
-That revision selects ProofRun 1.8.7. For WheelContract 1.0.7, select its
+That revision selects ProofRun 1.8.8. For WheelContract 1.0.7, select its
 independently tested correction revision before installing:
 
 ```sh

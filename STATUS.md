@@ -80,6 +80,15 @@ instead of a traceback, without automatic store modification or command retries.
   portfolio passed 170 tests (one optional skip), twelve reproducible builds,
   six installs, all contracts and complete integrity. Modified runtime/CLI/tests
   parse with Python 3.10 grammar; diff checks passed.
+- Public source f4fe9cfee3db2e4b7b9a99fa4fafd172cff76956 installed through pipx
+  1.7.1/Python 3.11 on macOS; metadata/module version confirmed it. Actual CLI
+  passed preparation-no-execution, read-only store results 0/7/127, effects
+  exactly once, read/lock errors, inspection/recovery, prior receipt compatibility,
+  ordinary exits and the existing replay. A malformed-tail fixture was preserved.
+- Only ProofRun source consumers advance; the other five pins stay unchanged.
+- Source CI 49065699066 passed Python 3.10–3.15. All 80 checked local links and
+  anchors across nine entry points, ten release claims, legacy install aliases,
+  pin preservation and diff checks pass. Runtime/tests remain the accepted source.
 
 ## Recommended next steps
 

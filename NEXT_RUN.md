@@ -198,7 +198,11 @@ check preparation says not started; post-attempt errors include the known
 command result and say persistence unconfirmed. A failed save may leave partial
 or complete data. Preserve/audit after repair before deciding to repeat; no
 rollback/truncation/chmod/retry. Keep schema v5, successful bytes, sealing and
-short locking scope. Refresh only ProofRun pins after public acceptance.
+short locking scope. Exact public acceptance passed, including native storage
+errors, effects/history, recovery, ordinary outcomes and the replay. Current
+consumers select f4fe9cfee3db2e4b7b9a99fa4fafd172cff76956; five others stay.
+Source CI 49065699066 passed all six Python jobs. Keep execution completion,
+persistence confirmation and receipt audit as distinct outcomes.
 
 ## Required starting inspection
 
