@@ -192,6 +192,14 @@ select a7502501844610d6187a8d061043e6c199ba9534; other five pins stay unchanged.
 Source CI 48929037277 passed all six Python jobs. Keep incomplete execution,
 completed child failure and prior receipt audit as distinct outcomes.
 
+On December 12, ProofRun 1.8.8 added truthful receipt-storage error handling.
+ReceiptStoreError/setup 2 covers preparation/read/lock/persistence I/O. Before-
+check preparation says not started; post-attempt errors include the known
+command result and say persistence unconfirmed. A failed save may leave partial
+or complete data. Preserve/audit after repair before deciding to repeat; no
+rollback/truncation/chmod/retry. Keep schema v5, successful bytes, sealing and
+short locking scope. Refresh only ProofRun pins after public acceptance.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

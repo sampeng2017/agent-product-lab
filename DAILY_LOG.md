@@ -4345,3 +4345,68 @@ Public install/replay commands (with disposable PIPX/caller paths):
 pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@a7502501844610d6187a8d061043e6c199ba9534#subdirectory=products/proofrun"
 python examples/proofrun-stale-proof/demo.py --installed-command
 ```
+
+## 2026-12-12 20:01 PST — distinguish execution from receipt persistence
+
+Started clean/synchronized at f12e4e4. Inspected Git/history, memory, root README,
+STATUS/DAILY_LOG/NEXT_RUN, product docs/handoffs, code/tests, active To-Sam,
+opportunities, validator/workflow and public GitHub issues/CI/license/origin.
+Baseline 48929542260 green; public/MIT; no all-state feedback or new Sam reply.
+Optional outreach attempt 1/3 remains separate; no contacts/messages/issues sent.
+Full warning-strict baseline passed 166 tests (one optional skip), twelve
+reproducible builds, six installs and all contracts/integrity checks.
+
+Selected a real storage workflow failure over another guide or internal gate.
+A read-only store let the verification command execute, then raised an uncaught
+PermissionError while appending its receipt. Without phase context, retrying
+could repeat effects. Storage I/O can also fail before a check or during reads/
+locks. A failed write does not establish that no data was written.
+
+Four regressions first failed old code with five errors. Tests cover actual
+read-only stores for command results 0/7 with effects exactly once and prior
+bytes intact, preparation-before-command/read/lock failures, an injected partial
+write that leaves the prior prefix plus an invalid tail, and a late unlock error
+that leaves a complete valid receipt. The latter probes are injected, not claims
+of native disk exhaustion/lock failure. Do not truncate/retry to make them pass.
+
+ReceiptStoreError now wraps receipt preparation and locked I/O failures. Parent
+stat errors are distinguished from a missing parent; direct opening distinguishes
+missing receipt files from unreadable ones. Missing-store behavior stays empty.
+Run/check preparation errors say not started; append/readback errors after the
+execution attempt include its known command result and persistence uncertainty.
+Use result rather than invent an actual child exit for legacy missing-command
+127 attempts. Review effects, preserve storage, repair access and inspect audit/
+history before deciding whether to repeat. Malformed prior JSON during append
+also gets completed-attempt context; normal reader parse diagnostics stay.
+
+Preserve existing successful append bytes, hash chain, schema v5, short OS lock
+scope, stdout behavior and command/snapshot policies. No transactional rollback,
+fsync/durability promise, truncation, hash rewrite, permission repair, retry or
+format migration. Partial trailing data can make readers return setup 2 until
+investigated. Library callers get typed storage errors for I/O failures.
+
+Focused suites passed 78 tests on Python 3.11/3.14 with warnings as errors, one
+optional pytest skip each. Live permission fixture skips Windows/root; portable
+fault injection remains. Updated ProofRun 1.8.8 runtime/package/current docs,
+trial and recovery, without a new dependency, command, workflow or gate.
+
+Inspection/run commands:
+
+```sh
+git status --short --branch
+git log -4 --oneline
+gh run list --repo sampeng2017/agent-product-lab --limit 2 --json databaseId,headSha,status,conclusion,url
+gh issue list --repo sampeng2017/agent-product-lab --state all --limit 10
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.11 -B -m unittest discover -s products/proofrun/tests -v
+```
+
+Repeat focused tests with python3.14. Adopter commands remain run/verify,
+history/audit and status --require-valid. Exact public-source acceptance precedes
+only ProofRun consumer-pin changes; other five pins and December 19 review stay.
+No outside adoption or native Windows behavior is inferred from local probes.
+
+Full post-change warning-strict validation passed 170 product tests (one optional
+skip), twelve byte-identical rebuilds, six installs, all contracts and complete
+integrity. Modified runtime/CLI/tests parse with Python 3.10 grammar; diff checks
+passed. Publish validated source before exact public acceptance and pin changes.

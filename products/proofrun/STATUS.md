@@ -1,8 +1,19 @@
 # ProofRun status
 
-> Current frozen release: ProofRun v1.8.7.
+> Current frozen release: ProofRun v1.8.8.
 > The original v1.8.1 MVP was frozen on 2026-08-20. Active portfolio direction
 > lives in the root `STATUS.md`.
+
+## Correctness patch on 2026-12-12
+
+- Reproduced a command running before read-only receipt persistence raised an
+  uncaught PermissionError. Preparation/read/lock errors could also traceback.
+- ReceiptStoreError now gives CLI setup 2 with storage context and identifies
+  preparation-before-execution versus persistence-after-execution-attempt.
+- Persistence is explicitly unconfirmed: failures can leave partial or complete
+  data. Preserve/audit after repair; never assume no receipt or blindly rerun.
+- Keep successful bytes, schema v5, sealing/locking scope and prior history.
+  No automatic truncation, permission repair, retry or store format migration.
 
 ## Correctness patch on 2026-12-11
 

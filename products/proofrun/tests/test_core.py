@@ -211,6 +211,130 @@ class ProofRunTests(unittest.TestCase):
         self.assertEqual(failed["command_exit_code"], 127)
         self.assertTrue(store.read_bytes().startswith(original))
 
+    @unittest.skipIf(os.name == "nt" or getattr(os, "geteuid", lambda: 0)() == 0,
+                     "read-only-store denial requires a non-root POSIX account")
+    def test_real_store_write_failure_reports_completed_attempt_and_preserves_effects(self) -> None:
+        store = self.root / ".proofrun" / "receipts.jsonl"
+        run_check(name="prior", command=[sys.executable, "-c", "pass"], cwd=self.root, store=store)
+        before = store.read_bytes()
+        marker = store.parent / "ran"
+        for result in (0, 7):
+            with self.subTest(result=result):
+                command = [sys.executable, "-c", "from pathlib import Path; "
+                           f"p=Path('.proofrun/ran'); p.write_text(p.read_text()+'ran\\n' if p.exists() else 'ran\\n'); raise SystemExit({result})"]
+                store.chmod(0o400)
+                try:
+                    output, errors = io.StringIO(), io.StringIO()
+                    with patch("proofrun.cli.Path.cwd", return_value=self.root), redirect_stdout(output), redirect_stderr(errors):
+                        code = main(["run", "--name", "blocked", "--", *command])
+                    self.assertEqual(code, 2)
+                    self.assertEqual(output.getvalue(), "")
+                    self.assertIn("execution attempt completed", errors.getvalue())
+                    self.assertIn(f"command result {result}", errors.getvalue())
+                    self.assertIn("could not be confirmed", errors.getvalue())
+                    self.assertNotIn("Traceback", errors.getvalue())
+                    self.assertEqual(store.read_bytes(), before)
+                finally:
+                    store.chmod(0o600)
+        self.assertEqual(marker.read_text(), "ran\nran\n")
+        self.assertTrue(all(item["state"] == "valid" for item in audit_receipts(load_receipts(store))))
+        code, _ = run_check(name="recovered", command=[sys.executable, "-c", "pass"], cwd=self.root, store=store)
+        self.assertEqual(code, 0)
+        self.assertEqual([item["name"] for item in load_receipts(store)], ["prior", "recovered"])
+
+    def test_store_preparation_lock_and_read_errors_are_setup_failures(self) -> None:
+        blocker = self.root / "blocker"
+        blocker.write_text("not a directory", encoding="utf-8")
+        marker = self.root / "must-not-run"
+        errors = io.StringIO()
+        with patch("proofrun.cli.Path.cwd", return_value=self.root), redirect_stderr(errors):
+            code = main(["--store", str(blocker / "receipts.jsonl"), "run", "--name", "unit", "--",
+                         sys.executable, "-c", f"from pathlib import Path; Path({str(marker)!r}).touch()"])
+        self.assertEqual(code, 2)
+        self.assertFalse(marker.exists())
+        self.assertIn("not started", errors.getvalue())
+        store = self.root / ".proofrun" / "receipts.jsonl"
+        run_check(name="prior", command=[sys.executable, "-c", "pass"], cwd=self.root, store=store)
+        before = store.read_bytes()
+        original = Path.open
+        for target in (store, store.with_name(store.name + ".lock")):
+            with self.subTest(target=target.name):
+                def denied(path, *args, **kwargs):
+                    if path.resolve() == target.resolve():
+                        raise PermissionError(13, "Permission denied")
+                    return original(path, *args, **kwargs)
+                for action in (["history", "--json"], ["audit"]):
+                    output, errors = io.StringIO(), io.StringIO()
+                    with (
+                        patch.object(Path, "open", autospec=True, side_effect=denied),
+                        patch("proofrun.cli.Path.cwd", return_value=self.root),
+                        redirect_stdout(output), redirect_stderr(errors),
+                    ):
+                        self.assertEqual(main(action), 2)
+                    self.assertEqual(output.getvalue(), "")
+                    self.assertIn("receipt store", errors.getvalue())
+                    self.assertNotIn("Traceback", errors.getvalue())
+                self.assertEqual(store.read_bytes(), before)
+
+    def test_partial_store_write_is_reported_as_uncertain_without_repair(self) -> None:
+        store = self.root / ".proofrun" / "receipts.jsonl"
+        run_check(name="prior", command=[sys.executable, "-c", "pass"], cwd=self.root, store=store)
+        before = store.read_bytes()
+        original = Path.open
+        class PartialWriter:
+            def __init__(self, handle):
+                self.handle = handle
+            def __enter__(self):
+                self.handle.__enter__()
+                return self
+            def __exit__(self, *args):
+                return self.handle.__exit__(*args)
+            def write(self, text):
+                self.handle.write(text[:12])
+                self.handle.flush()
+                raise OSError(28, "No space left on device")
+        def partial(path, *args, **kwargs):
+            handle = original(path, *args, **kwargs)
+            if path.resolve() == store.resolve() and args and args[0] == "a":
+                return PartialWriter(handle)
+            return handle
+        output, errors = io.StringIO(), io.StringIO()
+        with (
+            patch.object(Path, "open", autospec=True, side_effect=partial),
+            patch("proofrun.cli.Path.cwd", return_value=self.root),
+            redirect_stdout(output), redirect_stderr(errors),
+        ):
+            code = main(["run", "--name", "partial", "--", sys.executable, "-c", "pass"])
+        self.assertEqual(code, 2)
+        self.assertIn("could not be confirmed", errors.getvalue())
+        self.assertNotIn("No receipt was appended", errors.getvalue())
+        self.assertTrue(store.read_bytes().startswith(before))
+        self.assertNotEqual(store.read_bytes(), before)
+        with patch("proofrun.cli.Path.cwd", return_value=self.root), redirect_stderr(io.StringIO()):
+            self.assertEqual(main(["audit"]), 2)
+
+    def test_late_store_error_can_leave_a_complete_receipt_without_retry(self) -> None:
+        original = proofrun.core._unlock_file
+        def late_error(handle):
+            original(handle)
+            raise OSError(5, "release failed")
+        marker = self.root / ".proofrun" / "ran"
+        command = [sys.executable, "-c", "from pathlib import Path; p=Path('.proofrun/ran'); "
+                   "p.write_text(p.read_text()+'ran\\n' if p.exists() else 'ran\\n')"]
+        output, errors = io.StringIO(), io.StringIO()
+        with (
+            patch("proofrun.core._unlock_file", side_effect=late_error),
+            patch("proofrun.cli.Path.cwd", return_value=self.root),
+            redirect_stdout(output), redirect_stderr(errors),
+        ):
+            code = main(["run", "--name", "late", "--", *command])
+        self.assertEqual(code, 2)
+        self.assertIn("could not be confirmed", errors.getvalue())
+        self.assertEqual(marker.read_text(), "ran\n")
+        receipts = load_receipts(self.root / ".proofrun" / "receipts.jsonl")
+        self.assertEqual([item["name"] for item in receipts], ["late"])
+        self.assertTrue(all(item["state"] == "valid" for item in audit_receipts(receipts)))
+
     def test_check_execution_errors_are_setup_errors_without_new_receipts(self) -> None:
         store = self.root / ".proofrun" / "receipts.jsonl"
         (self.root / "proofrun.toml").write_text(

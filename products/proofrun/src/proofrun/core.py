@@ -36,6 +36,10 @@ class CheckExecutionError(RuntimeError):
     """The check command could not complete execution reliably."""
 
 
+class ReceiptStoreError(RuntimeError):
+    """Receipt storage access or persistence could not be confirmed."""
+
+
 @dataclass(frozen=True)
 class GitState:
     available: bool
@@ -285,13 +289,17 @@ def git_state(cwd: Path) -> GitState:
 
 
 def ensure_store(store: Path) -> None:
-    store.parent.mkdir(parents=True, exist_ok=True)
-    if store.parent.name == ".proofrun":
-        ignore = store.parent / ".gitignore"
-        if not ignore.exists():
-            # Keep runtime evidence, including this ignore file, out of the
-            # repository state that receipts fingerprint.
-            ignore.write_text("*\n", encoding="utf-8")
+    try:
+        store.parent.mkdir(parents=True, exist_ok=True)
+        if store.parent.name == ".proofrun":
+            ignore = store.parent / ".gitignore"
+            if not ignore.exists():
+                # Keep evidence, including this file, out of the Git snapshot.
+                ignore.write_text("*\n", encoding="utf-8")
+    except OSError as exc:
+        raise ReceiptStoreError(
+            f"cannot prepare receipt store {str(store)!r}: {exc.strerror or type(exc).__name__}."
+        ) from exc
 
 
 def receipt_digest(receipt: dict[str, Any]) -> str:
@@ -333,14 +341,20 @@ def _unlock_file(handle: BinaryIO) -> None:
 @contextmanager
 def receipt_store_lock(store: Path, *, shared: bool = False) -> Iterator[None]:
     """Coordinate receipt access using a sibling OS-managed lock file."""
-    ensure_store(store)
-    lock_path = store.with_name(f"{store.name}.lock")
-    with lock_path.open("a+b") as handle:
-        _lock_file(handle, shared=shared)
-        try:
-            yield
-        finally:
-            _unlock_file(handle)
+    try:
+        ensure_store(store)
+        lock_path = store.with_name(f"{store.name}.lock")
+        with lock_path.open("a+b") as handle:
+            _lock_file(handle, shared=shared)
+            try:
+                yield
+            finally:
+                _unlock_file(handle)
+    except OSError as exc:
+        raise ReceiptStoreError(
+            f"cannot access receipt store {str(store)!r}: {exc.strerror or type(exc).__name__}. "
+            "Restore storage and lock-file access."
+        ) from exc
 
 
 def append_receipt(store: Path, receipt: dict[str, Any]) -> None:
@@ -355,17 +369,25 @@ def append_receipt(store: Path, receipt: dict[str, Any]) -> None:
 
 
 def load_receipts(store: Path) -> list[dict[str, Any]]:
-    if not store.parent.exists():
+    try:
+        store.parent.stat()
+    except FileNotFoundError:
         return []
+    except OSError as exc:
+        raise ReceiptStoreError(
+            f"cannot inspect receipt store {str(store)!r}: {exc.strerror or type(exc).__name__}."
+        ) from exc
     with receipt_store_lock(store, shared=True):
         return _load_receipts_unlocked(store)
 
 
 def _load_receipts_unlocked(store: Path) -> list[dict[str, Any]]:
-    if not store.exists():
+    try:
+        handle = store.open(encoding="utf-8")
+    except FileNotFoundError:
         return []
     receipts: list[dict[str, Any]] = []
-    with store.open(encoding="utf-8") as handle:
+    with handle:
         for line_number, line in enumerate(handle, start=1):
             if not line.strip():
                 continue
@@ -471,7 +493,10 @@ def run_check(
     if not command:
         raise ValueError("a command is required")
 
-    ensure_store(store)
+    try:
+        ensure_store(store)
+    except ReceiptStoreError as exc:
+        raise ReceiptStoreError(f"Check {name!r} was not started. {exc}") from exc
     repository_cwd = cwd.resolve()
     effective_cwd = (execution_cwd or repository_cwd).resolve()
     env_overrides = dict(sorted((env or {}).items()))
@@ -531,7 +556,14 @@ def run_check(
         "git": asdict(state_after),
         "repository_mutation": mutation,
     }
-    append_receipt(store, receipt)
+    try:
+        append_receipt(store, receipt)
+    except (ReceiptStoreError, ValueError) as exc:
+        raise ReceiptStoreError(
+            f"Check {name!r} execution attempt completed (command result {command_exit_code}); "
+            f"receipt persistence could not be confirmed. {exc} "
+            "Preserve the store, review effects and audit after repair before repeating work."
+        ) from exc
     return exit_code, receipt
 
 

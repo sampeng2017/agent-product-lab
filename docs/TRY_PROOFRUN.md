@@ -87,6 +87,11 @@ If the command itself cannot execute, 1.8.7 names the check/executable and retur
 setup exit 2. Review its launcher, permissions, arguments and any effects before
 retrying; see [command recovery](PROOFRUN_TROUBLESHOOTING.md#a-check-command-could-not-execute).
 
+If storing the result fails, 1.8.8 says whether execution was attempted. The
+result may already be partly or fully saved. Review effects and inspect the
+store after repair before repeating work; see
+[storage recovery](PROOFRUN_TROUBLESHOOTING.md#receipt-storage-failed).
+
 ## 3. Check evidence after your next normal edit
 
 Do not create a fake bug or discard real work for the trial. After an ordinary

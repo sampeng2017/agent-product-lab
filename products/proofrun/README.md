@@ -1,6 +1,6 @@
 # ProofRun
 
-> **Portfolio status:** ProofRun v1.8.7 is the current frozen local MVP.
+> **Portfolio status:** ProofRun v1.8.8 is the current frozen local MVP.
 > The original v1.8.1 MVP moved into this product folder on 2026-08-20.
 > Development commands below should be run from this directory.
 
@@ -169,6 +169,22 @@ repair, shell fallback or retry is performed. JSON setup errors leave stdout
 empty and report the diagnostic on stderr. Missing-command errors retain the
 existing recorded exit 127; ordinary command exits, receipt schema v5, input
 fingerprints and audit/history behavior remain unchanged.
+
+Version 1.8.8 reports receipt-store preparation, read, lock and persistence I/O
+failures as setup exit 2, without a traceback. A preparation failure before the
+check is identified as not started. A storage failure after the execution attempt
+includes its known command result and says receipt persistence is unconfirmed.
+Library callers receive `ReceiptStoreError` for storage access failures.
+
+The command may already have changed files or other systems. A failed append
+can leave no new data, a partial record, or even a complete receipt before a late
+error. Preserve the store, review effects, restore access and inspect history/
+audit before deciding whether to repeat the check. ProofRun does not retry,
+truncate, repair permissions or rewrite history automatically. A partial tail
+can prevent normal history/audit parsing until investigated.
+
+Successful receipt bytes, hash chains, schema v5, locking scope and input hashes
+are unchanged. Read-only inspection also needs access to the sibling lock file.
 
 Use `--max-age-hours 0` to disable the age limit and `--json` for
 machine-readable output. When a receipt goes stale because the working tree

@@ -1095,3 +1095,14 @@ existing lifecycle instead of adding a new process manager. Retain only with
 real repair, history preservation, JSON behavior, ordinary failure controls and
 exact public-source acceptance before consumer-pin changes. No automatic chmod,
 shell inference, repeat execution, new dependency or mandatory gate.
+
+## Report completed execution with unconfirmed storage honestly — 2026-12-12
+
+A real read-only receipt store produced a traceback after the command ran. This
+is a stronger workflow failure than another gate/guide: users need to avoid
+blindly repeating effects and know whether a record may exist. Select typed
+storage errors and phase context, retaining the existing lock/append protocol.
+Do not claim atomic rollback: partial and complete-before-late failures are both
+possible. Preserve/audit after repair, without truncation, chmod or retries.
+Retain only with native permission, portable partial/late probes, byte/hash/schema
+compatibility and exact public-source acceptance before consumer-pin changes.

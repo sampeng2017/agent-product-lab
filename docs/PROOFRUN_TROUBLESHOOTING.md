@@ -29,6 +29,7 @@ check the diagnostic, working directory, store, and check name first.
 | `cannot start Git` (1.8.3+) | Setup exit 2: check Git installation, PATH, and working-directory access. A failed initial Git snapshot runs no check and appends no receipt. |
 | `cannot fingerprint ... input` (1.8.6+) | Setup exit 2: restore input access or repair Git diff configuration. The diagnostic says whether the check ran; no new receipt is appended for that incomplete check. |
 | `could not complete command` (1.8.7+) | Setup exit 2: review the named check's executable permissions, interpreter, arguments and directory access. No receipt is added for incomplete execution; review effects before retrying. |
+| `receipt persistence could not be confirmed` (1.8.8+) | Setup exit 2 after the execution attempt. Review effects and preserve the store; after repairing access, inspect history/audit before deciding whether to repeat the command. |
 | `failed` | Read the test/command failure and `receipt.command_exit_code`. Fix it, then verify again. |
 | `repository state unavailable` (1.8.2+) | Check `git status` in the intended project. Restore Git access and verify again; an old receipt with `receipt.git.available = false` cannot prove the current code. |
 | `repository changed during check` | Inspect the receipt's mutation paths. Move intentional edits before verification. |
@@ -51,6 +52,30 @@ The unavailable-context result assumes Git can start. Since 1.8.3, an OS-level
 Git launch error is setup exit 2 with a diagnostic, not a traceback. Help,
 audit, history, and initialization preview do not require Git. A missing
 verification command still records exit 127; it is not a missing-Git setup error.
+
+## Receipt storage failed
+
+ProofRun 1.8.8 reports store preparation, read, lock and persistence I/O failures
+as setup exit 2. A preparation error before the check says it was not started.
+A failure after execution says the attempt completed and includes its known
+command result. The command may already have changed files or other systems.
+
+Do not infer that an error means nothing was saved. A failed write can leave no
+new bytes, a partial tail, or a complete receipt followed by a late error. Keep
+the store and review effects. Restore storage and sibling-lock access, then
+inspect before deciding whether a new verification is safe:
+
+```sh
+proofrun history --json --limit 5
+proofrun audit
+```
+
+A partial tail can make those readers return setup exit 2 instead of a normal
+audit. Preserve a copy before any manual recovery or restoration from a known-
+good backup. ProofRun does not truncate, rewrite hashes, change permissions or
+rerun commands automatically. Successful history/schema v5 remains compatible;
+there is no format migration. JSON setup errors leave stdout empty and put the
+diagnostic on stderr. Completed earlier/concurrent checks can retain receipts.
 
 ## A check command could not execute
 
