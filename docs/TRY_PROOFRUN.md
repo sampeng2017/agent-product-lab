@@ -92,6 +92,9 @@ result may already be partly or fully saved. Review effects and inspect the
 store after repair before repeating work; see
 [storage recovery](PROOFRUN_TROUBLESHOOTING.md#receipt-storage-failed).
 
+For a copied/restored valid history without a final newline, use 1.8.9 or newer
+before appending; see [history framing](PROOFRUN_TROUBLESHOOTING.md#a-valid-restored-history-has-no-final-newline).
+
 ## 3. Check evidence after your next normal edit
 
 Do not create a fake bug or discard real work for the trial. After an ordinary

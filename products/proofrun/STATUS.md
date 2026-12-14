@@ -1,8 +1,20 @@
 # ProofRun status
 
-> Current frozen release: ProofRun v1.8.8.
+> Current frozen release: ProofRun v1.8.9.
 > The original v1.8.1 MVP was frozen on 2026-08-20. Active portfolio direction
 > lives in the root `STATUS.md`.
+
+## Correctness patch on 2026-12-13
+
+- Reproduced a valid, auditable final JSON record without a newline becoming
+  unreadable after a successful append joined two records on one physical line.
+- Add an LF separator only when a nonempty accepted history lacks a final LF,
+  under the existing exclusive lock. Preserve every old byte/hash and native
+  new-record line endings; empty/LF/CRLF stores keep normal behavior.
+- Concurrent writers, Unicode/unsealed legacy input, trailing whitespace,
+  malformed-tail rejection and tail-read errors have regression coverage.
+- No truncation, value rewrite, schema migration or corruption repair. Input
+  fingerprints, check execution and store-error uncertainty remain unchanged.
 
 ## Correctness patch on 2026-12-12
 

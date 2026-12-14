@@ -53,6 +53,22 @@ Git launch error is setup exit 2 with a diagnostic, not a traceback. Help,
 audit, history, and initialization preview do not require Git. A missing
 verification command still records exit 127; it is not a missing-Git setup error.
 
+## A valid restored history has no final newline
+
+Use ProofRun 1.8.9 or newer before appending to a valid receipt file whose last
+JSON value has no newline. The [JSON Lines format](https://jsonlines.org/)
+permits that final value, and ProofRun already reads it. Older writers could
+join the next receipt onto that line, report success and leave history unreadable.
+
+The new writer adds a missing LF boundary while holding the existing exclusive
+lock. It preserves every old byte, value and receipt hash; ordinary empty/LF/
+CRLF histories keep their append behavior. There is no schema migration and
+no need to rerun earlier checks just because a valid history lacked a newline.
+
+If an older append already left malformed JSON or a partial tail, upgrading
+does not split, truncate or repair it. Preserve the store and follow the storage
+recovery guidance below before repeating any command that may already have run.
+
 ## Receipt storage failed
 
 ProofRun 1.8.8 reports store preparation, read, lock and persistence I/O failures

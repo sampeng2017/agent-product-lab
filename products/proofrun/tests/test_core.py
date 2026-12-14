@@ -211,6 +211,100 @@ class ProofRunTests(unittest.TestCase):
         self.assertEqual(failed["command_exit_code"], 127)
         self.assertTrue(store.read_bytes().startswith(original))
 
+    def test_append_separates_valid_unterminated_receipts_without_rewriting_prefix(self) -> None:
+        for index, suffix in enumerate((b"", b" \t", b"\r")):
+            with self.subTest(suffix=suffix):
+                store = self.root / ".proofrun" / f"receipts-{index}.jsonl"
+                first = {"id": "first", "name": "first", "exit_code": 0, "git": {}}
+                append_receipt(store, first)
+                prefix = store.read_bytes().removesuffix(os.linesep.encode()) + suffix
+                store.write_bytes(prefix)
+                self.assertEqual(load_receipts(store), [first])
+                second = {"id": "second", "name": "second", "exit_code": 0, "git": {}}
+                append_receipt(store, second)
+                self.assertTrue(store.read_bytes().startswith(prefix + b"\n"))
+                self.assertEqual(load_receipts(store), [first, second])
+                self.assertEqual(second["previous_hash"], receipt_digest(first))
+                self.assertTrue(all(item["state"] == "valid" for item in audit_receipts(load_receipts(store))))
+
+    def test_append_preserves_empty_and_existing_line_ending_behavior(self) -> None:
+        for index, initial in enumerate((None, b"", b" \t")):
+            with self.subTest(initial=initial):
+                store = self.root / ".proofrun" / f"empty-{index}.jsonl"
+                proofrun.core.ensure_store(store)
+                if initial is not None:
+                    store.write_bytes(initial)
+                receipt = {"id": "one", "name": "one", "exit_code": 0, "git": {}}
+                append_receipt(store, receipt)
+                self.assertEqual(load_receipts(store), [receipt])
+                self.assertIsNone(receipt["previous_hash"])
+                if not initial:
+                    self.assertEqual(store.read_bytes(), (json.dumps(receipt, sort_keys=True) + os.linesep).encode())
+        for index, ending in enumerate((b"\n", b"\r\n")):
+            with self.subTest(ending=ending):
+                store = self.root / ".proofrun" / f"ended-{index}.jsonl"
+                first = {"id": "first", "name": "first", "exit_code": 0, "git": {}}
+                append_receipt(store, first)
+                prefix = json.dumps(first, sort_keys=True).encode() + ending
+                store.write_bytes(prefix)
+                second = {"id": "second", "name": "second", "exit_code": 0, "git": {}}
+                append_receipt(store, second)
+                expected = prefix + (json.dumps(second, sort_keys=True) + os.linesep).encode()
+                self.assertEqual(store.read_bytes(), expected)
+                self.assertEqual(load_receipts(store), [first, second])
+
+    def test_concurrent_appends_preserve_unterminated_unicode_legacy_prefix(self) -> None:
+        store = self.root / ".proofrun" / "receipts.jsonl"
+        proofrun.core.ensure_store(store)
+        legacy = {"id": "legacy", "name": "旧記録", "exit_code": 0, "git": {}}
+        prefix = json.dumps(legacy, ensure_ascii=False).encode("utf-8")
+        store.write_bytes(prefix)
+        ready = threading.Barrier(4)
+        def write(index):
+            ready.wait()
+            append_receipt(store, {"id": str(index), "name": f"check-{index}", "exit_code": 0, "git": {}})
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            list(executor.map(write, range(4)))
+        self.assertTrue(store.read_bytes().startswith(prefix + b"\n"))
+        receipts = load_receipts(store)
+        self.assertEqual(len(receipts), 5)
+        self.assertEqual(receipts[0], legacy)
+        self.assertEqual([item["state"] for item in audit_receipts(receipts)], ["unsealed"] + ["valid"] * 4)
+
+    def test_append_rejects_malformed_tail_and_reports_tail_read_failure(self) -> None:
+        store = self.root / ".proofrun" / "receipts.jsonl"
+        append_receipt(store, {"id": "first", "name": "first", "exit_code": 0, "git": {}})
+        valid = store.read_bytes()
+        corrupt = valid + b'{"broken":'
+        store.write_bytes(corrupt)
+        with self.assertRaises(ValueError):
+            append_receipt(store, {"id": "rejected"})
+        self.assertEqual(store.read_bytes(), corrupt)
+        prefix = valid.removesuffix(os.linesep.encode())
+        store.write_bytes(prefix)
+        original = Path.open
+        class TailReadError:
+            def __init__(self, handle):
+                self.handle = handle
+            def __enter__(self):
+                self.handle.__enter__()
+                return self
+            def __exit__(self, *args):
+                return self.handle.__exit__(*args)
+            def __getattr__(self, name):
+                return getattr(self.handle, name)
+            def read(self, *args):
+                raise OSError(5, "tail read failed")
+        def fail_tail(path, *args, **kwargs):
+            handle = original(path, *args, **kwargs)
+            if path.resolve() == store.resolve() and args and args[0] == "a+b":
+                return TailReadError(handle)
+            return handle
+        with patch.object(Path, "open", autospec=True, side_effect=fail_tail):
+            with self.assertRaisesRegex(RuntimeError, "receipt store"):
+                append_receipt(store, {"id": "no-tail"})
+        self.assertEqual(store.read_bytes(), prefix)
+
     @unittest.skipIf(os.name == "nt" or getattr(os, "geteuid", lambda: 0)() == 0,
                      "read-only-store denial requires a non-root POSIX account")
     def test_real_store_write_failure_reports_completed_attempt_and_preserves_effects(self) -> None:
@@ -289,13 +383,15 @@ class ProofRunTests(unittest.TestCase):
                 return self
             def __exit__(self, *args):
                 return self.handle.__exit__(*args)
+            def __getattr__(self, name):
+                return getattr(self.handle, name)
             def write(self, text):
                 self.handle.write(text[:12])
                 self.handle.flush()
                 raise OSError(28, "No space left on device")
         def partial(path, *args, **kwargs):
             handle = original(path, *args, **kwargs)
-            if path.resolve() == store.resolve() and args and args[0] == "a":
+            if path.resolve() == store.resolve() and args and args[0] in {"a", "a+b"}:
                 return PartialWriter(handle)
             return handle
         output, errors = io.StringIO(), io.StringIO()

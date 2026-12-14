@@ -4449,3 +4449,64 @@ Public install/replay commands (with disposable PIPX/caller paths):
 pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@f4fe9cfee3db2e4b7b9a99fa4fafd172cff76956#subdirectory=products/proofrun"
 python examples/proofrun-stale-proof/demo.py --installed-command
 ```
+
+## 2026-12-13 20:00 PST — append without corrupting unterminated valid history
+
+Started clean/synchronized at 49f6d5a. Inspected Git/history, memory, root README,
+STATUS/DAILY_LOG/NEXT_RUN, product docs/handoffs, implementation/tests, active
+To-Sam, opportunities, validator/workflow and public GitHub issues/CI/license/
+origin. Baseline 49066095193 green; public/MIT; no all-state feedback or new Sam
+reply. Optional outreach remains attempt 1/3; no contacts/messages/issues sent.
+Full warning-strict baseline passed 170 tests (one optional skip), twelve
+reproducible builds, six installs and all contracts/integrity checks.
+
+Selected real history corruption over another guide or internal gate. Removed
+only the final LF from a complete sealed receipt: load/audit accepted it. The
+next check returned success, but append joined the objects on one line and
+subsequent history reading failed. JSON Lines permits an omitted final line
+terminator; the writer disagreed with its own accepted input profile.
+Primary format reference: https://jsonlines.org/ .
+
+Retention gate: safe append without rewriting old bytes/hashes, unchanged normal
+serialization/schema/locking and no automatic malformed-history repair. Four
+regressions failed four assertions and one error on old code. Coverage includes
+sealed unterminated records, trailing whitespace/CR, missing/empty/tolerated
+whitespace files, LF/CRLF-terminated histories, concurrent writers starting from
+an unterminated Unicode legacy prefix, malformed-tail rejection and injected
+last-byte read failure. Existing partial-write fault adapter now supports the
+binary append handle while preserving its partial-write uncertainty assertions.
+
+Writer now parses existing receipts as before, seals the next value, then opens
+binary append/read under the same exclusive lock. A nonempty final byte other
+than LF gets a single LF separator; the new JSON record keeps its prior native
+line ending. Do not split UTF-8 or rewrite any old byte. Existing hashes are
+canonical logical values, so a line delimiter does not alter seals or links.
+Empty/normal terminated stores retain their normal bytes. A malformed JSON tail
+fails before append unchanged. Tail-read/write failures retain typed unconfirmed
+storage behavior; no transactional rollback or durability promise was added.
+
+Focused suites passed 82 tests on Python 3.11/3.14 with warnings as errors, one
+optional skip each. Updated ProofRun 1.8.9 runtime/package/current docs/index and
+trial/recovery guidance. No schema field, dependency, CLI, workflow or new gate.
+Native Windows behavior is not inferred from local POSIX execution.
+
+Inspection/run commands:
+
+```sh
+git status --short --branch
+git log -4 --oneline
+gh run list --repo sampeng2017/agent-product-lab --limit 2 --json databaseId,headSha,status,conclusion,url
+gh issue list --repo sampeng2017/agent-product-lab --state all --limit 10
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.11 -B -m unittest discover -s products/proofrun/tests -v
+```
+
+Repeat focused tests with python3.14. Adopter run/verify/history/audit/status
+commands stay unchanged. Validate before publication, then exact public-source
+acceptance before only ProofRun consumers change. Other five pins and December
+19 review remain. No external adoption or outreach is claimed.
+
+Full post-change warning-strict validation passed 174 product tests (one optional
+skip), twelve byte-identical rebuilds, six installs, all contracts and complete
+integrity. Modified runtime/tests parse with Python 3.10 grammar; diff checks
+passed. Publish validated source before exact public acceptance and pin changes.

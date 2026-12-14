@@ -1106,3 +1106,13 @@ Do not claim atomic rollback: partial and complete-before-late failures are both
 possible. Preserve/audit after repair, without truncation, chmod or retries.
 Retain only with native permission, portable partial/late probes, byte/hash/schema
 compatibility and exact public-source acceptance before consumer-pin changes.
+
+## Append safely to accepted JSONL histories — 2026-12-13
+
+A valid final JSON receipt without LF was readable/auditable, but the next check
+reported success while joining two records and corrupting history. This is a
+stronger workflow defect than another lab gate. Select separator-only append
+under the existing exclusive lock, preserving all prior bytes/hashes and native
+new-record endings. Retain only with normal/legacy/Unicode/concurrent cases,
+malformed-tail rejection and exact public-source acceptance. No auto repair,
+truncation, schema migration, command rerun, dependency or mandatory gate.

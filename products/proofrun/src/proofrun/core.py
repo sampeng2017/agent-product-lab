@@ -364,8 +364,14 @@ def append_receipt(store: Path, receipt: dict[str, Any]) -> None:
         receipt["previous_hash"] = receipt_digest(previous[-1]) if previous else None
         receipt.pop("receipt_hash", None)
         receipt["receipt_hash"] = receipt_digest(receipt)
-        with store.open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps(receipt, sort_keys=True) + "\n")
+        payload = json.dumps(receipt, sort_keys=True).encode("utf-8") + os.linesep.encode("ascii")
+        with store.open("a+b") as handle:
+            separator = b""
+            if handle.seek(0, os.SEEK_END):
+                handle.seek(-1, os.SEEK_END)
+                if handle.read(1) != b"\n":
+                    separator = b"\n"
+            handle.write(separator + payload)
 
 
 def load_receipts(store: Path) -> list[dict[str, Any]]:

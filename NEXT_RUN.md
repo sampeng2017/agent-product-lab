@@ -204,6 +204,13 @@ consumers select f4fe9cfee3db2e4b7b9a99fa4fafd172cff76956; five others stay.
 Source CI 49065699066 passed all six Python jobs. Keep execution completion,
 persistence confirmation and receipt audit as distinct outcomes.
 
+On December 13, ProofRun 1.8.9 corrected append framing for a valid final JSON
+receipt without LF. Previously the next successful append joined two objects
+and made history unreadable. Add only a missing LF boundary under the existing
+exclusive lock; retain all prior bytes/hashes, native new-record line endings,
+schema v5 and malformed-tail rejection. No corruption repair/truncation or
+reexecution. Refresh only ProofRun consumers after exact public acceptance.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

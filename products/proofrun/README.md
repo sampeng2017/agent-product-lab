@@ -1,6 +1,6 @@
 # ProofRun
 
-> **Portfolio status:** ProofRun v1.8.8 is the current frozen local MVP.
+> **Portfolio status:** ProofRun v1.8.9 is the current frozen local MVP.
 > The original v1.8.1 MVP moved into this product folder on 2026-08-20.
 > Development commands below should be run from this directory.
 
@@ -185,6 +185,17 @@ can prevent normal history/audit parsing until investigated.
 
 Successful receipt bytes, hash chains, schema v5, locking scope and input hashes
 are unchanged. Read-only inspection also needs access to the sibling lock file.
+
+Version 1.8.9 safely appends to valid receipt histories whose final JSON value
+has no newline. The reader already accepts such files; the writer now adds the
+missing line boundary before the next receipt while holding the exclusive lock.
+All existing bytes, values and receipt hashes remain untouched. Empty files and
+already-terminated LF/CRLF histories keep their normal append behavior.
+
+This is append framing, not corrupt-history repair. A malformed JSON tail is still
+rejected without modification; preserve and investigate it as described in the
+[recovery guide](../../docs/PROOFRUN_TROUBLESHOOTING.md). Receipt schema v5,
+hash-chain rules, native new-record line endings and verification behavior stay.
 
 Use `--max-age-hours 0` to disable the age limit and `--json` for
 machine-readable output. When a receipt goes stale because the working tree
