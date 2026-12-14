@@ -56,8 +56,8 @@ records or altering old hashes. Earlier checks do not need rerunning for framing
   may leave partial or complete new data; inspect after repair before repeating.
 - Native record line endings remain; existing mixed LF/CRLF input is not
   rewritten. Legacy tolerated whitespace is retained, not canonicalized.
-- Live acceptance is local until hosted/public-source checks complete; no native
-  Windows or outside-adoption claim is inferred from local tests.
+- Public app-manager acceptance is local macOS; hosted CI covers Ubuntu CPython.
+  No native Windows or outside-adoption claim is inferred.
 
 ## Decisions
 
@@ -78,6 +78,17 @@ records or altering old hashes. Earlier checks do not need rerunning for framing
   portfolio passed 174 tests (one optional skip), twelve reproducible builds,
   six installs, all contracts and complete integrity. Modified runtime/tests
   parse with Python 3.10 grammar; diff checks passed.
+- Public source 82dc0f1759830d4452fbdecc919ca0380e99ee63 installed through pipx
+  1.7.1/Python 3.11 on macOS; metadata/module version confirmed it. Actual CLI
+  passed previous-version sealed no-LF/whitespace/CR/LF/CRLF histories with old
+  prefix/hash preservation, linked audit, current validity and exactly-once jobs.
+- Installed API concurrent appends from unsealed UTF-8 history, malformed-tail
+  preservation/rejection and the existing installed-command replay passed.
+- Only ProofRun source consumers advance; the other five pins remain unchanged.
+- Source CI 49210464956 passed Python 3.10–3.15. All 83 checked local links and
+  anchors across nine entry points, ten release claims, legacy install aliases,
+  pin preservation and diff checks pass. Physical-LF JSON parsing independently
+  confirmed all five sealed-history outputs. Runtime/tests remain the accepted source.
 
 ## Recommended next steps
 

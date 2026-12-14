@@ -4040,6 +4040,15 @@ pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/
 python examples/proofrun-stale-proof/demo.py --installed-command
 ```
 
+Source CI 49210464956 passed Python 3.10–3.15 on the unchanged Ubuntu baseline.
+Final checks passed 83 local links/anchors across nine entry points, ten current
+release claims, legacy install aliases and other-five-pin preservation. An
+independent physical-LF split/JSON parse confirmed all five sealed-history outputs,
+without relying on the product's universal-newline reader. Runtime/tests/package
+version remain exactly the accepted public source. Final guidance is committed/
+pushed after validation, followed through hosted CI; owned temporary app,
+legacy-history/concurrent-writer and replay fixtures are removed afterward.
+
 Source CI 49065699066 passed Python 3.10–3.15 on the unchanged Ubuntu baseline.
 Final checks passed 80 local links/anchors across nine entry points, ten current
 release claims, legacy install aliases and other-five-pin preservation. Runtime,
@@ -4417,6 +4426,37 @@ Full post-change warning-strict validation passed 170 product tests (one optiona
 skip), twelve byte-identical rebuilds, six installs, all contracts and complete
 integrity. Modified runtime/CLI/tests parse with Python 3.10 grammar; diff checks
 passed. Publish validated source before exact public acceptance and pin changes.
+
+Published validated source 82dc0f1759830d4452fbdecc919ca0380e99ee63. Exact
+public-source pipx 1.7.1/Python 3.11 installation passed in owned temporary
+PIPX/XDG/bin/man/cache/log paths; metadata/module version confirmed the revision
+and 1.8.9. No user startup/PATH setting or external contacts changed.
+
+Actual installed CLI acceptance started from sealed receipts produced by the
+previous 1.8.8 implementation. No-LF, trailing-whitespace/CR and LF/CRLF histories
+all appended successfully and remained readable/auditable. Every old prefix byte
+and original receipt hash was preserved; the next previous_hash matched the
+original seal. New named proof remained valid and each marker command ran once.
+Installed API concurrent writers also preserved an unterminated UTF-8/unsealed
+legacy prefix and produced one valid linked chain after the legacy entry.
+
+A deliberately malformed JSON tail was rejected unchanged in audit and append;
+this was a negative fixture, not a repair feature. Existing installed-command
+stale-proof replay passed with an owned caller Python. Acceptance is local macOS,
+not native Windows or outside-user adoption evidence. Unit native-ending checks
+also preserve the platform's normal new-record line endings without rewriting
+mixed input. No stronger write atomicity/durability claim is made.
+
+Only after public acceptance, refreshed ProofRun root quick start, normal/pipx/
+checkout requirements and current product/trial/recovery/replay links. Retained
+old 1.8.8 alias; other five pins stay. No schema or stored-value migration occurs.
+
+Public install/replay commands (with disposable PIPX/caller paths):
+
+```sh
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@82dc0f1759830d4452fbdecc919ca0380e99ee63#subdirectory=products/proofrun"
+python examples/proofrun-stale-proof/demo.py --installed-command
+```
 
 Published validated source f4fe9cfee3db2e4b7b9a99fa4fafd172cff76956. Exact
 public-source pipx 1.7.1/Python 3.11 installation passed in owned temporary

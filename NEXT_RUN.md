@@ -209,7 +209,10 @@ receipt without LF. Previously the next successful append joined two objects
 and made history unreadable. Add only a missing LF boundary under the existing
 exclusive lock; retain all prior bytes/hashes, native new-record line endings,
 schema v5 and malformed-tail rejection. No corruption repair/truncation or
-reexecution. Refresh only ProofRun consumers after exact public acceptance.
+reexecution. Exact public append/audit/Unicode/concurrency/replay acceptance passed.
+Current consumers select 82dc0f1759830d4452fbdecc919ca0380e99ee63; five others stay.
+Source CI 49210464956 passed all six Python jobs. Keep prior byte/hash identity,
+native record endings, exclusive locking and malformed-tail rejection.
 
 ## Required starting inspection
 
