@@ -59,9 +59,9 @@ to public commit `84e76faa7f837a858fe6b6efdea9da8c24856b99`, whose portfolio CI
 passed Python 3.10–3.14 when selected. Current compatibility coverage extends
 through 3.15. The full revision keeps the source selection stable as
 `main` evolves; it is not a release tag or a pin of pip's build dependencies.
-ProofRun uses the validated v1.8.9 correction revision
-`82dc0f1759830d4452fbdecc919ca0380e99ee63` for safe valid-history append framing,
-retaining storage and verification error diagnostics.
+ProofRun uses the validated v1.8.10 correction revision
+`ac1ee6682fc5c4d2d4bed35392b88315fa1bdea6` for record-type rejection with file/line diagnostics,
+retaining safe framing, storage and verification error diagnostics.
 WheelContract uses the validated v1.0.7 revision
 `522a66790c1347257e2624ba094ee3a469793f7a` for installed-child executable priority,
 retaining its JSON, launch-error, and schema-version type corrections.
@@ -78,12 +78,19 @@ Their source installations and exposed pipx commands were checked independently.
 <a id="proofrun-187"></a>
 <a id="proofrun-188"></a>
 
-### ProofRun 1.8.9
+<a id="proofrun-189"></a>
+
+### ProofRun 1.8.10
 
 ```sh
-python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@82dc0f1759830d4452fbdecc919ca0380e99ee63#subdirectory=products/proofrun"
+python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@ac1ee6682fc5c4d2d4bed35392b88315fa1bdea6#subdirectory=products/proofrun"
 proofrun --help
 ```
+
+Version 1.8.10 rejects non-object receipt records with file/line setup diagnostics,
+preserving the rejected history. If a command already ran, review its effects
+before retrying. This is not full schema validation or automatic repair; see
+[record recovery](PROOFRUN_TROUBLESHOOTING.md#a-history-record-is-not-a-json-object).
 
 Version 1.8.9 appends safely when a valid history has no final newline. It adds
 only the missing record separator under the existing lock, preserving prior
@@ -313,7 +320,7 @@ entire quoted source requirement from the chosen tool's section. For example,
 choose either of these, not a same-named package from an index:
 
 ```sh
-pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@82dc0f1759830d4452fbdecc919ca0380e99ee63#subdirectory=products/proofrun"
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@ac1ee6682fc5c4d2d4bed35392b88315fa1bdea6#subdirectory=products/proofrun"
 proofrun --help
 ```
 
@@ -399,11 +406,11 @@ Clone the repository, select a revision, then install one product directory:
 ```sh
 git clone https://github.com/sampeng2017/agent-product-lab.git
 cd agent-product-lab
-git checkout 82dc0f1759830d4452fbdecc919ca0380e99ee63
+git checkout ac1ee6682fc5c4d2d4bed35392b88315fa1bdea6
 python -m pip install ./products/proofrun
 ```
 
-That revision selects ProofRun 1.8.9. For WheelContract 1.0.7, select its
+That revision selects ProofRun 1.8.10. For WheelContract 1.0.7, select its
 independently tested correction revision before installing:
 
 ```sh

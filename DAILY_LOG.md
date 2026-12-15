@@ -4593,3 +4593,30 @@ optional skip each. Full post-change validation passed 177 tests (one optional
 skip), twelve reproducible builds, six installs, existing release/installed
 contracts and complete wheel integrity. Modified runtime/tests parse with Python
 3.10 grammar; diff checks and 84 local links/anchors in nine entry points pass.
+
+Published source ac1ee6682fc5c4d2d4bed35392b88315fa1bdea6 by normal main push.
+Exact public pipx 1.7.1/Python 3.11 install on macOS confirmed module 1.8.10 and
+direct_url.json commit metadata. Its actual CLI rejected all eight non-object
+types on five reader routes each with file/line diagnostics and no tracebacks.
+Executed checks ran exactly once before append rejection; history bytes stayed
+unchanged. Trusted-history restoration, sealed/no-final-LF continuation, actual
+missing-command 127 and failed-command 7 controls and the installed-command
+valid→stale→valid replay passed. All fixtures/apps were disposable; user shell
+configuration and global apps were not changed.
+
+Source CI [49461001381](https://github.com/sampeng2017/agent-product-lab/actions/runs/49461001381)
+passed all six Python 3.10–3.15 jobs. Only then selected that source in ProofRun
+installation pins. Preserved the prior 1.8.9 anchor and all other product pins.
+Final checks passed 86 local links/anchors across nine entry points and ten
+root/ProofRun release claims; runtime/tests remain the accepted source.
+
+Public installation command (acceptance used disposable PIPX/XDG/cache paths):
+
+```sh
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@ac1ee6682fc5c4d2d4bed35392b88315fa1bdea6#subdirectory=products/proofrun"
+python examples/proofrun-stale-proof/demo.py --installed-command
+```
+
+Next: prefer actual workflow feedback or reproduced defects; do not add another
+gate to simulate demand. Optional outreach remains independent and unanswered;
+no human input is needed for implementation. Preserve December 19 platform review.

@@ -15,6 +15,9 @@
   No full field-schema validation, automatic repair, command preflight or retry.
 - Three regressions cover all non-object JSON types, read commands, preservation,
   legacy acceptance and truthful execution-before-persistence diagnostics.
+- Focused suites passed 85 tests on Python 3.11/3.14 (one optional skip);
+  portfolio validation, exact public pipx acceptance and six hosted Python jobs
+  passed. Installation pins select source ac1ee6682fc5c4d2d4bed35392b88315fa1bdea6.
 
 ## Correctness patch on 2026-12-13
 

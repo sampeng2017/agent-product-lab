@@ -69,9 +69,15 @@ already completed, helping avoid blind repetition of command effects.
 - Focused warning-strict suites passed 85 tests on Python 3.11/3.14, one optional
   skip each. Full warning-strict portfolio passed 177 tests (one optional skip),
   twelve reproducible builds, six installs, all contracts and wheel integrity.
-- Python 3.10 grammar, diff checks and 84 local links/anchors across nine entry
-  points pass. Public acceptance follows validated source publication, before
-  consumer pin selection.
+- Python 3.10 grammar and diff checks pass. Final entry-point checks cover 86
+  local links/anchors across nine pages and ten release claims.
+- Public source ac1ee6682fc5c4d2d4bed35392b88315fa1bdea6 installed through pipx
+  1.7.1/Python 3.11 on macOS; module version and direct-source metadata match.
+- Installed CLI passed eight non-object types, five reader routes each,
+  exactly-once command effects, rejected-history preservation, trusted restore,
+  sealed/no-LF continuation, exit 127/7 controls and the stale-proof replay.
+- Source CI 49461001381 passed all six Python 3.10–3.15 jobs. Only ProofRun
+  consumer pins advance; previous install anchors and other five pins remain.
 
 ## Recommended next steps
 

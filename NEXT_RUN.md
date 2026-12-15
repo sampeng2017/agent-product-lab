@@ -218,6 +218,8 @@ The 2026-12-14 run rejects non-object ProofRun JSON receipt records with file/li
 setup diagnostics. Preserve history and review command effects before retrying
 when persistence fails after execution. This is not full schema validation or
 automatic recovery. Keep optional outreach separate from implementation.
+Source ac1ee6682fc5c4d2d4bed35392b88315fa1bdea6 passed exact public pipx
+acceptance and CI 49461001381 (Python 3.10–3.15); installation pins select it.
 
 ## Required starting inspection
 
