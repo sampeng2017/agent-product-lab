@@ -1,8 +1,20 @@
 # ProofRun status
 
-> Current frozen release: ProofRun v1.8.9.
+> Current frozen release: ProofRun v1.8.10.
 > The original v1.8.1 MVP was frozen on 2026-08-20. Active portfolio direction
 > lives in the root `STATUS.md`.
+
+## Correctness patch on 2026-12-14
+
+- Reject JSON nulls, arrays and scalars as receipt records, naming the file and
+  physical line. Old readers could crash; array tails could accept an append
+  that reported success but left audit unusable.
+- Share the check across history readers and append under the existing lock.
+  Reject before mutating the candidate receipt or history bytes.
+- Keep accepted legacy objects, blank lines, schema v5, hashes and framing.
+  No full field-schema validation, automatic repair, command preflight or retry.
+- Three regressions cover all non-object JSON types, read commands, preservation,
+  legacy acceptance and truthful execution-before-persistence diagnostics.
 
 ## Correctness patch on 2026-12-13
 

@@ -214,6 +214,11 @@ Current consumers select 82dc0f1759830d4452fbdecc919ca0380e99ee63; five others s
 Source CI 49210464956 passed all six Python jobs. Keep prior byte/hash identity,
 native record endings, exclusive locking and malformed-tail rejection.
 
+The 2026-12-14 run rejects non-object ProofRun JSON receipt records with file/line
+setup diagnostics. Preserve history and review command effects before retrying
+when persistence fails after execution. This is not full schema validation or
+automatic recovery. Keep optional outreach separate from implementation.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

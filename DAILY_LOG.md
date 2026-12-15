@@ -4550,3 +4550,46 @@ Full post-change warning-strict validation passed 174 product tests (one optiona
 skip), twelve byte-identical rebuilds, six installs, all contracts and complete
 integrity. Modified runtime/tests parse with Python 3.10 grammar; diff checks
 passed. Publish validated source before exact public acceptance and pin changes.
+
+## 2026-12-14 — Reject non-object ProofRun history records (20:04 PST start)
+
+Started clean/synchronized at 9352897. Inspected Git/history, memory, root/product
+READMEs/status/log/handoff, implementation/tests, installation/recovery guides,
+active To-Sam, opportunities, validator and public GitHub. CI 49211038994 passed;
+repository public/MIT; no issues or Sam reply. Optional trial request stays at
+attempt 1/3; no outreach occurred or blocks implementation.
+
+Full warning-strict baseline passed 174 tests (one optional skip), twelve
+reproducible builds, six installs and existing contracts/integrity checks.
+In a disposable own-project Git repository, `null` made audit crash with
+AttributeError; array records made audit crash but allowed run to return 0 and
+append a new receipt. This concrete history correctness failure was selected
+over speculative capability, packaging churn or another internal validation gate.
+
+Three regressions first failed old code (ten failures/four errors). The shared
+loader now rejects parsed JSON values that are not objects, identifying store
+and physical line. Append validates before changing the candidate or file;
+readers return setup exit 2 without tracebacks. An executed check still reports
+its execution result when persistence fails, so users can review effects before
+retrying. Keep legacy objects, blank lines, schema v5, hashes/framing and locking.
+This is not full field-schema validation or automatic history recovery.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -4 --oneline
+gh run list --repo sampeng2017/agent-product-lab --limit 1 --json databaseId,status,conclusion
+gh issue list --repo sampeng2017/agent-product-lab --state all --limit 5
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.11 -B -m unittest discover -s products/proofrun/tests -v
+```
+
+Repeat focused coverage with python3.14. Validate source before publication;
+accept the exact public revision before changing only ProofRun installation pins.
+
+Focused warning-strict suites passed 85 tests on Python 3.11/3.14 with one
+optional skip each. Full post-change validation passed 177 tests (one optional
+skip), twelve reproducible builds, six installs, existing release/installed
+contracts and complete wheel integrity. Modified runtime/tests parse with Python
+3.10 grammar; diff checks and 84 local links/anchors in nine entry points pass.

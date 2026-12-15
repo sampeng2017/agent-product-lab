@@ -1,6 +1,6 @@
 # ProofRun
 
-> **Portfolio status:** ProofRun v1.8.9 is the current frozen local MVP.
+> **Portfolio status:** ProofRun v1.8.10 is the current frozen local MVP.
 > The original v1.8.1 MVP moved into this product folder on 2026-08-20.
 > Development commands below should be run from this directory.
 
@@ -185,6 +185,13 @@ can prevent normal history/audit parsing until investigated.
 
 Successful receipt bytes, hash chains, schema v5, locking scope and input hashes
 are unchanged. Read-only inspection also needs access to the sibling lock file.
+
+Version 1.8.10 rejects non-object JSON receipt records with their file and physical
+line number. Read commands exit 2 without a traceback; append rejects the history
+before modifying it. If a check already ran before persistence failed, review its
+effects before retrying. Legacy object records remain accepted; this does not
+validate every field or automatically repair a damaged store. See
+[history recovery](../../docs/PROOFRUN_TROUBLESHOOTING.md#a-history-record-is-not-a-json-object).
 
 Version 1.8.9 safely appends to valid receipt histories whose final JSON value
 has no newline. The reader already accepts such files; the writer now adds the

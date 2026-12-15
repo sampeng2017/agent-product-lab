@@ -53,6 +53,24 @@ Git launch error is setup exit 2 with a diagnostic, not a traceback. Help,
 audit, history, and initialization preview do not require Git. A missing
 verification command still records exit 127; it is not a missing-Git setup error.
 
+## A history record is not a JSON object
+
+ProofRun 1.8.10 reports `invalid receipt at PATH:LINE: expected a JSON object`
+with setup exit 2. Each nonblank receipt line must contain a JSON object; `null`,
+arrays, strings, numbers and booleans are not receipt records. Even syntactically
+valid JSON can be the wrong record type. The line number includes blank lines.
+
+Preserve a copy of the store before manual recovery. Compare the named line
+with a trusted backup or export. Do not blindly delete a line or wrap it in an
+object: doing so can lose evidence or break receipt hashes and links. This
+release does not repair history or validate every object field. Existing legacy
+objects and blank lines remain readable.
+
+If the diagnostic follows `execution attempt completed`, the command already
+ran. Review its effects before deciding whether to repeat it. ProofRun leaves
+the rejected history unchanged; after restoring a trusted history, inspect
+`proofrun history` and `proofrun audit` before continuing verification.
+
 ## A valid restored history has no final newline
 
 Use ProofRun 1.8.9 or newer before appending to a valid receipt file whose last

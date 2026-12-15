@@ -1116,3 +1116,14 @@ under the existing exclusive lock, preserving all prior bytes/hashes and native
 new-record endings. Retain only with normal/legacy/Unicode/concurrent cases,
 malformed-tail rejection and exact public-source acceptance. No auto repair,
 truncation, schema migration, command rerun, dependency or mandatory gate.
+
+## Reject non-object receipt records — 2026-12-14
+
+A temporary user repository reproduced audit tracebacks for JSON null/array
+records and successful command append after an array tail, leaving unusable
+history. Select a narrow record-type check at the shared loader before append
+mutates anything. Preserve legacy objects/bytes and show exact file/line.
+This concrete correctness failure outweighs another internal gate or speculative
+feature without new outside feedback. Retain with all JSON non-object types,
+read-only CLI diagnostics, command-ran context, unchanged history and exact
+public-source acceptance. Do not broaden into schema migration or auto repair.

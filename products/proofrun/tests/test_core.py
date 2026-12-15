@@ -211,6 +211,59 @@ class ProofRunTests(unittest.TestCase):
         self.assertEqual(failed["command_exit_code"], 127)
         self.assertTrue(store.read_bytes().startswith(original))
 
+    def test_non_object_json_receipts_are_rejected_with_physical_line_number(self) -> None:
+        store = self.root / ".proofrun" / "receipts.jsonl"
+        proofrun.core.ensure_store(store)
+        for value in (None, True, False, 0, 2.5, "text", [], [["name", "fake"]]):
+            with self.subTest(value=value):
+                prefix = b'{"name":"legacy"}\n\n'
+                original = prefix + json.dumps(value).encode() + b"\n"
+                store.write_bytes(original)
+                with self.assertRaisesRegex(ValueError, "expected a JSON object") as failure:
+                    load_receipts(store)
+                self.assertIn(f"{store}:3", str(failure.exception))
+                candidate = {"name": "new"}
+                with self.assertRaisesRegex(ValueError, "expected a JSON object"):
+                    append_receipt(store, candidate)
+                self.assertEqual(candidate, {"name": "new"})
+                self.assertEqual(store.read_bytes(), original)
+        # Preserve accepted legacy objects and blank lines, without field migration.
+        store.write_bytes(b'{}\n\n{"name":"legacy"}')
+        self.assertEqual(load_receipts(store), [{}, {"name": "legacy"}])
+
+    def test_history_readers_report_non_object_receipts_without_tracebacks(self) -> None:
+        store = self.root / ".proofrun" / "receipts.jsonl"
+        proofrun.core.ensure_store(store)
+        original = b"null\n"
+        store.write_bytes(original)
+        for arguments in (["history"], ["history", "--json"], ["audit", "--json"],
+                          ["status", "--require-valid"], ["report"]):
+            with self.subTest(arguments=arguments):
+                output, errors = io.StringIO(), io.StringIO()
+                with patch("proofrun.cli.Path.cwd", return_value=self.root), redirect_stdout(output), redirect_stderr(errors):
+                    self.assertEqual(main(arguments), 2)
+                self.assertEqual(output.getvalue(), "")
+                self.assertIn(f"{store}:1", errors.getvalue())
+                self.assertIn("expected a JSON object", errors.getvalue())
+                self.assertNotIn("Traceback", errors.getvalue())
+                self.assertEqual(store.read_bytes(), original)
+
+    def test_check_execution_is_reported_when_non_object_history_blocks_append(self) -> None:
+        store = self.root / ".proofrun" / "receipts.jsonl"
+        proofrun.core.ensure_store(store)
+        original = b"[]\n"
+        store.write_bytes(original)
+        marker = self.root / "executions.txt"
+        command = [sys.executable, "-c", "from pathlib import Path; Path('executions.txt').write_text('once')"]
+        errors = io.StringIO()
+        with patch("proofrun.cli.Path.cwd", return_value=self.root), redirect_stdout(io.StringIO()), redirect_stderr(errors):
+            self.assertEqual(main(["run", "--name", "probe", "--", *command]), 2)
+        self.assertEqual(marker.read_text(), "once")
+        self.assertIn("execution attempt completed (command result 0)", errors.getvalue())
+        self.assertIn("expected a JSON object", errors.getvalue())
+        self.assertNotIn("Traceback", errors.getvalue())
+        self.assertEqual(store.read_bytes(), original)
+
     def test_append_separates_valid_unterminated_receipts_without_rewriting_prefix(self) -> None:
         for index, suffix in enumerate((b"", b" \t", b"\r")):
             with self.subTest(suffix=suffix):

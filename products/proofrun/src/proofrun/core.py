@@ -398,9 +398,14 @@ def _load_receipts_unlocked(store: Path) -> list[dict[str, Any]]:
             if not line.strip():
                 continue
             try:
-                receipts.append(json.loads(line))
+                receipt = json.loads(line)
             except json.JSONDecodeError as exc:
                 raise ValueError(f"invalid receipt at {store}:{line_number}") from exc
+            if not isinstance(receipt, dict):
+                raise ValueError(
+                    f"invalid receipt at {store}:{line_number}: expected a JSON object"
+                )
+            receipts.append(receipt)
     return receipts
 
 
