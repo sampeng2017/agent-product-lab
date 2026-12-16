@@ -654,13 +654,16 @@ class ProofRunTests(unittest.TestCase):
         source = self.root / "input.txt"
         source.write_bytes(b"content")
         class PartialReader(io.BytesIO):
+            def fileno(self):
+                return source_handle.fileno()
             def read(self, size=-1):
                 if self.tell():
                     raise OSError(5, "read failed")
                 return super().read(1)
-        with patch.object(Path, "open", return_value=PartialReader(b"content")):
-            with self.assertRaisesRegex(RuntimeError, "cannot fingerprint untracked input"):
-                proofrun.core._file_digest(source, "input.txt")
+        with source.open("rb") as source_handle:
+            with patch.object(Path, "open", return_value=PartialReader(b"content")):
+                with self.assertRaisesRegex(RuntimeError, "read failed"):
+                    proofrun.core._file_digest(source, "input.txt")
         with (
             patch.object(Path, "is_symlink", return_value=True),
             patch("proofrun.core.os.readlink", side_effect=PermissionError(13, "Permission denied")),
@@ -758,7 +761,7 @@ class ProofRunTests(unittest.TestCase):
             self.assertEqual(before, git_state(self.root))
 
     @unittest.skipIf(os.name == "nt", "live symlink fixture requires POSIX permissions")
-    def test_untracked_file_symlink_type_changes_keep_regular_file_digests(self) -> None:
+    def test_untracked_file_symlink_type_changes_keep_content_hash_component(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             payload = b"same bytes\n"
             target = Path(directory) / "target.txt"
@@ -767,7 +770,7 @@ class ProofRunTests(unittest.TestCase):
             selected.write_bytes(payload)
             regular = git_state(self.root)
             expected = hashlib.sha256(os.fsencode("selected") + payload).hexdigest()
-            self.assertEqual(regular.untracked_files["selected"], expected)
+            self.assertEqual(regular.untracked_files["selected"], "file:-:" + expected)
             selected.unlink()
             selected.symlink_to(target)
             linked = git_state(self.root)
@@ -775,6 +778,90 @@ class ProofRunTests(unittest.TestCase):
             selected.unlink()
             selected.write_bytes(payload)
             self.assertEqual(regular, git_state(self.root))
+
+    @unittest.skipIf(os.name == "nt", "owner execute mode requires POSIX")
+    def test_untracked_owner_execute_changes_stale_proof_in_both_directions(self) -> None:
+        script = self.root / "check.sh"
+        script.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        for setting in ("true", "false"):
+            subprocess.run(["git", "config", "core.filemode", setting], cwd=self.root, check=True)
+            for before, after in ((0o755, 0o644), (0o644, 0o755)):
+                with self.subTest(filemode=setting, before=oct(before)):
+                    script.chmod(before)
+                    code, receipt = run_check(
+                        name="script", command=["sh", "check.sh"], cwd=self.root,
+                        store=self.root / ".proofrun" / "receipts.jsonl",
+                    )
+                    self.assertEqual(code, 0)
+                    initial = git_state(self.root)
+                    script.chmod(after)
+                    current = git_state(self.root)
+                    self.assertNotEqual(initial.fingerprint, current.fingerprint)
+                    item = assess_receipts([receipt], current=current, max_age_hours=24)[0]
+                    self.assertEqual(item["state"], "stale")
+                    self.assertEqual(script.read_text(), "#!/bin/sh\nexit 0\n")
+        # Other readable permission changes are not owner-execute changes.
+        script.chmod(0o644)
+        initial = git_state(self.root)
+        script.chmod(0o600)
+        self.assertEqual(initial, git_state(self.root))
+
+    @unittest.skipIf(os.name == "nt", "owner execute mode requires POSIX")
+    def test_owner_execute_mutation_during_check_is_rejected(self) -> None:
+        script = self.root / "check.sh"
+        script.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        script.chmod(0o755)
+        code, receipt = run_check(
+            name="mutation", command=[sys.executable, "-c", "import os; os.chmod('check.sh', 0o644)"],
+            cwd=self.root, store=self.root / ".proofrun" / "receipts.jsonl",
+        )
+        self.assertEqual(receipt["command_exit_code"], 0)
+        self.assertEqual(code, 1)
+        self.assertTrue(receipt["repository_mutation"]["detected"])
+        self.assertEqual(receipt["repository_mutation"]["untracked_paths"], ["check.sh"])
+
+    @unittest.skipIf(os.name == "nt", "owner execute mode requires POSIX")
+    def test_pre_mode_receipts_stale_for_both_regular_file_modes(self) -> None:
+        script = self.root / "check.sh"
+        payload = b"#!/bin/sh\nexit 0\n"
+        script.write_bytes(payload)
+        for mode in (0o644, 0o755):
+            with self.subTest(mode=oct(mode)):
+                script.chmod(mode)
+                _, receipt = run_check(
+                    name="legacy", command=["sh", "check.sh"], cwd=self.root,
+                    store=self.root / ".proofrun" / "receipts.jsonl",
+                )
+                # Model the previous release's path+content-only fingerprint.
+                legacy = json.loads(json.dumps(receipt))
+                for key in ("git", "git_before"):
+                    snapshot = legacy[key]
+                    snapshot["untracked_files"]["check.sh"] = hashlib.sha256(os.fsencode("check.sh") + payload).hexdigest()
+                    snapshot["fingerprint"] = proofrun.core._fingerprint_for_state(
+                        snapshot["head"], snapshot["tracked_changes"], snapshot["untracked_files"],
+                    )
+                legacy["previous_hash"] = None
+                legacy["receipt_hash"] = receipt_digest(legacy)
+                self.assertEqual(audit_receipts([legacy])[0]["state"], "valid")
+                assessed = assess_receipts([legacy], current=git_state(self.root), max_age_hours=24)[0]
+                self.assertEqual(assessed["state"], "stale")
+                # Fresh evidence works without rewriting old receipt bytes.
+                receipt["previous_hash"] = None
+                receipt["receipt_hash"] = receipt_digest(receipt)
+                self.assertEqual(assess_receipts([receipt], current=git_state(self.root), max_age_hours=24)[0]["state"], "valid")
+
+    @unittest.skipIf(os.name == "nt", "owner execute mode requires POSIX")
+    def test_owner_execute_metadata_failure_prevents_check_execution(self) -> None:
+        (self.root / "input.txt").write_text("input", encoding="utf-8")
+        marker = self.root / "must-not-run"
+        with patch("proofrun.core.os.fstat", side_effect=OSError(5, "mode read failed")):
+            with self.assertRaisesRegex(RuntimeError, "cannot fingerprint untracked input"):
+                run_check(
+                    name="blocked", command=[sys.executable, "-c", "from pathlib import Path; Path('must-not-run').touch()"],
+                    cwd=self.root, store=self.root / ".proofrun" / "receipts.jsonl",
+                )
+        self.assertFalse(marker.exists())
+        self.assertEqual(load_receipts(self.root / ".proofrun" / "receipts.jsonl"), [])
 
     def test_nested_git_state_matches_root_and_tracks_content_edits(self) -> None:
         package = self.root / "packages" / "api"

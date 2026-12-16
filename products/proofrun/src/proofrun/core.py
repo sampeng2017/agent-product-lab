@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import stat
 import subprocess
 import time
 import uuid
@@ -139,12 +140,16 @@ def _file_digest(path: Path, relative: str) -> str:
     digest = hashlib.sha256()
     digest.update(encoded_relative)
     is_symlink = False
+    file_mode_prefix = ""
     try:
         is_symlink = path.is_symlink()
         if is_symlink:
             digest.update(os.fsencode(os.readlink(path)))
         else:
             with path.open("rb") as handle:
+                if os.name != "nt":
+                    executable = bool(os.fstat(handle.fileno()).st_mode & stat.S_IXUSR)
+                    file_mode_prefix = "file:x:" if executable else "file:-:"
                 while chunk := handle.read(FILE_HASH_CHUNK_SIZE):
                     digest.update(chunk)
     except OSError as exc:
@@ -154,7 +159,8 @@ def _file_digest(path: Path, relative: str) -> str:
             "Restore input access and verify again."
         ) from exc
     # A link and a regular file with equal bytes are different Git inputs.
-    return ("symlink:" if is_symlink else "") + digest.hexdigest()
+    # Tag both POSIX modes: old content-only receipts cannot prove either mode.
+    return ("symlink:" if is_symlink else file_mode_prefix) + digest.hexdigest()
 
 
 def _tracked_change_digests(

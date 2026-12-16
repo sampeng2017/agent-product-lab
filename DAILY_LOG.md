@@ -4620,3 +4620,53 @@ python examples/proofrun-stale-proof/demo.py --installed-command
 Next: prefer actual workflow feedback or reproduced defects; do not add another
 gate to simulate demand. Optional outreach remains independent and unanswered;
 no human input is needed for implementation. Preserve December 19 platform review.
+
+## 2026-12-15 — Bind untracked POSIX script proof to execute state (19:58 PST)
+
+Started clean/synchronized at 9156337. Inspected Git/history, memory, root/product
+READMEs/status/log/handoff, implementation/tests, active To-Sam, opportunities,
+validator/workflow and public GitHub. CI 49461430523 green; public/MIT; no issues
+or Sam reply. Optional trial request remains attempt 1/3; no outreach occurred.
+Full warning-strict baseline passed 177 tests (one optional skip), twelve
+reproducible builds, six installs, existing contracts and wheel integrity.
+
+In a temporary own-project repository, a passing untracked executable script
+lost owner-execute permission. Its fingerprint did not change; status stayed
+VALID while direct execution failed with exit 126. The exact public 1.8.10 pipx
+installation reproduced this and generated executable/plain/clean-tracked old
+receipts for real cross-version acceptance. Select this incorrect proof result
+over speculative features, documentation churn or another mandatory lab gate.
+
+Four regressions failed old code with eight assertions. Read owner-execute from
+fstat on the same handle as file bytes, retaining streaming and typed incomplete
+snapshot errors. POSIX untracked regular-file digests now have file:x:/file:-:
+tags before the unchanged path+content hash. Both tags are necessary: preserving
+the old non-executable format could falsely match old executable proof after
+mode removal. Old POSIX receipts containing untracked regular files become
+stale once; retain their fields/bytes/seals and rerun the intended verification.
+Symlink hashes, schema v5, Windows fingerprints and tracked Git-diff behavior
+stay. This does not cover every permission/ACL/ownership bit or make snapshots
+atomic. Update existing partial-read fault injection to supply real descriptor
+metadata, so it still reaches/asserts the intended partial content-read failure.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -3 --oneline
+gh run list --repo sampeng2017/agent-product-lab --limit 1 --json databaseId,status,conclusion
+gh issue list --repo sampeng2017/agent-product-lab --state all --limit 5
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.11 -B -m unittest discover -s products/proofrun/tests -v
+```
+
+Repeat focused coverage with python3.14. Publish only after validation, then
+accept exact public source before selecting installation pins. No chmod,
+automatic receipt migration, repair, new dependencies or release gate.
+
+Focused warning-strict suites passed 89 tests on Python 3.11/3.14 with one
+optional skip each. Full post-change validation passed 181 tests (one optional
+skip), twelve reproducible builds, six installs, existing release/installed
+contracts and complete wheel integrity. Modified runtime/tests parse with Python
+3.10 grammar; diff checks and 87 local links/anchors in nine entry points pass.
+Public open-PR query was empty too; no incoming contribution was overlooked.

@@ -53,6 +53,26 @@ Git launch error is setup exit 2 with a diagnostic, not a traceback. Help,
 audit, history, and initialization preview do not require Git. A missing
 verification command still records exit 127; it is not a missing-Git setup error.
 
+## An untracked file's execute permission changed
+
+On POSIX, ProofRun 1.8.11 detects changes to the owner-execute bit on untracked
+regular files, even if file contents did not change and `core.filemode` is false.
+A later change makes evidence stale; a change during verification rejects that
+check result. Inspect the named file with `ls -l` and decide whether it should be
+executable. Apply the intended permissions before running fresh verification.
+Do not change permissions just to make the gate pass.
+
+After upgrading on POSIX, older receipts that include untracked regular files
+become stale once, even if no file was edited. Those receipts did not capture
+execute state, so they cannot prove the current state. Run the intended check
+again, then `proofrun status --require-valid unit`. Keep the old store: history
+and audit still work, and new verification appends normally.
+
+This compares only the owner-execute bit, not all permissions, ACLs or ownership.
+Symbolic links keep their target-string/type behavior. Windows fingerprint
+behavior is unchanged; this correction does not establish native Windows mode
+coverage. Git-tracked changes still use the existing Git diff path.
+
 ## A history record is not a JSON object
 
 ProofRun 1.8.10 reports `invalid receipt at PATH:LINE: expected a JSON object`

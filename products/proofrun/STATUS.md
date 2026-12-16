@@ -1,8 +1,22 @@
 # ProofRun status
 
-> Current frozen release: ProofRun v1.8.10.
+> Current frozen release: ProofRun v1.8.11.
 > The original v1.8.1 MVP was frozen on 2026-08-20. Active portfolio direction
 > lives in the root `STATUS.md`.
+
+## Correctness patch on 2026-12-15
+
+- Reproduced false-valid evidence after removing owner-execute permission from
+  a previously passing untracked script; direct execution then failed.
+- Include POSIX owner-execute state in untracked regular-file fingerprints,
+  reading metadata from the content handle. Retain streaming, symlink behavior,
+  schema v5 and existing input-snapshot failure diagnostics.
+- Tag both executable/non-executable modes. Older POSIX receipts containing
+  untracked regular files become stale once; preserve their bytes/seals and
+  rerun verification. Read-only history/audit remain available.
+- Four regressions cover both directions under both core.filemode settings,
+  in-check mutation, older fingerprint compatibility and metadata failure.
+- Other permission bits and native Windows mode semantics remain outside scope.
 
 ## Correctness patch on 2026-12-14
 

@@ -1127,3 +1127,15 @@ This concrete correctness failure outweighs another internal gate or speculative
 feature without new outside feedback. Retain with all JSON non-object types,
 read-only CLI diagnostics, command-ran context, unchanged history and exact
 public-source acceptance. Do not broaden into schema migration or auto repair.
+
+## Bind untracked script proof to POSIX execute state — 2026-12-15
+
+A passing untracked executable script lost owner-execute permission, yet the
+current installed ProofRun still reported VALID while direct execution failed.
+Select this concrete correctness defect over speculative features or another
+internal gate. Hash POSIX owner-execute state from the same file handle as bytes.
+Tag both states so pre-correction content-only evidence cannot regain false
+validity after mode removal. Retain only with both directions/core.filemode
+settings, in-check mutation, metadata failure and real old-to-new installed
+receipts. Preserve audit/history bytes; document one-time stale regular-file
+receipts and fresh verification. No chmod, migration, gate or permission engine.

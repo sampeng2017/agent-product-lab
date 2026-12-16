@@ -221,6 +221,11 @@ automatic recovery. Keep optional outreach separate from implementation.
 Source ac1ee6682fc5c4d2d4bed35392b88315fa1bdea6 passed exact public pipx
 acceptance and CI 49461001381 (Python 3.10–3.15); installation pins select it.
 
+The 2026-12-15 run binds POSIX untracked regular-file proof to owner-execute state.
+Older content-only fingerprints for those files become stale once after upgrade;
+preserve/audit old receipts and verify again. Both mode states need a new tag.
+Do not weaken this to tagging only executable files or silently rewrite history.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

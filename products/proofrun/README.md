@@ -1,6 +1,6 @@
 # ProofRun
 
-> **Portfolio status:** ProofRun v1.8.10 is the current frozen local MVP.
+> **Portfolio status:** ProofRun v1.8.11 is the current frozen local MVP.
 > The original v1.8.1 MVP moved into this product folder on 2026-08-20.
 > Development commands below should be run from this directory.
 
@@ -88,7 +88,8 @@ true:
 - the receipt is newer than the selected maximum age;
 - the Git commit is unchanged;
 - tracked changes, untracked regular-file contents, and untracked symbolic-link
-  targets/types are unchanged.
+  targets/types are unchanged;
+- on POSIX, untracked regular files retain their owner-execute permission bit.
 
 Version 1.8.2 fixes a false-valid gate outside Git repositories. When Git starts
 but either snapshot is unavailable, status reports `repository state unavailable` and
@@ -185,6 +186,18 @@ can prevent normal history/audit parsing until investigated.
 
 Successful receipt bytes, hash chains, schema v5, locking scope and input hashes
 are unchanged. Read-only inspection also needs access to the sibling lock file.
+
+Version 1.8.11 includes the POSIX owner-execute bit in untracked regular-file
+fingerprints. Removing or adding that bit makes earlier proof stale; a change
+during a check rejects its result. Other permission bits are outside this check.
+It reads metadata from the same open file used for content hashing.
+
+After upgrading on POSIX, older receipts containing untracked regular files
+become stale once, because their content-only fingerprints cannot prove either
+execute state. Run fresh verification; old records remain readable/auditable and
+are not rewritten. Receipts without those inputs retain their comparison format.
+Windows fingerprint behavior is unchanged; no native Windows mode coverage is
+claimed. See [permission and upgrade recovery](../../docs/PROOFRUN_TROUBLESHOOTING.md#an-untracked-files-execute-permission-changed).
 
 Version 1.8.10 rejects non-object JSON receipt records with their file and physical
 line number. Read commands exit 2 without a traceback; append rejects the history
