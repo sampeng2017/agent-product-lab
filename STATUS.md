@@ -75,9 +75,18 @@ old evidence or changing permissions merely to satisfy the gate.
   optional skip each. Full warning-strict portfolio passed 181 tests (one
   optional skip), twelve reproducible builds, six installs, existing contracts
   and complete wheel integrity.
-- Modified runtime/tests parse with Python 3.10 grammar; diff checks and 87 local
-  links/anchors across nine entry points pass. Exact public acceptance follows
-  source publication, before consumer pin selection.
+- Modified runtime/tests parse with Python 3.10 grammar. Final checks cover 89
+  local links/anchors across nine entry points, release claims and diff checks.
+- Public source 8d7150d32a3ddc498fdaec423e6fd4b1f51a175b installed through pipx
+  1.7.1/Python 3.11 on macOS; module version/direct-source metadata match.
+- Actual public 1.8.10 receipts with executable/plain untracked inputs became
+  stale; old clean tracked-only proof stayed valid. Old bytes/audits remained
+  intact, and fresh verification restored valid evidence.
+- Installed CLI passed both mode directions/core.filemode settings, mutation
+  path/result checks and the stale-proof replay. Actual directly executed and
+  self-chmod scripts reproduced old false-valid/success and were corrected.
+- Source CI 49715475343 passed all Python 3.10–3.15 jobs. Only ProofRun consumers
+  advance; previous installation anchors and other five source pins remain.
 
 ## Recommended next steps
 

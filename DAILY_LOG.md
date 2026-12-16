@@ -4670,3 +4670,42 @@ skip), twelve reproducible builds, six installs, existing release/installed
 contracts and complete wheel integrity. Modified runtime/tests parse with Python
 3.10 grammar; diff checks and 87 local links/anchors in nine entry points pass.
 Public open-PR query was empty too; no incoming contribution was overlooked.
+
+Published source 8d7150d32a3ddc498fdaec423e6fd4b1f51a175b by normal main push.
+Exact public pipx 1.7.1/Python 3.11 installation on macOS confirmed module
+1.8.11 and direct_url.json source metadata. The original 1.8.10 installation's
+metadata also matched ac1ee6682fc5c4d2d4bed35392b88315fa1bdea6.
+
+Real old executable/plain-input receipts became STALE with the new installed
+CLI, including an execute removal the old CLI called VALID. Old clean
+tracked-only proof stayed VALID. Read-only commands preserved exact store
+bytes; new checks appended to the original prefix and retained valid hash/link
+audits. Fresh proof became VALID. Both chmod directions under core.filemode
+true/false caused installed stale status and rejected in-check mutations with
+command result 0 and the correct path. The command-only stale-proof replay
+passed too, using a disposable caller environment.
+
+An additional native workflow check directly executed a recorded script, then
+removed its execute permission: the old gate still said VALID while OS execution
+raised PermissionError; the new gate said STALE. A directly executed self-chmod
+script exited 0: the old tool accepted it, while the new tool returned 1 for the
+detected mutation. Neither path rewrote old history. These are local macOS
+fixtures, not native Windows or outside-adoption evidence.
+
+Source CI [49715475343](https://github.com/sampeng2017/agent-product-lab/actions/runs/49715475343)
+passed all six Python 3.10–3.15 jobs. Only then selected that source in ProofRun
+installation pins. Keep prior 1.8.10 install anchors and the other five product
+pins; explain one-time POSIX stale proof in install/trial/recovery surfaces.
+Final local checks cover 89 links/anchors across nine entry points and release
+claims. Runtime/tests remain the accepted source; no extra gate was added.
+
+Public installation command (acceptance used disposable PIPX/XDG/cache paths):
+
+```sh
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@8d7150d32a3ddc498fdaec423e6fd4b1f51a175b#subdirectory=products/proofrun"
+python examples/proofrun-stale-proof/demo.py --installed-command
+```
+
+Next: prefer actual workflow feedback or reproduced defects over additional
+gates. Preserve explicit upgrade freshness, optional outreach limits and the
+December 19 platform review. No human input is needed for implementation.

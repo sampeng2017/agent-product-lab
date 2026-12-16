@@ -17,6 +17,9 @@
 - Four regressions cover both directions under both core.filemode settings,
   in-check mutation, older fingerprint compatibility and metadata failure.
 - Other permission bits and native Windows mode semantics remain outside scope.
+- Focused suites passed 89 tests on Python 3.11/3.14 (one optional skip);
+  portfolio validation, real old/new installed receipt acceptance and six hosted
+  Python jobs passed. Pins select source 8d7150d32a3ddc498fdaec423e6fd4b1f51a175b.
 
 ## Correctness patch on 2026-12-14
 
@@ -31,7 +34,7 @@
   legacy acceptance and truthful execution-before-persistence diagnostics.
 - Focused suites passed 85 tests on Python 3.11/3.14 (one optional skip);
   portfolio validation, exact public pipx acceptance and six hosted Python jobs
-  passed. Installation pins select source ac1ee6682fc5c4d2d4bed35392b88315fa1bdea6.
+  passed. That run selected source ac1ee6682fc5c4d2d4bed35392b88315fa1bdea6.
 
 ## Correctness patch on 2026-12-13
 

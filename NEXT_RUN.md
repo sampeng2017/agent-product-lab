@@ -65,7 +65,7 @@ and float schema versions. Require the actual integer 1 before artifact work;
 preserve JSON numeric assertions and valid schema-v1 contracts. Standard/fallback
 regressions and the existing installed self-contract cover the correction.
 Exact-source public installation succeeded; install/pipx/checkout/CI starter
-pins now select 18a6492, preserving the other five product source selections.
+pins selected 18a6492, preserving the other five product source selections.
 
 On October 20 evening, Sam's value challenge informed a self-service ProofRun
 trial and voluntary first-use GitHub form. This prepares real-work feedback;
@@ -161,7 +161,7 @@ regular-file digests, schema v5, old history/audits and nested-root behavior.
 Old link-containing receipts need fresh verification. Git-visible destination
 files remain covered under their own paths; ignored/external contents are not
 implicitly covered through a link. Exact public-source/legacy receipt/nested CLI
-and replay acceptance passed. Current ProofRun pins select
+and replay acceptance passed. That run's ProofRun pins selected
 9bb84c5b5503143ccac0f04f71b2f3c4d4d7d570; other five remain unchanged.
 Source CI 48470043058 passed all six Python versions. Preserve regular-file
 digest compatibility and the explicit Git-visible link/destination boundary.
@@ -219,12 +219,14 @@ setup diagnostics. Preserve history and review command effects before retrying
 when persistence fails after execution. This is not full schema validation or
 automatic recovery. Keep optional outreach separate from implementation.
 Source ac1ee6682fc5c4d2d4bed35392b88315fa1bdea6 passed exact public pipx
-acceptance and CI 49461001381 (Python 3.10–3.15); installation pins select it.
+acceptance and CI 49461001381 (Python 3.10–3.15); that run's pins selected it.
 
 The 2026-12-15 run binds POSIX untracked regular-file proof to owner-execute state.
 Older content-only fingerprints for those files become stale once after upgrade;
 preserve/audit old receipts and verify again. Both mode states need a new tag.
 Do not weaken this to tagging only executable files or silently rewrite history.
+Source 8d7150d32a3ddc498fdaec423e6fd4b1f51a175b passed exact public pipx
+acceptance and CI 49715475343 (Python 3.10–3.15); current pins select it.
 
 ## Required starting inspection
 
