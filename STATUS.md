@@ -73,9 +73,18 @@ fresh proof while preserving existing history and seals.
   optional skip each. Full warning-strict portfolio passed 185 tests (one
   optional skip), twelve reproducible builds, six installs, existing contracts
   and complete wheel integrity.
-- Modified runtime/tests parse with Python 3.10 grammar; diff checks and 90 local
-  links/anchors across nine entry points pass. Exact public acceptance follows
-  source publication, before installation pin selection.
+- Modified runtime/tests parse with Python 3.10 grammar. Final checks cover 92
+  local links/anchors across nine entry points, release claims and diff checks.
+- Public source 354969b40830fb7bd0533992c9e59598d76057ec installed through pipx
+  1.7.1/Python 3.11 on macOS; module version/direct-source metadata match.
+- Seven actual 1.8.11 histories passed upgrade acceptance: dirty tracked proof
+  stale once, clean/current untracked-only proof valid, fresh proof valid,
+  old bytes/audits and repository configuration preserved.
+- Both driver types and worktree/index edits/mutations passed, with correct
+  paths and command results, plus nested status and the stale-proof replay.
+  Presentation programs were not run by snapshots; ordinary Git still ran them.
+- Source CI 49973044432 passed all Python 3.10–3.15 jobs. Only ProofRun consumers
+  advance; prior install anchors and other five source pins remain.
 
 ## Recommended next steps
 

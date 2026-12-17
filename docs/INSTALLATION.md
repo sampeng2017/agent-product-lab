@@ -59,9 +59,9 @@ to public commit `84e76faa7f837a858fe6b6efdea9da8c24856b99`, whose portfolio CI
 passed Python 3.10–3.14 when selected. Current compatibility coverage extends
 through 3.15. The full revision keeps the source selection stable as
 `main` evolves; it is not a release tag or a pin of pip's build dependencies.
-ProofRun uses the validated v1.8.11 correction revision
-`8d7150d32a3ddc498fdaec423e6fd4b1f51a175b` for POSIX untracked owner-execute fingerprints,
-retaining record-type, framing, storage and verification error diagnostics.
+ProofRun uses the validated v1.8.12 correction revision
+`354969b40830fb7bd0533992c9e59598d76057ec` for tracked Git diffs without presentation drivers,
+retaining POSIX untracked execute state and existing error diagnostics.
 WheelContract uses the validated v1.0.7 revision
 `522a66790c1347257e2624ba094ee3a469793f7a` for installed-child executable priority,
 retaining its JSON, launch-error, and schema-version type corrections.
@@ -82,12 +82,20 @@ Their source installations and exposed pipx commands were checked independently.
 
 <a id="proofrun-1810"></a>
 
-### ProofRun 1.8.11
+<a id="proofrun-1811"></a>
+
+### ProofRun 1.8.12
 
 ```sh
-python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@8d7150d32a3ddc498fdaec423e6fd4b1f51a175b#subdirectory=products/proofrun"
+python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@354969b40830fb7bd0533992c9e59598d76057ec#subdirectory=products/proofrun"
 proofrun --help
 ```
+
+Version 1.8.12 disables textconv and external diff programs during tracked-input
+snapshots. Older receipts with dirty tracked paths become stale once after
+upgrade; rerun the intended verification. Old history/seals remain intact,
+Git configuration is unchanged, and ordinary Git presentation still works.
+See [diff/upgrade recovery](PROOFRUN_TROUBLESHOOTING.md#git-diff-presentation-hid-a-tracked-edit).
 
 Version 1.8.11 detects POSIX owner-execute changes on untracked regular files.
 After upgrading on POSIX, older receipts containing untracked regular files
@@ -329,7 +337,7 @@ entire quoted source requirement from the chosen tool's section. For example,
 choose either of these, not a same-named package from an index:
 
 ```sh
-pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@8d7150d32a3ddc498fdaec423e6fd4b1f51a175b#subdirectory=products/proofrun"
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@354969b40830fb7bd0533992c9e59598d76057ec#subdirectory=products/proofrun"
 proofrun --help
 ```
 
@@ -415,11 +423,11 @@ Clone the repository, select a revision, then install one product directory:
 ```sh
 git clone https://github.com/sampeng2017/agent-product-lab.git
 cd agent-product-lab
-git checkout 8d7150d32a3ddc498fdaec423e6fd4b1f51a175b
+git checkout 354969b40830fb7bd0533992c9e59598d76057ec
 python -m pip install ./products/proofrun
 ```
 
-That revision selects ProofRun 1.8.11. For WheelContract 1.0.7, select its
+That revision selects ProofRun 1.8.12. For WheelContract 1.0.7, select its
 independently tested correction revision before installing:
 
 ```sh

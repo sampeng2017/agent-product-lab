@@ -16,6 +16,9 @@
   legacy comparison and presentation-program non-execution. Keep six Git calls
   for normal tracked snapshots, schema v5 and current untracked fingerprints.
 - Git status/normalization and non-atomic snapshot boundaries remain.
+- Focused suites passed 93 tests on Python 3.11/3.14 (one optional skip);
+  portfolio validation, seven real old/new installed histories and six hosted
+  Python jobs passed. Pins select source 354969b40830fb7bd0533992c9e59598d76057ec.
 
 ## Correctness patch on 2026-12-15
 
@@ -32,7 +35,7 @@
 - Other permission bits and native Windows mode semantics remain outside scope.
 - Focused suites passed 89 tests on Python 3.11/3.14 (one optional skip);
   portfolio validation, real old/new installed receipt acceptance and six hosted
-  Python jobs passed. Pins select source 8d7150d32a3ddc498fdaec423e6fd4b1f51a175b.
+  Python jobs passed. That run selected source 8d7150d32a3ddc498fdaec423e6fd4b1f51a175b.
 
 ## Correctness patch on 2026-12-14
 

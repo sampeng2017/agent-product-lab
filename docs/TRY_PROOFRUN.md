@@ -12,7 +12,7 @@ the tool takes longer. No lab checkout is needed.
 ## Before you run anything
 
 - Choose an existing Git project and a test/check command you already trust.
-- Use the [pinned installation guide](INSTALLATION.md#proofrun-1811).
+- Use the [pinned installation guide](INSTALLATION.md#proofrun-1812).
   The [pipx route](INSTALLATION.md#install-cli-apps-with-pipx) keeps the tool
   outside your project; it does not supply project test dependencies.
 - Activate your project's test environment if its command uses `python`,
@@ -91,6 +91,10 @@ If storing the result fails, 1.8.8 says whether execution was attempted. The
 result may already be partly or fully saved. Review effects and inspect the
 store after repair before repeating work; see
 [storage recovery](PROOFRUN_TROUBLESHOOTING.md#receipt-storage-failed).
+
+After upgrading to 1.8.12, older receipts with dirty tracked paths become stale
+once. Run fresh verification and keep the old history; see
+[diff/upgrade recovery](PROOFRUN_TROUBLESHOOTING.md#git-diff-presentation-hid-a-tracked-edit).
 
 On POSIX, owner-execute changes to untracked regular files also stale proof.
 After upgrading to 1.8.11, older receipts with those inputs become stale once;
