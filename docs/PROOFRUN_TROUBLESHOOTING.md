@@ -53,6 +53,26 @@ Git launch error is setup exit 2 with a diagnostic, not a traceback. Help,
 audit, history, and initialization preview do not require Git. A missing
 verification command still records exit 127; it is not a missing-Git setup error.
 
+## Git diff presentation hid a tracked edit
+
+ProofRun 1.8.12 disables Git text converters (`textconv`) and external diff
+programs while fingerprinting tracked inputs, including staged changes. These
+programs can make different source bytes display identically; that display is
+not sufficient verification evidence. ProofRun's snapshot does not run them.
+Your Git configuration and ordinary diff commands are not changed.
+
+After upgrading, older receipts containing dirty tracked paths become stale
+once even if no file was edited. Their old fingerprint cannot establish that it
+came from a raw Git diff. Preserve the store and run the intended verification
+again, then `proofrun status --require-valid unit`. History and audit remain
+available; new checks append without rewriting older records.
+
+For later stale or mutation reports, inspect the named paths with
+`git diff --no-ext-diff --no-textconv` and
+`git diff --cached --no-ext-diff --no-textconv`. Correct the inputs before
+verification. This does not disable every Git filter/configuration feature or
+track ignored/external dependencies; it retains the Git-visible input boundary.
+
 ## An untracked file's execute permission changed
 
 On POSIX, ProofRun 1.8.11 detects changes to the owner-execute bit on untracked

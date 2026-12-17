@@ -4709,3 +4709,52 @@ python examples/proofrun-stale-proof/demo.py --installed-command
 Next: prefer actual workflow feedback or reproduced defects over additional
 gates. Preserve explicit upgrade freshness, optional outreach limits and the
 December 19 platform review. No human input is needed for implementation.
+
+## 2026-12-16 — Exclude Git presentation drivers from tracked proof (19:58 PST)
+
+Started clean/synchronized at 2e1e217. Inspected Git/history, memory,
+root/product READMEs/status/log/handoff, implementation/tests, active To-Sam,
+opportunities, validator/workflow and public GitHub. CI 49716123133 green;
+public/MIT; no issues, open PRs or Sam reply. Optional trial request remains
+attempt 1/3; no outreach occurred. Full warning-strict baseline passed 181 tests
+(one optional skip), twelve reproducible builds, six installs, existing
+contracts and complete wheel integrity.
+
+In temporary own-project repositories, textconv/external diff programs printed
+constant output for different tracked bytes. ProofRun retained VALID after a
+source edit; ordinary presentation diff hid it while --no-textconv exposed it.
+Select this reproduced incorrect proof over speculative features or another
+internal gate. Four regressions failed old code with six assertions.
+
+Disable both presentation mechanisms on batch patch/name and fallback reads,
+for worktree and index. Normal Git configuration and user diff commands remain.
+Tag new tracked digests raw-diff: before the existing content-hash component.
+Older dirty-tracked receipts cannot establish whether drivers shaped their
+diffs, so they become stale once; retain bytes/seals and verify again. Clean
+tracked-only and current untracked-only formats remain. Keep six-call batching,
+schema v5, untracked POSIX execute state and existing typed snapshot errors.
+This is Git's existing input boundary, not all filesystem/filter/dependency
+changes or an atomic snapshot.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -3 --oneline
+gh run list --repo sampeng2017/agent-product-lab --limit 1 --json databaseId,status,conclusion
+gh issue list --repo sampeng2017/agent-product-lab --state all --limit 5
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.11 -B -m unittest discover -s products/proofrun/tests -v
+```
+
+Repeat focused coverage with python3.14. Validate before publication, then accept
+exact public source before selecting only ProofRun installation pins. No new
+dependency, mandatory gate, config mutation, chmod or history migration.
+
+Focused warning-strict suites passed 93 tests on Python 3.11/3.14 with one
+optional skip each. Full post-change validation passed 185 tests (one optional
+skip), twelve reproducible builds, six installs, existing release/installed
+contracts and complete wheel integrity. Modified runtime/tests parse with Python
+3.10 grammar; diff checks and 90 local links/anchors in nine entry points pass.
+An exact public 1.8.11 pipx installation reproduced hidden edits under both
+driver types/stages and generated seven old histories for upgrade acceptance.

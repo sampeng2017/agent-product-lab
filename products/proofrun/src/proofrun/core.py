@@ -170,6 +170,7 @@ def _tracked_change_digests(
     if not paths:
         return {}
     hashers = {relative: hashlib.sha256(os.fsencode(relative)) for relative in paths}
+    raw_options = ("--no-relative", "--no-ext-diff", "--no-textconv")
     expected = set(paths)
     pathspecs: dict[str, str] = {}
     for relative in paths:
@@ -182,10 +183,10 @@ def _tracked_change_digests(
     for cached in (False, True):
         prefix = ("diff", "--cached") if cached else ("diff",)
         patch = _git(
-            cwd, *prefix, "--no-relative", "--binary", "--", *pathspecs.values(), check=False
+            cwd, *prefix, *raw_options, "--binary", "--", *pathspecs.values(), check=False
         )
         names = _git(
-            cwd, *prefix, "--no-relative", "--name-only", "-z", "--", *pathspecs.values(), check=False
+            cwd, *prefix, *raw_options, "--name-only", "-z", "--", *pathspecs.values(), check=False
         )
         blocks = _split_diff_blocks(patch.stdout) if patch.returncode == 0 else []
         changed_paths = [
@@ -208,7 +209,7 @@ def _tracked_change_digests(
 
         for relative in paths:
             result = _git(
-                cwd, *prefix, "--no-relative", "--binary", "--", pathspecs[relative], check=False
+                cwd, *prefix, *raw_options, "--binary", "--", pathspecs[relative], check=False
             )
             if result.returncode != 0:
                 raise InputSnapshotError(
@@ -218,7 +219,8 @@ def _tracked_change_digests(
                 )
             hashers[relative].update(result.stdout)
 
-    return {relative: digest.hexdigest() for relative, digest in hashers.items()}
+    # Old diff output could come from a presentation driver, not Git's raw diff.
+    return {relative: "raw-diff:" + digest.hexdigest() for relative, digest in hashers.items()}
 
 
 def _split_diff_blocks(output: bytes) -> list[bytes]:

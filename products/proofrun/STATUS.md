@@ -1,8 +1,21 @@
 # ProofRun status
 
-> Current frozen release: ProofRun v1.8.11.
+> Current frozen release: ProofRun v1.8.12.
 > The original v1.8.1 MVP was frozen on 2026-08-20. Active portfolio direction
 > lives in the root `STATUS.md`.
+
+## Correctness patch on 2026-12-16
+
+- Reproduced false-valid tracked proof under textconv and external diff drivers
+  that print the same output for different file bytes.
+- Disable those presentation programs for batched diff/name scans and per-path
+  fallback, both worktree and index; no repository configuration changes.
+- Mark tracked change digests raw-diff:. Older dirty-tracked receipts become
+  stale once; preserve fields/seals/history and run fresh verification.
+- Four regressions cover converter drift, driver-hidden mutation, fallback,
+  legacy comparison and presentation-program non-execution. Keep six Git calls
+  for normal tracked snapshots, schema v5 and current untracked fingerprints.
+- Git status/normalization and non-atomic snapshot boundaries remain.
 
 ## Correctness patch on 2026-12-15
 

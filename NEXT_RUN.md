@@ -228,6 +228,11 @@ Do not weaken this to tagging only executable files or silently rewrite history.
 Source 8d7150d32a3ddc498fdaec423e6fd4b1f51a175b passed exact public pipx
 acceptance and CI 49715475343 (Python 3.10–3.15); current pins select it.
 
+The 2026-12-16 run disables textconv/external diff programs for tracked snapshots
+and tags those hashes raw-diff:. Older receipts with dirty tracked inputs need
+fresh verification once; retain their old bytes/audits. Keep both driver-disable
+flags on batch, names and fallback, for the worktree and index.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

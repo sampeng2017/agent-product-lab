@@ -1006,7 +1006,7 @@ class ProofRunTests(unittest.TestCase):
         self.assertIsNone(detached.branch)
         self.assertFalse(detached.dirty)
 
-    def test_git_state_batches_tracked_diffs_without_changing_digests(self) -> None:
+    def test_git_state_batches_raw_tracked_diffs_with_matching_content_hashes(self) -> None:
         paths = ["unstaged.txt", "staged.txt", "both.txt", "old.txt", "line\nbreak"]
         for path in paths:
             (self.root / path).write_text("before\n", encoding="utf-8")
@@ -1035,7 +1035,7 @@ class ProofRunTests(unittest.TestCase):
                 result = proofrun.core._git(self.root, *args, check=False)
                 if result.returncode == 0:
                     digest.update(result.stdout)
-            expected[relative] = digest.hexdigest()
+            expected[relative] = "raw-diff:" + digest.hexdigest()
 
         with patch("proofrun.core._git", wraps=proofrun.core._git) as git:
             actual = git_state(self.root)
@@ -1046,6 +1046,94 @@ class ProofRunTests(unittest.TestCase):
         with patch("proofrun.core._split_diff_blocks", return_value=[]):
             fallback = git_state(self.root)
         self.assertEqual(fallback.tracked_changes, expected)
+
+    def _configure_masking_diff(self, kind: str | None) -> Path:
+        source = self.root / "data.txt"
+        source.write_text("base\n", encoding="utf-8")
+        (self.root / ".gitattributes").write_text("data.txt diff=summary\n", encoding="utf-8")
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+        subprocess.run(["git", "commit", "-qm", "fixture"], cwd=self.root, check=True)
+        if kind is not None:
+            driver = self.root / ".git" / "summary.py"
+            driver.write_text("from pathlib import Path; Path('.git/driver-ran').touch(); print('constant')", encoding="utf-8")
+            import shlex
+            subprocess.run(
+                ["git", "config", f"diff.summary.{kind}", shlex.join([sys.executable, str(driver)])],
+                cwd=self.root, check=True,
+            )
+        return source
+
+    @unittest.skipIf(os.name == "nt", "native Git driver command fixture uses POSIX quoting")
+    def test_textconv_cannot_hide_tracked_drift_or_run_during_snapshot(self) -> None:
+        source = self._configure_masking_diff("textconv")
+        for staged in (False, True):
+            with self.subTest(staged=staged):
+                source.write_text("first edit\n", encoding="utf-8")
+                if staged:
+                    subprocess.run(["git", "add", "data.txt"], cwd=self.root, check=True)
+                code, receipt = run_check(
+                    name="unit", command=[sys.executable, "-c", "pass"], cwd=self.root,
+                    store=self.root / ".proofrun" / f"receipts-{staged}.jsonl",
+                )
+                self.assertEqual(code, 0)
+                source.write_text("second edit\n", encoding="utf-8")
+                if staged:
+                    subprocess.run(["git", "add", "data.txt"], cwd=self.root, check=True)
+                assessed = assess_receipts([receipt], current=git_state(self.root), max_age_hours=24)[0]
+                self.assertEqual(assessed["state"], "stale")
+                self.assertFalse((self.root / ".git" / "driver-ran").exists())
+
+    @unittest.skipIf(os.name == "nt", "native Git driver command fixture uses POSIX quoting")
+    def test_external_diff_cannot_hide_tracked_mutation_or_run_during_snapshot(self) -> None:
+        source = self._configure_masking_diff("command")
+        for staged in (False, True):
+            with self.subTest(staged=staged):
+                source.write_text("before check\n", encoding="utf-8")
+                if staged:
+                    subprocess.run(["git", "add", "data.txt"], cwd=self.root, check=True)
+                script = "from pathlib import Path; Path('data.txt').write_text('during check\\n')"
+                if staged:
+                    script += "; import subprocess; subprocess.run(['git', 'add', 'data.txt'], check=True)"
+                code, receipt = run_check(
+                    name="mutation", command=[sys.executable, "-c", script], cwd=self.root,
+                    store=self.root / ".proofrun" / f"receipts-{staged}.jsonl",
+                )
+                self.assertEqual(receipt["command_exit_code"], 0)
+                self.assertEqual(code, 1)
+                self.assertEqual(receipt["repository_mutation"]["tracked_paths"], ["data.txt"])
+                self.assertFalse((self.root / ".git" / "driver-ran").exists())
+
+    @unittest.skipIf(os.name == "nt", "native Git driver command fixture uses POSIX quoting")
+    def test_raw_diff_fallback_still_detects_changes_without_textconv(self) -> None:
+        source = self._configure_masking_diff("textconv")
+        source.write_text("first edit\n", encoding="utf-8")
+        with patch("proofrun.core._split_diff_blocks", return_value=[]):
+            before = git_state(self.root)
+            source.write_text("second edit\n", encoding="utf-8")
+            after = git_state(self.root)
+        self.assertNotEqual(before.fingerprint, after.fingerprint)
+        self.assertFalse((self.root / ".git" / "driver-ran").exists())
+
+    def test_pre_raw_diff_receipt_needs_fresh_verification_for_dirty_tracked_files(self) -> None:
+        source = self._configure_masking_diff(None)
+        source.write_text("dirty input\n", encoding="utf-8")
+        _, receipt = run_check(
+            name="legacy", command=[sys.executable, "-c", "pass"], cwd=self.root,
+            store=self.root / ".proofrun" / "receipts.jsonl",
+        )
+        legacy = json.loads(json.dumps(receipt))
+        for key in ("git", "git_before"):
+            snapshot = legacy[key]
+            snapshot["tracked_changes"] = {
+                path: value.removeprefix("raw-diff:") for path, value in snapshot["tracked_changes"].items()
+            }
+            snapshot["fingerprint"] = proofrun.core._fingerprint_for_state(
+                snapshot["head"], snapshot["tracked_changes"], snapshot["untracked_files"],
+            )
+        legacy["receipt_hash"] = receipt_digest(legacy)
+        self.assertEqual(audit_receipts([legacy])[0]["state"], "valid")
+        self.assertEqual(assess_receipts([legacy], current=git_state(self.root), max_age_hours=24)[0]["state"], "stale")
+        self.assertEqual(assess_receipts([receipt], current=git_state(self.root), max_age_hours=24)[0]["state"], "valid")
 
     def test_passing_check_that_mutates_repository_is_rejected(self) -> None:
         tracked = self.root / "tracked.py"

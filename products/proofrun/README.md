@@ -1,6 +1,6 @@
 # ProofRun
 
-> **Portfolio status:** ProofRun v1.8.11 is the current frozen local MVP.
+> **Portfolio status:** ProofRun v1.8.12 is the current frozen local MVP.
 > The original v1.8.1 MVP moved into this product folder on 2026-08-20.
 > Development commands below should be run from this directory.
 
@@ -186,6 +186,18 @@ can prevent normal history/audit parsing until investigated.
 
 Successful receipt bytes, hash chains, schema v5, locking scope and input hashes
 are unchanged. Read-only inspection also needs access to the sibling lock file.
+
+Version 1.8.12 fingerprints tracked changes with Git text converters and external
+diff drivers disabled. A presentation program cannot hide a later edit or
+in-check mutation, and ProofRun snapshots do not run those diff programs.
+Normal Git commands and repository configuration remain yours.
+
+Older receipts containing dirty tracked paths become stale once after this
+upgrade, because their fingerprints may have come from a presentation driver.
+Run fresh verification. Old history and seals remain intact; clean tracked-only
+and current untracked-only fingerprints keep their comparison format. This is
+still Git's input boundary, not every filesystem or dependency change. See
+[diff and upgrade recovery](../../docs/PROOFRUN_TROUBLESHOOTING.md#git-diff-presentation-hid-a-tracked-edit).
 
 Version 1.8.11 includes the POSIX owner-execute bit in untracked regular-file
 fingerprints. Removing or adding that bit makes earlier proof stale; a change

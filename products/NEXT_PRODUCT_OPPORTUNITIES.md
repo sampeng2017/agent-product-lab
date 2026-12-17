@@ -1139,3 +1139,15 @@ validity after mode removal. Retain only with both directions/core.filemode
 settings, in-check mutation, metadata failure and real old-to-new installed
 receipts. Preserve audit/history bytes; document one-time stale regular-file
 receipts and fresh verification. No chmod, migration, gate or permission engine.
+
+## Keep Git presentation programs out of verification fingerprints — 2026-12-16
+
+A configured text converter or external diff program can return identical output
+for different tracked bytes. Real Git fixtures reproduced VALID after edits and
+accepted in-check mutation. Choose this correctness failure over speculative
+features or an additional internal gate. Disable both presentation mechanisms
+for batched patch/name reads and fallback, worktree/index alike. Tag new tracked
+digests so ambiguous older driver-based evidence cannot compare as current.
+Retain only with actual public old/new receipts, both driver kinds/stages,
+non-execution markers, fallback, mutation and clean/untracked controls. Preserve
+old bytes/seals and explain fresh verification; no config edits or auto repair.
