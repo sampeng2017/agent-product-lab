@@ -1035,7 +1035,7 @@ class ProofRunTests(unittest.TestCase):
                 result = proofrun.core._git(self.root, *args, check=False)
                 if result.returncode == 0:
                     digest.update(result.stdout)
-            expected[relative] = "raw-diff:" + digest.hexdigest()
+            expected[relative] = "literal-diff:" + digest.hexdigest()
 
         with patch("proofrun.core._git", wraps=proofrun.core._git) as git:
             actual = git_state(self.root)
@@ -1125,7 +1125,7 @@ class ProofRunTests(unittest.TestCase):
         for key in ("git", "git_before"):
             snapshot = legacy[key]
             snapshot["tracked_changes"] = {
-                path: value.removeprefix("raw-diff:") for path, value in snapshot["tracked_changes"].items()
+                path: value.removeprefix("literal-diff:").removeprefix("raw-diff:") for path, value in snapshot["tracked_changes"].items()
             }
             snapshot["fingerprint"] = proofrun.core._fingerprint_for_state(
                 snapshot["head"], snapshot["tracked_changes"], snapshot["untracked_files"],
@@ -1134,6 +1134,100 @@ class ProofRunTests(unittest.TestCase):
         self.assertEqual(audit_receipts([legacy])[0]["state"], "valid")
         self.assertEqual(assess_receipts([legacy], current=git_state(self.root), max_age_hours=24)[0]["state"], "stale")
         self.assertEqual(assess_receipts([receipt], current=git_state(self.root), max_age_hours=24)[0]["state"], "valid")
+
+    def _seed_literal_paths(self, names: list[str]) -> None:
+        for name in names:
+            (self.root / name).write_text("base\n", encoding="utf-8")
+        subprocess.run(["git", "--literal-pathspecs", "add", "--", *names], cwd=self.root, check=True)
+        subprocess.run(["git", "commit", "-qm", "literal fixture"], cwd=self.root, check=True)
+
+    @unittest.skipIf(os.name == "nt", "colon/star filenames require POSIX")
+    def test_literal_exclusion_filename_detects_edits_and_mutations(self) -> None:
+        name = ":(exclude)*"
+        self._seed_literal_paths([name])
+        source = self.root / name
+        nested = self.root / "package"
+        nested.mkdir()
+        for staged in (False, True):
+            with self.subTest(staged=staged):
+                source.write_text("before check\n", encoding="utf-8")
+                if staged:
+                    subprocess.run(["git", "--literal-pathspecs", "add", "--", name], cwd=self.root, check=True)
+                _, receipt = run_check(
+                    name="unit", command=[sys.executable, "-c", "pass"], cwd=self.root,
+                    store=self.root / ".proofrun" / f"receipts-{staged}.jsonl",
+                )
+                source.write_text("later edit\n", encoding="utf-8")
+                if staged:
+                    subprocess.run(["git", "--literal-pathspecs", "add", "--", name], cwd=self.root, check=True)
+                current = git_state(self.root)
+                self.assertEqual(current, git_state(nested))
+                self.assertEqual(assess_receipts([receipt], current=current, max_age_hours=24)[0]["state"], "stale")
+                script = f"from pathlib import Path; Path({name!r}).write_text('during check\\n')"
+                if staged:
+                    script += f"; import subprocess; subprocess.run(['git','--literal-pathspecs','add','--',{name!r}],check=True)"
+                code, mutated = run_check(
+                    name="mutation", command=[sys.executable, "-c", script], cwd=self.root,
+                    store=self.root / ".proofrun" / "mutations.jsonl",
+                )
+                self.assertEqual(mutated["command_exit_code"], 0)
+                self.assertEqual(code, 1)
+                self.assertEqual(mutated["repository_mutation"]["tracked_paths"], [name])
+
+    @unittest.skipIf(os.name == "nt", "live pattern filename fixture uses POSIX")
+    def test_literal_wildcard_fallback_does_not_mix_other_file_patches(self) -> None:
+        self._seed_literal_paths(["[ab].txt", "a.txt"])
+        (self.root / "[ab].txt").write_text("selected edit\n", encoding="utf-8")
+        (self.root / "a.txt").write_text("other edit\n", encoding="utf-8")
+        with patch("proofrun.core._split_diff_blocks", return_value=[]):
+            before = git_state(self.root)
+            (self.root / "a.txt").write_text("another other edit\n", encoding="utf-8")
+            after = git_state(self.root)
+        self.assertEqual(before.tracked_changes["[ab].txt"], after.tracked_changes["[ab].txt"])
+        self.assertNotEqual(before.tracked_changes["a.txt"], after.tracked_changes["a.txt"])
+
+    @unittest.skipIf(os.name == "nt", "colon/star filenames require POSIX")
+    def test_literal_snapshot_ignores_pathspec_environment_but_check_inherits_it(self) -> None:
+        self._seed_literal_paths([":(exclude)*"])
+        (self.root / ":(exclude)*").write_text("dirty input\n", encoding="utf-8")
+        selectors = ("GIT_LITERAL_PATHSPECS", "GIT_GLOB_PATHSPECS", "GIT_NOGLOB_PATHSPECS", "GIT_ICASE_PATHSPECS")
+        base = {key: value for key, value in os.environ.items() if key not in selectors}
+        with patch.dict(os.environ, base, clear=True):
+            expected = git_state(self.root)
+        for selected in ({"GIT_GLOB_PATHSPECS": "1"}, {"GIT_ICASE_PATHSPECS": "1"},
+                         {"GIT_LITERAL_PATHSPECS": "1"}, {"GIT_NOGLOB_PATHSPECS": "1"},
+                         {"GIT_GLOB_PATHSPECS": "1", "GIT_ICASE_PATHSPECS": "1"}):
+            with self.subTest(selected=selected), patch.dict(os.environ, dict(base, **selected), clear=True):
+                inherited = dict(os.environ)
+                self.assertEqual(git_state(self.root), expected)
+                self.assertEqual(dict(os.environ), inherited)
+                code, _ = run_check(
+                    name="environment", command=[sys.executable, "-c", "import os,json; from pathlib import Path; keys=" + repr(selectors) + "; Path('.proofrun/seen.json').write_text(json.dumps({key:os.environ.get(key) for key in keys}))"],
+                    cwd=self.root, store=self.root / ".proofrun" / "receipts.jsonl",
+                )
+                self.assertEqual(code, 0)
+                seen = json.loads((self.root / ".proofrun" / "seen.json").read_text())
+                for key in selectors:
+                    self.assertEqual(seen.get(key), selected.get(key))
+                self.assertEqual(dict(os.environ), inherited)
+
+    def test_pre_literal_diff_receipt_requires_fresh_dirty_tracked_proof(self) -> None:
+        self._seed_literal_paths(["data.txt"])
+        (self.root / "data.txt").write_text("dirty input\n", encoding="utf-8")
+        _, receipt = run_check(
+            name="legacy", command=[sys.executable, "-c", "pass"], cwd=self.root,
+            store=self.root / ".proofrun" / "receipts.jsonl",
+        )
+        legacy = json.loads(json.dumps(receipt))
+        for key in ("git", "git_before"):
+            snapshot = legacy[key]
+            snapshot["tracked_changes"] = {
+                path: value.replace("literal-diff:", "raw-diff:", 1) for path, value in snapshot["tracked_changes"].items()
+            }
+            snapshot["fingerprint"] = proofrun.core._fingerprint_for_state(snapshot["head"], snapshot["tracked_changes"], snapshot["untracked_files"])
+        legacy["receipt_hash"] = receipt_digest(legacy)
+        self.assertEqual(audit_receipts([legacy])[0]["state"], "valid")
+        self.assertEqual(assess_receipts([legacy], current=git_state(self.root), max_age_hours=24)[0]["state"], "stale")
 
     def test_passing_check_that_mutates_repository_is_rejected(self) -> None:
         tracked = self.root / "tracked.py"

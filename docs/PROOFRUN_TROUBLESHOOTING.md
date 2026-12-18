@@ -53,6 +53,34 @@ Git launch error is setup exit 2 with a diagnostic, not a traceback. Help,
 audit, history, and initialization preview do not require Git. A missing
 verification command still records exit 127; it is not a missing-Git setup error.
 
+## A tracked filename was treated as a Git pattern
+
+ProofRun 1.8.13 selects Git-reported paths literally during snapshots. Names
+such as `:(exclude)*` or `[ab].txt` can otherwise act as Git selection patterns;
+shell quoting alone does not disable Git's interpretation. Such names could
+hide tracked edits or mix other files into a per-path fallback.
+
+On POSIX, use command-local settings for manual inspection, for example:
+
+```sh
+env -u GIT_GLOB_PATHSPECS -u GIT_NOGLOB_PATHSPECS -u GIT_ICASE_PATHSPECS git --literal-pathspecs diff --no-ext-diff --no-textconv -- ':(exclude)*'
+env -u GIT_GLOB_PATHSPECS -u GIT_NOGLOB_PATHSPECS -u GIT_ICASE_PATHSPECS git --literal-pathspecs diff --cached --no-ext-diff --no-textconv -- ':(exclude)*'
+```
+
+The `env -u` options avoid conflicts with inherited Git selectors for this
+manual command; they do not change the parent shell's environment.
+
+After upgrading, older receipts with dirty tracked paths become stale once,
+even without a new edit. They cannot prove literal selection. Keep the old store
+and run the intended verification again, then check
+`proofrun status --require-valid unit`. History/audit and old seals remain intact.
+
+Only snapshot Git subprocesses get the internal literal-path environment.
+Your parent environment, Git configuration and verification command's inherited
+path-selection settings remain unchanged. Raw diff safeguards remain active.
+Native colon/star filename fixtures were exercised on macOS/Ubuntu; this does
+not establish native Windows filename or environment coverage.
+
 ## Git diff presentation hid a tracked edit
 
 ProofRun 1.8.12 disables Git text converters (`textconv`) and external diff

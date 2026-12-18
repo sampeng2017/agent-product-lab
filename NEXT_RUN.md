@@ -235,6 +235,11 @@ flags on batch, names and fallback, for the worktree and index.
 Source 354969b40830fb7bd0533992c9e59598d76057ec passed exact public pipx
 acceptance and CI 49973044432 (Python 3.10–3.15); current pins select it.
 
+The 2026-12-17 run selects Git-reported filenames literally in snapshot-only
+Git environments. Tracked tags are literal-diff:. Older dirty-tracked receipts
+need fresh verification once; keep old fields/seals. Preserve actual command
+environments, relative Git context and prior raw diff safeguards.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

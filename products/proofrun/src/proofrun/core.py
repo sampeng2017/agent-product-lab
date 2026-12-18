@@ -69,10 +69,16 @@ class _GitStatus:
 
 
 def _git(cwd: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[bytes]:
+    # Snapshot arguments are exact Git-reported paths, never selection patterns.
+    git_env = dict(os.environ)
+    for name in ("GIT_GLOB_PATHSPECS", "GIT_NOGLOB_PATHSPECS", "GIT_ICASE_PATHSPECS"):
+        git_env.pop(name, None)
+    git_env["GIT_LITERAL_PATHSPECS"] = "1"
     try:
         return subprocess.run(
             ["git", *args],
             cwd=cwd,
+            env=git_env,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             check=check,
@@ -194,8 +200,8 @@ def _tracked_change_digests(
         ]
 
         # Normal Git patches contain one `diff --git` block per name in the
-        # matching name-only output. If an external driver or unusual merge
-        # format breaks that contract, retain the older exact per-path path.
+        # matching name-only output. Unexpected layouts retain the exact
+        # per-path fallback, with the same raw diff and literal path settings.
         if (
             patch.returncode == 0
             and names.returncode == 0
@@ -219,8 +225,8 @@ def _tracked_change_digests(
                 )
             hashers[relative].update(result.stdout)
 
-    # Old diff output could come from a presentation driver, not Git's raw diff.
-    return {relative: "raw-diff:" + digest.hexdigest() for relative, digest in hashers.items()}
+    # Older output could use presentation drivers or path selection patterns.
+    return {relative: "literal-diff:" + digest.hexdigest() for relative, digest in hashers.items()}
 
 
 def _split_diff_blocks(output: bytes) -> list[bytes]:

@@ -1,8 +1,22 @@
 # ProofRun status
 
-> Current frozen release: ProofRun v1.8.12.
+> Current frozen release: ProofRun v1.8.13.
 > The original v1.8.1 MVP was frozen on 2026-08-20. Active portfolio direction
 > lives in the root `STATUS.md`.
+
+## Correctness patch on 2026-12-17
+
+- Reproduced false-valid tracked proof for a literal filename `:(exclude)*`:
+  Git interpreted it as a selection pattern and omitted its later edits.
+- Give snapshot Git subprocesses a copied environment with literal pathspecs
+  enabled and conflicting glob/noglob/icase selectors removed. Keep the parent
+  and verification-command environments and relative Git context unchanged.
+- Tag tracked fingerprints literal-diff:. Older dirty-tracked receipts need
+  fresh verification once; history, fields and seals are not rewritten.
+- Four regressions cover root/nested/staged drift and mutation, wildcard path
+  isolation in fallback, inherited selectors and prior raw-diff proof.
+- Preserve raw-diff driver suppression, six-call batching, schema v5, current
+  untracked fingerprints and existing snapshot-error behavior.
 
 ## Correctness patch on 2026-12-16
 

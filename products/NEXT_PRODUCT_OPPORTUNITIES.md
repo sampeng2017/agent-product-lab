@@ -1151,3 +1151,15 @@ digests so ambiguous older driver-based evidence cannot compare as current.
 Retain only with actual public old/new receipts, both driver kinds/stages,
 non-execution markers, fallback, mutation and clean/untracked controls. Preserve
 old bytes/seals and explain fresh verification; no config edits or auto repair.
+
+## Select Git-reported input names literally — 2026-12-17
+
+A tracked file literally named :(exclude)* retained VALID proof after edits:
+Git treated its name as an exclusion pattern. Select this demonstrated incorrect
+proof over speculative capability or another gate. Use literal pathspecs in a
+copied snapshot-only environment, neutralizing inherited glob/noglob/icase
+selectors while preserving relative Git context and the actual check's env.
+Tag new tracked digests so old ambiguous selection cannot compare as fresh.
+Retain with root/nested/index mutation, wildcard fallback isolation, selector
+and child-env controls plus real old/new CLI histories. No user config/env edits,
+renaming, receipt rewriting, new dependencies or mandatory gate.

@@ -1,6 +1,6 @@
 # ProofRun
 
-> **Portfolio status:** ProofRun v1.8.12 is the current frozen local MVP.
+> **Portfolio status:** ProofRun v1.8.13 is the current frozen local MVP.
 > The original v1.8.1 MVP moved into this product folder on 2026-08-20.
 > Development commands below should be run from this directory.
 
@@ -186,6 +186,18 @@ can prevent normal history/audit parsing until investigated.
 
 Successful receipt bytes, hash chains, schema v5, locking scope and input hashes
 are unchanged. Read-only inspection also needs access to the sibling lock file.
+
+Version 1.8.13 treats Git-reported input paths literally. A tracked filename such
+as `:(exclude)*` can no longer act as a Git selection pattern and hide its own
+edits. Snapshot Git processes use their own literal-path environment; your
+verification command still inherits the original Git path-selection settings.
+Root/nested snapshots and the per-path fallback use the same selection rules.
+
+Older receipts with dirty tracked paths become stale once after this upgrade:
+they cannot establish that the recorded paths were selected literally. Preserve
+the store and verify again; history/audit and old seals remain intact. Clean
+tracked-only and current untracked-only comparisons remain compatible. See
+[literal path and upgrade recovery](../../docs/PROOFRUN_TROUBLESHOOTING.md#a-tracked-filename-was-treated-as-a-git-pattern).
 
 Version 1.8.12 fingerprints tracked changes with Git text converters and external
 diff drivers disabled. A presentation program cannot hide a later edit or

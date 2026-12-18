@@ -4794,3 +4794,55 @@ python examples/proofrun-stale-proof/demo.py --installed-command
 Next: prefer actual workflow feedback or reproduced defects over more gates.
 Preserve explicit upgrade freshness, optional outreach limits and December 19
 platform review. No human input is required for implementation.
+
+## 2026-12-17 — Select tracked input filenames literally (20:02 PST)
+
+Started clean/synchronized at efc0f20. Inspected Git/history, memory,
+root/product READMEs/status/log/handoff, implementation/tests, active To-Sam,
+opportunities, validator/workflow and public GitHub. CI 49973557377 green;
+public/MIT; no issues, open PRs or Sam reply. Optional trial request remains
+attempt 1/3; no outreach occurred. Full warning-strict baseline passed 185 tests
+(one optional skip), twelve reproducible builds, six installs, existing
+contracts and complete wheel integrity.
+
+A temporary own-project repository reproduced VALID proof after changing the
+bytes of a tracked file literally named :(exclude)*. Git interpreted the exact
+name as an exclusion pathspec; literal manual diff exposed the edit. Select
+this incorrect proof over speculative capability or another internal gate.
+Four regressions failed old code with six assertions.
+
+Snapshot Git subprocesses now receive a copied environment: set literal
+pathspecs, remove glob/noglob/icase selectors. Keep all other Git context and
+the parent's/check command's original environment. A global literal CLI flag
+alone conflicts with inherited glob/icase settings; the private child env
+avoids that collision without user configuration edits. All batch/name/fallback
+reads retain prior raw diff options. Update the fallback comment to describe
+its current raw/literal behavior. Tag tracked hashes literal-diff:; old ambiguous
+dirty-tracked selection needs fresh verification once, preserving fields/seals.
+Keep current untracked hashes, schema v5 and six-call batch behavior.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -3 --oneline
+gh run list --repo sampeng2017/agent-product-lab --limit 1 --json databaseId,status,conclusion
+gh issue list --repo sampeng2017/agent-product-lab --state all --limit 5
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.11 -B -m unittest discover -s products/proofrun/tests -v
+```
+
+Repeat focused coverage with python3.14. Validate before publication, then accept
+exact public source before changing only ProofRun installation pins. No new
+dependencies, mandatory gate, file renaming, config edits or history migration.
+
+Focused warning-strict suites passed 97 tests on Python 3.11/3.14 with one
+optional skip each. Full post-change validation passed 189 tests (one optional
+skip), twelve reproducible builds, six installs, existing release/installed
+contracts and complete wheel integrity. Modified runtime/tests parse with Python
+3.10 grammar; diff checks and 93 local links/anchors across nine entry points
+pass. The environment probe records only the selected Git flags, not unrelated
+environment values; its targeted retest passed. The documented POSIX manual
+inspection recipe passed with inherited glob/icase settings present.
+An exact public 1.8.12 pipx installation reproduced hidden edits in worktree
+and index and generated five old histories for upgrade acceptance.
