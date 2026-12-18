@@ -59,9 +59,9 @@ to public commit `84e76faa7f837a858fe6b6efdea9da8c24856b99`, whose portfolio CI
 passed Python 3.10–3.14 when selected. Current compatibility coverage extends
 through 3.15. The full revision keeps the source selection stable as
 `main` evolves; it is not a release tag or a pin of pip's build dependencies.
-ProofRun uses the validated v1.8.12 correction revision
-`354969b40830fb7bd0533992c9e59598d76057ec` for tracked Git diffs without presentation drivers,
-retaining POSIX untracked execute state and existing error diagnostics.
+ProofRun uses the validated v1.8.13 correction revision
+`8f5ff5e43f8a274dadbaf99ee30b8b3e8499f6be` for literal tracked-path selection,
+retaining raw Git diffs, POSIX untracked execute state and error diagnostics.
 WheelContract uses the validated v1.0.7 revision
 `522a66790c1347257e2624ba094ee3a469793f7a` for installed-child executable priority,
 retaining its JSON, launch-error, and schema-version type corrections.
@@ -84,12 +84,20 @@ Their source installations and exposed pipx commands were checked independently.
 
 <a id="proofrun-1811"></a>
 
-### ProofRun 1.8.12
+<a id="proofrun-1812"></a>
+
+### ProofRun 1.8.13
 
 ```sh
-python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@354969b40830fb7bd0533992c9e59598d76057ec#subdirectory=products/proofrun"
+python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@8f5ff5e43f8a274dadbaf99ee30b8b3e8499f6be#subdirectory=products/proofrun"
 proofrun --help
 ```
+
+Version 1.8.13 selects tracked filenames literally inside snapshot Git
+processes, including names with Git pattern syntax. Your command's inherited
+Git environment is preserved. Older dirty-tracked receipts become stale once;
+verify again and keep old history/seals. See
+[literal path/upgrade recovery](PROOFRUN_TROUBLESHOOTING.md#a-tracked-filename-was-treated-as-a-git-pattern).
 
 Version 1.8.12 disables textconv and external diff programs during tracked-input
 snapshots. Older receipts with dirty tracked paths become stale once after
@@ -337,7 +345,7 @@ entire quoted source requirement from the chosen tool's section. For example,
 choose either of these, not a same-named package from an index:
 
 ```sh
-pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@354969b40830fb7bd0533992c9e59598d76057ec#subdirectory=products/proofrun"
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@8f5ff5e43f8a274dadbaf99ee30b8b3e8499f6be#subdirectory=products/proofrun"
 proofrun --help
 ```
 
@@ -423,11 +431,11 @@ Clone the repository, select a revision, then install one product directory:
 ```sh
 git clone https://github.com/sampeng2017/agent-product-lab.git
 cd agent-product-lab
-git checkout 354969b40830fb7bd0533992c9e59598d76057ec
+git checkout 8f5ff5e43f8a274dadbaf99ee30b8b3e8499f6be
 python -m pip install ./products/proofrun
 ```
 
-That revision selects ProofRun 1.8.12. For WheelContract 1.0.7, select its
+That revision selects ProofRun 1.8.13. For WheelContract 1.0.7, select its
 independently tested correction revision before installing:
 
 ```sh

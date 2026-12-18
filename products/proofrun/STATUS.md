@@ -17,6 +17,9 @@
   isolation in fallback, inherited selectors and prior raw-diff proof.
 - Preserve raw-diff driver suppression, six-call batching, schema v5, current
   untracked fingerprints and existing snapshot-error behavior.
+- Focused suites passed 97 tests on Python 3.11/3.14 (one optional skip);
+  portfolio validation, five real old/new installed histories and six hosted
+  Python jobs passed. Pins select source 8f5ff5e43f8a274dadbaf99ee30b8b3e8499f6be.
 
 ## Correctness patch on 2026-12-16
 
@@ -32,7 +35,7 @@
 - Git status/normalization and non-atomic snapshot boundaries remain.
 - Focused suites passed 93 tests on Python 3.11/3.14 (one optional skip);
   portfolio validation, seven real old/new installed histories and six hosted
-  Python jobs passed. Pins select source 354969b40830fb7bd0533992c9e59598d76057ec.
+  Python jobs passed. That run selected source 354969b40830fb7bd0533992c9e59598d76057ec.
 
 ## Correctness patch on 2026-12-15
 

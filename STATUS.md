@@ -73,10 +73,19 @@ explains fresh verification instead of silently accepting ambiguous proof.
   optional skip each. Full warning-strict portfolio passed 189 tests (one
   optional skip), twelve reproducible builds, six installs, existing contracts
   and complete wheel integrity.
-- Modified runtime/tests parse with Python 3.10 grammar; diff checks and 93 local
-  links/anchors across nine entry points pass. The documented manual command
-  works with conflicting inherited selectors. Exact public acceptance follows
-  source publication, before installation pin selection.
+- Modified runtime/tests parse with Python 3.10 grammar. Final checks cover 95
+  local links/anchors across nine entry points, release claims and diff checks.
+  The documented manual command works with inherited selector conflicts.
+- Public source 8f5ff5e43f8a274dadbaf99ee30b8b3e8499f6be installed through pipx
+  1.7.1/Python 3.11 on macOS; module version/direct-source metadata match.
+- Five real 1.8.12 histories passed upgrade acceptance: dirty tracked proof
+  stale once, clean/current untracked-only proof valid, fresh proof valid,
+  old bytes/audits/config preserved.
+- Installed CLI passed colon filenames in worktree/index, root/nested status,
+  edits/mutations, five selector modes and original check-env inheritance,
+  including relative Git context and a sentinel. Stale-proof replay passed.
+- Source CI 50222937600 passed all Python 3.10–3.15 jobs. Only ProofRun consumers
+  advance; prior install anchors and other five source pins remain.
 
 ## Recommended next steps
 

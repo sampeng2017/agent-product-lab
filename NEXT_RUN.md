@@ -233,12 +233,14 @@ and tags those hashes raw-diff:. Older receipts with dirty tracked inputs need
 fresh verification once; retain their old bytes/audits. Keep both driver-disable
 flags on batch, names and fallback, for the worktree and index.
 Source 354969b40830fb7bd0533992c9e59598d76057ec passed exact public pipx
-acceptance and CI 49973044432 (Python 3.10–3.15); current pins select it.
+acceptance and CI 49973044432 (Python 3.10–3.15); that run's pins selected it.
 
 The 2026-12-17 run selects Git-reported filenames literally in snapshot-only
 Git environments. Tracked tags are literal-diff:. Older dirty-tracked receipts
 need fresh verification once; keep old fields/seals. Preserve actual command
 environments, relative Git context and prior raw diff safeguards.
+Source 8f5ff5e43f8a274dadbaf99ee30b8b3e8499f6be passed exact public pipx
+acceptance and CI 50222937600 (Python 3.10–3.15); current pins select it.
 
 ## Required starting inspection
 

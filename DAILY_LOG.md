@@ -4846,3 +4846,40 @@ environment values; its targeted retest passed. The documented POSIX manual
 inspection recipe passed with inherited glob/icase settings present.
 An exact public 1.8.12 pipx installation reproduced hidden edits in worktree
 and index and generated five old histories for upgrade acceptance.
+
+Published source 8f5ff5e43f8a274dadbaf99ee30b8b3e8499f6be by normal main push.
+Exact public pipx 1.7.1/Python 3.11 install on macOS confirmed module 1.8.13
+and direct_url.json source metadata. Original 1.8.12 metadata matched source
+354969b40830fb7bd0533992c9e59598d76057ec.
+
+Five actual old histories covered colon filenames in worktree/index, plain
+dirty tracked input, clean tracked-only and current untracked-only input.
+Dirty tracked proof became STALE; clean/untracked controls remained VALID.
+Read-only commands preserved old bytes; fresh checks restored valid proof,
+and appends retained the old prefix and valid hash/link audits. Later byte edits
+staled proof; in-check mutations returned 1 with command result 0 and exact path.
+Root/nested status agreed.
+
+Five selector-environment modes passed installed CLI status checks. Actual
+commands retained original selectors, relative GIT_DIR/GIT_WORK_TREE and a
+harmless custom sentinel; the probe recorded only these known values.
+Repository Git config bytes were unchanged. The command-only stale-proof
+replay passed in a disposable caller. These local macOS fixtures do not establish
+native Windows coverage or outside adoption.
+
+Source CI [50222937600](https://github.com/sampeng2017/agent-product-lab/actions/runs/50222937600)
+passed all Python 3.10–3.15 jobs. Only then selected that source in ProofRun
+installation pins. Keep prior 1.8.12 anchors and the other five product pins.
+Final checks cover 95 local links/anchors across nine entry points and release
+claims. Runtime/tests remain the accepted source; no extra gate was added.
+
+Public installation command (acceptance used disposable PIPX/XDG/cache paths):
+
+```sh
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@8f5ff5e43f8a274dadbaf99ee30b8b3e8499f6be#subdirectory=products/proofrun"
+python examples/proofrun-stale-proof/demo.py --installed-command
+```
+
+Next: prefer actual workflow feedback or reproduced defects over more gates.
+Preserve explicit upgrade freshness, optional outreach limits and December 19
+platform review. No human input is required for implementation.
