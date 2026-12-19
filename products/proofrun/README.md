@@ -387,8 +387,9 @@ generated workflow installs each conventional requirements file it finds
 projects before verification. For a conventional packaged Python project,
 `setup.py` or a standard `[build-system]` header in `pyproject.toml` also adds
 `pip install .` to the generated dependency step. Initialization previews/writes
-configuration; it does not run the build or install anything locally. Review the
-step before committing it. Detection uses file markers, not a full packaging
+configuration; it does not run the build or install anything locally. Add
+`--dry-run --json` to initialization to review the workflow in `targets[].content`
+before writing files; the human preview lists paths. Detection uses file markers, not a full packaging
 metadata parser; customize workspace, dependency-group or nonstandard layouts.
 For Node.js, ProofRun first requires a non-placeholder `scripts.test` entry,
 then honors the `packageManager` declaration or a single npm, pnpm, Yarn, or Bun

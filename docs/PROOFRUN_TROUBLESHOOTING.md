@@ -63,8 +63,8 @@ layout often requires installing the package as well as pytest. The
 For detected Python projects, ProofRun 1.8.14 includes conventional nested
 `tests/requirements.txt` and adds local package installation when `setup.py` or
 a standard `[build-system]` table header marks the project. Preview new files
-with `init --dry-run --github-actions` and your explicit `--ci-install` source.
-Review the proposed dependency step. Existing workflows are preserved; update
+with `init --dry-run --json --github-actions` and your explicit `--ci-install` source.
+Review the workflow's `targets[].content` dependency step. Existing workflows are preserved; update
 the relevant setup line manually rather than overwriting custom CI with `--force`.
 
 This is conventional marker detection, not a full packaging metadata parser.

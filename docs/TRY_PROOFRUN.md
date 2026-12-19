@@ -51,7 +51,8 @@ tests use unittest, for example:
 proofrun init --dry-run --check-name trial -- python -B -m unittest discover -s tests -v
 ```
 
-For an optional generated Python GitHub workflow, review its dependency step.
+For an optional generated Python GitHub workflow, add `--dry-run --json` to its
+initialization options and review the workflow's `targets[].content` dependency step.
 Version 1.8.14 includes `tests/requirements.txt` and installs conventionally marked
 local packages. This prepares the generated CI environment; activate and prepare
 your own local test environment before `verify`. Customize nonstandard layouts.

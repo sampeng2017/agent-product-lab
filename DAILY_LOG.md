@@ -4877,6 +4877,12 @@ Next: use measured first-use friction or actual feedback to choose work; keep
 agent-run compatibility evidence separate from adoption/demand. Preserve optional
 outreach limits and the December 19 platform review. No human input is required.
 
+Final documentation review clarified that full workflow bodies are visible in
+`init --dry-run --json` under targets[].content. Plain human dry-run lists file
+decisions. Updated install-review guidance to use the JSON mode already exercised
+by exact public acceptance. This is a documentation-only clarification; the
+accepted source pin, code/tests, version and runtime behavior remain unchanged.
+
 ## 2026-12-17 — Select tracked input filenames literally (20:02 PST)
 
 Started clean/synchronized at efc0f20. Inspected Git/history, memory,
