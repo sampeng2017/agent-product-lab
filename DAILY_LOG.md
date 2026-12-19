@@ -4795,94 +4795,6 @@ Next: prefer actual workflow feedback or reproduced defects over more gates.
 Preserve explicit upgrade freshness, optional outreach limits and December 19
 platform review. No human input is required for implementation.
 
-## 2026-12-18 — Fix packaged Python CI setup from a real trial (20:04 PST)
-
-Started clean/synchronized at 7924c00. Inspected Git/history, memory,
-root/product READMEs/status/log/handoff, tests/implementation, active To-Sam,
-opportunities, validator/workflow and public GitHub. CI 50223472176 green;
-public/MIT; no issues, open PRs or Sam reply. Optional trial request stays
-attempt 1/3; no outreach occurred. Full baseline passed 189 tests (one optional
-skip), twelve reproducible builds, six installs and existing contracts/integrity.
-
-Selected an agent-run real-project trial: hukkin/tomli-w at exact public commit
-1210bb6f5708a4dc084cc3deb4a3a3e3939f4d6d, MIT, disposable detached checkout.
-Inspected its build/test metadata and upstream workflow before execution.
-Current documented ProofRun 1.8.13 source 8f5ff5e43f8a274dadbaf99ee30b8b3e8499f6be
-installed through disposable pipx. Preview generated pytest-only setup. A fresh
-project environment with that setup failed pytest collection (exit 2,
-ModuleNotFoundError: tomli_w). This replay tests generated CI setup, not a claim
-that ProofRun should automatically prepare the user's local environment.
-
-Upstream CI installs . and tests/requirements.txt. Replaying that corrected
-step restored 269 passed and 2 xfailed. All test data was present in the pinned
-checkout. This is local suite execution, not upstream lint/coverage/OS CI or
-maintainer feedback. No upstream files were pushed or people contacted.
-
-Three regressions had two failures on old code. Extend conventional Python
-scaffolding with tests/requirements.txt and local installation for setup.py or
-a standard unquoted build-system header. Keep negative tool-only/comment markers,
-no-build preview behavior and existing file protection. This is a marker
-heuristic; custom metadata/workspaces still require review. No new receipt
-format, hash, freshness rule, runtime dependency, command or portfolio gate.
-
-Commands:
-
-```sh
-git status --short --branch
-git log -3 --oneline
-gh run list --repo sampeng2017/agent-product-lab --limit 1 --json databaseId,status,conclusion
-gh issue list --repo sampeng2017/agent-product-lab --state all --limit 5
-PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
-PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.11 -B -m unittest discover -s products/proofrun/tests -v
-```
-
-Repeat focused coverage with python3.14. Publish validated source before exact
-public acceptance and consumer pins. The pinned trial report records third-party
-setup commands and results without copying source into the portfolio.
-
-Focused warning-strict suites passed 100 tests on Python 3.11/3.14 with one
-optional skip each. Full post-change validation passed 192 tests (one optional
-skip), twelve reproducible builds, six installs, existing release/installed
-contracts and complete wheel integrity. Modified code/tests parse with Python
-3.10 grammar; diff checks and 100 local links/anchors across ten entry points
-pass. No runtime/core/fingerprint change was needed for this scaffold fix.
-
-Published source cae236a42ada90f067511b86d2fadcb863c35db6 by normal main push.
-Exact public pipx 1.7.1/Python 3.11 install on macOS confirmed module 1.8.14
-and direct_url.json source metadata. Actual public preview generated the
-reviewed package/test install without writes; initialization refused existing
-files unchanged. The upstream original suite again passed 269 with two xfails.
-
-An agent-authored extra failing test made prior proof STALE and named its path.
-Verification then failed (1 failed, 269 passed, 2 xfailed). Correcting only that
-trial test restored 270 passes, 2 xfails and VALID proof. The extra case is not an
-upstream test. Old receipt bytes stayed the store prefix and audit passed.
-A separate actual 1.8.13 dirty-tracked receipt remained VALID with unchanged
-bytes/seal under the new installed version. No freshness reset was introduced.
-
-Source CI [50442321106](https://github.com/sampeng2017/agent-product-lab/actions/runs/50442321106)
-passed all Python 3.10–3.15 jobs. Only then selected the source in ProofRun
-consumer pins. Prior 1.8.13 anchors and other five product pins remain.
-Final checks cover 102 local links/anchors across ten entry points and release
-claims. Trial dependencies/limits/results are recorded in the public report;
-all external checkout changes remain disposable and no upstream action occurred.
-
-Public acceptance installation command (PIPX/XDG/cache paths were disposable):
-
-```sh
-pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@cae236a42ada90f067511b86d2fadcb863c35db6#subdirectory=products/proofrun"
-```
-
-Next: use measured first-use friction or actual feedback to choose work; keep
-agent-run compatibility evidence separate from adoption/demand. Preserve optional
-outreach limits and the December 19 platform review. No human input is required.
-
-Final documentation review clarified that full workflow bodies are visible in
-`init --dry-run --json` under targets[].content. Plain human dry-run lists file
-decisions. Updated install-review guidance to use the JSON mode already exercised
-by exact public acceptance. This is a documentation-only clarification; the
-accepted source pin, code/tests, version and runtime behavior remain unchanged.
-
 ## 2026-12-17 — Select tracked input filenames literally (20:02 PST)
 
 Started clean/synchronized at efc0f20. Inspected Git/history, memory,
@@ -4971,3 +4883,91 @@ python examples/proofrun-stale-proof/demo.py --installed-command
 Next: prefer actual workflow feedback or reproduced defects over more gates.
 Preserve explicit upgrade freshness, optional outreach limits and December 19
 platform review. No human input is required for implementation.
+
+## 2026-12-18 — Fix packaged Python CI setup from a real trial (20:04 PST)
+
+Started clean/synchronized at 7924c00. Inspected Git/history, memory,
+root/product READMEs/status/log/handoff, tests/implementation, active To-Sam,
+opportunities, validator/workflow and public GitHub. CI 50223472176 green;
+public/MIT; no issues, open PRs or Sam reply. Optional trial request stays
+attempt 1/3; no outreach occurred. Full baseline passed 189 tests (one optional
+skip), twelve reproducible builds, six installs and existing contracts/integrity.
+
+Selected an agent-run real-project trial: hukkin/tomli-w at exact public commit
+1210bb6f5708a4dc084cc3deb4a3a3e3939f4d6d, MIT, disposable detached checkout.
+Inspected its build/test metadata and upstream workflow before execution.
+Current documented ProofRun 1.8.13 source 8f5ff5e43f8a274dadbaf99ee30b8b3e8499f6be
+installed through disposable pipx. Preview generated pytest-only setup. A fresh
+project environment with that setup failed pytest collection (exit 2,
+ModuleNotFoundError: tomli_w). This replay tests generated CI setup, not a claim
+that ProofRun should automatically prepare the user's local environment.
+
+Upstream CI installs . and tests/requirements.txt. Replaying that corrected
+step restored 269 passed and 2 xfailed. All test data was present in the pinned
+checkout. This is local suite execution, not upstream lint/coverage/OS CI or
+maintainer feedback. No upstream files were pushed or people contacted.
+
+Three regressions had two failures on old code. Extend conventional Python
+scaffolding with tests/requirements.txt and local installation for setup.py or
+a standard unquoted build-system header. Keep negative tool-only/comment markers,
+no-build preview behavior and existing file protection. This is a marker
+heuristic; custom metadata/workspaces still require review. No new receipt
+format, hash, freshness rule, runtime dependency, command or portfolio gate.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -3 --oneline
+gh run list --repo sampeng2017/agent-product-lab --limit 1 --json databaseId,status,conclusion
+gh issue list --repo sampeng2017/agent-product-lab --state all --limit 5
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.11 -B -m unittest discover -s products/proofrun/tests -v
+```
+
+Repeat focused coverage with python3.14. Publish validated source before exact
+public acceptance and consumer pins. The pinned trial report records third-party
+setup commands and results without copying source into the portfolio.
+
+Focused warning-strict suites passed 100 tests on Python 3.11/3.14 with one
+optional skip each. Full post-change validation passed 192 tests (one optional
+skip), twelve reproducible builds, six installs, existing release/installed
+contracts and complete wheel integrity. Modified code/tests parse with Python
+3.10 grammar; diff checks and 100 local links/anchors across ten entry points
+pass. No runtime/core/fingerprint change was needed for this scaffold fix.
+
+Published source cae236a42ada90f067511b86d2fadcb863c35db6 by normal main push.
+Exact public pipx 1.7.1/Python 3.11 install on macOS confirmed module 1.8.14
+and direct_url.json source metadata. Actual public preview generated the
+reviewed package/test install without writes; initialization refused existing
+files unchanged. The upstream original suite again passed 269 with two xfails.
+
+An agent-authored extra failing test made prior proof STALE and named its path.
+Verification then failed (1 failed, 269 passed, 2 xfailed). Correcting only that
+trial test restored 270 passes, 2 xfails and VALID proof. The extra case is not an
+upstream test. Old receipt bytes stayed the store prefix and audit passed.
+A separate actual 1.8.13 dirty-tracked receipt remained VALID with unchanged
+bytes/seal under the new installed version. No freshness reset was introduced.
+
+Source CI [50442321106](https://github.com/sampeng2017/agent-product-lab/actions/runs/50442321106)
+passed all Python 3.10–3.15 jobs. Only then selected the source in ProofRun
+consumer pins. Prior 1.8.13 anchors and other five product pins remain.
+Final checks cover 102 local links/anchors across ten entry points and release
+claims. Trial dependencies/limits/results are recorded in the public report;
+all external checkout changes remain disposable and no upstream action occurred.
+
+Public acceptance installation command (PIPX/XDG/cache paths were disposable):
+
+```sh
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@cae236a42ada90f067511b86d2fadcb863c35db6#subdirectory=products/proofrun"
+```
+
+Next: use measured first-use friction or actual feedback to choose work; keep
+agent-run compatibility evidence separate from adoption/demand. Preserve optional
+outreach limits and the December 19 platform review. No human input is required.
+
+Final documentation review clarified that full workflow bodies are visible in
+`init --dry-run --json` under targets[].content. Plain human dry-run lists file
+decisions. Updated install-review guidance to use the JSON mode already exercised
+by exact public acceptance. This is a documentation-only clarification; the
+accepted source pin, code/tests, version and runtime behavior remain unchanged.
