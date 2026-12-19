@@ -53,6 +53,26 @@ Git launch error is setup exit 2 with a diagnostic, not a traceback. Help,
 audit, history, and initialization preview do not require Git. A missing
 verification command still records exit 127; it is not a missing-Git setup error.
 
+## Generated Python CI cannot import the project
+
+If pytest collection reports `ModuleNotFoundError` for your own package, compare
+the workflow setup with the project's documented test installation. A source
+layout often requires installing the package as well as pytest. The
+[pinned Tomli-W trial](trials/2026-12-18-tomli-w.md) reproduced this failure.
+
+For detected Python projects, ProofRun 1.8.14 includes conventional nested
+`tests/requirements.txt` and adds local package installation when `setup.py` or
+a standard `[build-system]` table header marks the project. Preview new files
+with `init --dry-run --github-actions` and your explicit `--ci-install` source.
+Review the proposed dependency step. Existing workflows are preserved; update
+the relevant setup line manually rather than overwriting custom CI with `--force`.
+
+This is conventional marker detection, not a full packaging metadata parser.
+Tool-only pyproject files do not request package installation. Customize workspace,
+extras, dependency groups, private indexes and opaque explicit commands yourself.
+The generator does not prepare your local environment; install your actual
+project/test dependencies there before verification.
+
 ## A tracked filename was treated as a Git pattern
 
 ProofRun 1.8.13 selects Git-reported paths literally during snapshots. Names

@@ -242,6 +242,12 @@ environments, relative Git context and prior raw diff safeguards.
 Source 8f5ff5e43f8a274dadbaf99ee30b8b3e8499f6be passed exact public pipx
 acceptance and CI 50222937600 (Python 3.10–3.15); current pins select it.
 
+The 2026-12-18 run used pinned Tomli-W source for an agent-run trial. Generated
+Python CI missed the package and tests/requirements.txt; conventional setup now
+includes both when applicable. Review marker-based detection and preserve local
+user environment ownership. No receipt/fingerprint change or new staleness rule.
+Trial evidence is in docs/trials/2026-12-18-tomli-w.md; it is not outside adoption.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

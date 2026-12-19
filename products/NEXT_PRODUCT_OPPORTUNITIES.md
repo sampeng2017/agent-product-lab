@@ -1163,3 +1163,15 @@ Tag new tracked digests so old ambiguous selection cannot compare as fresh.
 Retain with root/nested/index mutation, wildcard fallback isolation, selector
 and child-env controls plus real old/new CLI histories. No user config/env edits,
 renaming, receipt rewriting, new dependencies or mandatory gate.
+
+## Prepare packaged Python CI from a real trial — 2026-12-18
+
+A pinned Tomli-W checkout exposed first-use CI setup friction: the generated step
+installed pytest but omitted the source-layout package and tests/requirements.txt.
+A fresh environment failed collection; the upstream-documented package/test
+install restored 269 passes and two expected failures. Select this concrete
+adoption blocker over another internal gate or speculative feature. Extend only
+conventional marker detection and generated setup; retain preview/no local build,
+existing-file protection, explicit-command opacity and tool-only controls.
+Document marker limits and the exact pinned trial. Agent-run evidence does not
+establish demand or outside adoption; no upstream contact or mutation is needed.

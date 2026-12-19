@@ -2282,6 +2282,48 @@ command = ["python3", "-c", "print('lint')"]
 
                 self.assertIn(expected, workflow)
 
+    def test_python_workflow_installs_declared_project_and_nested_test_requirements(self) -> None:
+        (self.root / "tests").mkdir()
+        (self.root / "tests" / "requirements.txt").write_text("pytest\n", encoding="utf-8")
+        (self.root / "pyproject.toml").write_text(
+            '[build-system]  # conventional build marker\nrequires = ["setuptools>=77"]\n'
+            'build-backend = "setuptools.build_meta"\n[tool.pytest.ini_options]\naddopts = "-q"\n', encoding="utf-8",
+        )
+        plan = plan_repository_initialization(
+            self.root, check_name="trial", command=None, github_actions=True,
+            ci_install="proofrun @ git+https://example.test/project.git@v1", force=False,
+        )
+        self.assertIn("python -m pip install -r tests/requirements.txt pytest .", plan.targets[1].content)
+        self.assertFalse((self.root / "proofrun.toml").exists())
+        self.assertFalse((self.root / ".github").exists())
+        self.assertEqual(plan.preset.python_runner, "pytest")
+
+    def test_python_workflow_installs_setup_py_project_without_executing_it(self) -> None:
+        (self.root / "tests").mkdir()
+        (self.root / "tests" / "test_smoke.py").write_text("", encoding="utf-8")
+        (self.root / "setup.py").write_text("raise RuntimeError('must not execute during detection')", encoding="utf-8")
+        plan = plan_repository_initialization(
+            self.root, check_name="trial", command=None, github_actions=True,
+            ci_install="proofrun @ git+https://example.test/project.git@v1", force=False,
+        )
+        self.assertIn("run: python -m pip install .\n", plan.targets[1].content)
+        self.assertNotIn("pip install pytest", plan.targets[1].content)
+        self.assertEqual(plan.preset.python_runner, "unittest")
+
+    def test_python_workflow_does_not_install_tool_only_pyproject_as_project(self) -> None:
+        (self.root / "tests").mkdir()
+        (self.root / "tests" / "conftest.py").write_text("", encoding="utf-8")
+        (self.root / "pyproject.toml").write_text(
+            '# [build-system] is only a comment\n[tool.ruff]\nline-length = 88\n', encoding="utf-8",
+        )
+        plan = plan_repository_initialization(
+            self.root, check_name="trial", command=None, github_actions=True,
+            ci_install="proofrun @ git+https://example.test/project.git@v1", force=False,
+        )
+        install = [line.strip() for line in plan.targets[1].content.splitlines() if "pip install" in line]
+        self.assertEqual(install[0], "run: python -m pip install pytest")
+        self.assertFalse((self.root / "proofrun.toml").exists())
+
     def test_init_requires_explicit_ci_install_source(self) -> None:
         error = io.StringIO()
         with patch("proofrun.cli.Path.cwd", return_value=self.root):

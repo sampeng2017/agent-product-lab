@@ -1,8 +1,22 @@
 # ProofRun status
 
-> Current frozen release: ProofRun v1.8.13.
+> Current frozen release: ProofRun v1.8.14.
 > The original v1.8.1 MVP was frozen on 2026-08-20. Active portfolio direction
 > lives in the root `STATUS.md`.
+
+## Scaffold correction on 2026-12-18
+
+- A pinned Tomli-W trial reproduced collection failure in a fresh environment
+  using the generated pytest-only dependency step: tomli_w was not installed.
+- Detect tests/requirements.txt alongside existing root requirement files, and
+  include the local package when setup.py or a standard build-system header
+  marks a Python project. Reviewable workflow generation executes no build.
+- Three regressions cover packaged pytest, setup.py unittest without execution,
+  and tool-only/commented pyproject markers. Conventional detection is heuristic;
+  custom layouts/explicit commands remain the user's responsibility.
+- Corrected setup restored 269 upstream tests plus two expected failures locally.
+  This is an agent-run trial, not evidence of maintainer use or full upstream CI.
+- Schema, hashing and existing evidence comparisons remain unchanged.
 
 ## Correctness patch on 2026-12-17
 

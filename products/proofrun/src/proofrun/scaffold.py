@@ -24,6 +24,7 @@ class ProjectPreset:
     has_lockfile: bool = False
     python_runner: str | None = None
     python_requirements: tuple[str, ...] = ()
+    python_install_project: bool = False
 
 
 @dataclass(frozen=True)
@@ -60,6 +61,7 @@ PYTHON_REQUIREMENT_FILES = (
     "requirements.txt",
     "requirements-dev.txt",
     "requirements-test.txt",
+    "tests/requirements.txt",
 )
 
 
@@ -75,14 +77,19 @@ def _python_preset(root: Path) -> ProjectPreset | None:
         return None
 
     pytest_markers = [root / "pytest.ini", root / "conftest.py", tests / "conftest.py"]
+    install_project = (root / "setup.py").is_file()
     for config in (root / "pyproject.toml", root / "setup.cfg", root / "tox.ini"):
         if not config.exists():
             continue
         try:
-            config_text = config.read_text(encoding="utf-8").lower()
+            config_text = config.read_text(encoding="utf-8")
         except OSError:
             continue
-        if "pytest" in config_text:
+        if config.name == "pyproject.toml" and re.search(
+            r"(?m)^[ \t]*\[build-system\][ \t]*(?:#[^\r\n]*)?$", config_text
+        ):
+            install_project = True
+        if "pytest" in config_text.lower():
             pytest_markers.append(config)
     requirements = tuple(
         name for name in PYTHON_REQUIREMENT_FILES if (root / name).is_file()
@@ -93,6 +100,7 @@ def _python_preset(root: Path) -> ProjectPreset | None:
             (_python_launcher(), "-B", "-m", "pytest", "-p", "no:cacheprovider"),
             python_runner="pytest",
             python_requirements=requirements,
+            python_install_project=install_project,
         )
     return ProjectPreset(
         "Python (unittest)",
@@ -108,6 +116,7 @@ def _python_preset(root: Path) -> ProjectPreset | None:
         ),
         python_runner="unittest",
         python_requirements=requirements,
+        python_install_project=install_project,
     )
 
 
@@ -313,6 +322,8 @@ def _python_workflow_steps(preset: ProjectPreset | None) -> str:
     ]
     if preset.python_runner == "pytest":
         arguments.append("pytest")
+    if preset.python_install_project:
+        arguments.append(".")
     if not arguments:
         return ""
 

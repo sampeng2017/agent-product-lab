@@ -9,6 +9,10 @@ Set a **ten-minute budget**, including installation and setup. That is a trial
 limit, not a claim about setup speed. Stop and report where you got stuck if
 the tool takes longer. No lab checkout is needed.
 
+A [pinned trial on Tomli-W](trials/2026-12-18-tomli-w.md) records a real package
+setup failure and its correction. It is an agent-run example of finding friction,
+not a report from an outside user. Your own project and command remain the test.
+
 ## Before you run anything
 
 - Choose an existing Git project and a test/check command you already trust.
@@ -46,6 +50,11 @@ tests use unittest, for example:
 ```sh
 proofrun init --dry-run --check-name trial -- python -B -m unittest discover -s tests -v
 ```
+
+For an optional generated Python GitHub workflow, review its dependency step.
+Version 1.8.14 includes `tests/requirements.txt` and installs conventionally marked
+local packages. This prepares the generated CI environment; activate and prepare
+your own local test environment before `verify`. Customize nonstandard layouts.
 
 ## 2. Record your first useful result
 

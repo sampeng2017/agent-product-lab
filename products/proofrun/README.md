@@ -1,6 +1,6 @@
 # ProofRun
 
-> **Portfolio status:** ProofRun v1.8.13 is the current frozen local MVP.
+> **Portfolio status:** ProofRun v1.8.14 is the current frozen local MVP.
 > The original v1.8.1 MVP moved into this product folder on 2026-08-20.
 > Development commands below should be run from this directory.
 
@@ -186,6 +186,13 @@ can prevent normal history/audit parsing until investigated.
 
 Successful receipt bytes, hash chains, schema v5, locking scope and input hashes
 are unchanged. Read-only inspection also needs access to the sibling lock file.
+
+Version 1.8.14 fixes generated Python CI setup for packaged projects and nested
+test requirements. An [agent-run Tomli-W trial](../../docs/trials/2026-12-18-tomli-w.md)
+reproduced import failures with the old pytest-only setup; installing the package
+and declared test dependencies restored 269 passing tests and two expected
+failures. Local project environments remain user-managed. Receipt schema and
+fingerprints are unchanged; this release adds no upgrade staleness rule.
 
 Version 1.8.13 treats Git-reported input paths literally. A tracked filename such
 as `:(exclude)*` can no longer act as a Git selection pattern and hide its own
@@ -375,8 +382,14 @@ command matches the launcher family running ProofRun (`python3` or `python`),
 disables bytecode writes, and disables pytest's cache provider so a minimal
 project does not invalidate its own proof with interpreter-created files. A
 generated workflow installs each conventional requirements file it finds
-(`requirements.txt`, `requirements-dev.txt`, and `requirements-test.txt`) and
-ensures pytest is installed for detected pytest projects before verification.
+(`requirements.txt`, `requirements-dev.txt`, `requirements-test.txt`, and
+`tests/requirements.txt`) and ensures pytest is installed for detected pytest
+projects before verification. For a conventional packaged Python project,
+`setup.py` or a standard `[build-system]` header in `pyproject.toml` also adds
+`pip install .` to the generated dependency step. Initialization previews/writes
+configuration; it does not run the build or install anything locally. Review the
+step before committing it. Detection uses file markers, not a full packaging
+metadata parser; customize workspace, dependency-group or nonstandard layouts.
 For Node.js, ProofRun first requires a non-placeholder `scripts.test` entry,
 then honors the `packageManager` declaration or a single npm, pnpm, Yarn, or Bun
 lockfile. It defaults to npm only when no manager is declared or locked, and
@@ -409,8 +422,8 @@ writes anything, so an existing manifest or workflow prevents a partial
 scaffold. The generated workflow publishes structured JSON and a Markdown job
 summary/artifact, audits the receipt chain, and requires all latest proofs to be
 valid. For an automatically detected Python project, it installs conventional
-requirements files in base/development/test order and adds pytest when that
-runner was detected. For an automatically detected Node project, it provisions the
+requirements files in base/development/test order, including `tests/requirements.txt`,
+adds pytest for that runner, and installs conventionally marked local packages. For an automatically detected Node project, it provisions the
 selected runtime/package manager and installs project dependencies before
 verification: Node.js 24 for npm, pnpm, and Yarn; the official pnpm setup action;
 Corepack for Yarn; or the official Bun setup action. Existing lockfiles select
