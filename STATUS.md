@@ -72,9 +72,17 @@ steps remain reviewable and existing workflows stay protected.
   optional skip each. Full warning-strict portfolio passed 192 tests (one
   optional skip), twelve reproducible builds, six installs, existing contracts
   and complete wheel integrity.
-- Modified code/tests parse with Python 3.10 grammar; diff checks and 100 local
-  links/anchors across ten entry points pass. Exact public scaffold acceptance
-  follows source publication before installation pin selection.
+- Modified code/tests parse with Python 3.10 grammar. Final checks cover 102
+  local links/anchors across ten entry points, release claims and diff checks.
+- Public source cae236a42ada90f067511b86d2fadcb863c35db6 installed through pipx
+  1.7.1/Python 3.11 on macOS; module version/direct-source metadata match.
+- Actual public dry-run emitted correct setup without writes; existing files
+  were protected. Original suite passed, an added failing test staled/failed
+  proof, and correcting that trial-only test restored 270 passes/valid proof.
+- Old history prefix/audits remained valid. An actual 1.8.13 dirty-tracked
+  receipt stayed VALID unchanged; no new upgrade-staleness policy.
+- Source CI 50442321106 passed all Python 3.10–3.15 jobs. Only ProofRun consumers
+  advance; prior install anchors and other five source pins remain.
 - Original upstream suite after corrected setup: 269 passed, 2 xfailed locally.
 
 ## Recommended next steps

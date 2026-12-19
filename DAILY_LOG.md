@@ -4847,6 +4847,36 @@ contracts and complete wheel integrity. Modified code/tests parse with Python
 3.10 grammar; diff checks and 100 local links/anchors across ten entry points
 pass. No runtime/core/fingerprint change was needed for this scaffold fix.
 
+Published source cae236a42ada90f067511b86d2fadcb863c35db6 by normal main push.
+Exact public pipx 1.7.1/Python 3.11 install on macOS confirmed module 1.8.14
+and direct_url.json source metadata. Actual public preview generated the
+reviewed package/test install without writes; initialization refused existing
+files unchanged. The upstream original suite again passed 269 with two xfails.
+
+An agent-authored extra failing test made prior proof STALE and named its path.
+Verification then failed (1 failed, 269 passed, 2 xfailed). Correcting only that
+trial test restored 270 passes, 2 xfails and VALID proof. The extra case is not an
+upstream test. Old receipt bytes stayed the store prefix and audit passed.
+A separate actual 1.8.13 dirty-tracked receipt remained VALID with unchanged
+bytes/seal under the new installed version. No freshness reset was introduced.
+
+Source CI [50442321106](https://github.com/sampeng2017/agent-product-lab/actions/runs/50442321106)
+passed all Python 3.10–3.15 jobs. Only then selected the source in ProofRun
+consumer pins. Prior 1.8.13 anchors and other five product pins remain.
+Final checks cover 102 local links/anchors across ten entry points and release
+claims. Trial dependencies/limits/results are recorded in the public report;
+all external checkout changes remain disposable and no upstream action occurred.
+
+Public acceptance installation command (PIPX/XDG/cache paths were disposable):
+
+```sh
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@cae236a42ada90f067511b86d2fadcb863c35db6#subdirectory=products/proofrun"
+```
+
+Next: use measured first-use friction or actual feedback to choose work; keep
+agent-run compatibility evidence separate from adoption/demand. Preserve optional
+outreach limits and the December 19 platform review. No human input is required.
+
 ## 2026-12-17 — Select tracked input filenames literally (20:02 PST)
 
 Started clean/synchronized at efc0f20. Inspected Git/history, memory,

@@ -240,13 +240,15 @@ Git environments. Tracked tags are literal-diff:. Older dirty-tracked receipts
 need fresh verification once; keep old fields/seals. Preserve actual command
 environments, relative Git context and prior raw diff safeguards.
 Source 8f5ff5e43f8a274dadbaf99ee30b8b3e8499f6be passed exact public pipx
-acceptance and CI 50222937600 (Python 3.10–3.15); current pins select it.
+acceptance and CI 50222937600 (Python 3.10–3.15); that run's pins selected it.
 
 The 2026-12-18 run used pinned Tomli-W source for an agent-run trial. Generated
 Python CI missed the package and tests/requirements.txt; conventional setup now
 includes both when applicable. Review marker-based detection and preserve local
 user environment ownership. No receipt/fingerprint change or new staleness rule.
 Trial evidence is in docs/trials/2026-12-18-tomli-w.md; it is not outside adoption.
+Source cae236a42ada90f067511b86d2fadcb863c35db6 passed exact public real-project
+acceptance and CI 50442321106 (Python 3.10–3.15); current pins select it.
 
 ## Required starting inspection
 

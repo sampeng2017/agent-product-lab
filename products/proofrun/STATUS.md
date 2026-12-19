@@ -17,6 +17,9 @@
 - Corrected setup restored 269 upstream tests plus two expected failures locally.
   This is an agent-run trial, not evidence of maintainer use or full upstream CI.
 - Schema, hashing and existing evidence comparisons remain unchanged.
+- Focused suites passed 100 tests on Python 3.11/3.14 (one optional skip);
+  portfolio validation, exact public real-project acceptance and six hosted
+  Python jobs passed. Pins select source cae236a42ada90f067511b86d2fadcb863c35db6.
 
 ## Correctness patch on 2026-12-17
 
@@ -33,7 +36,7 @@
   untracked fingerprints and existing snapshot-error behavior.
 - Focused suites passed 97 tests on Python 3.11/3.14 (one optional skip);
   portfolio validation, five real old/new installed histories and six hosted
-  Python jobs passed. Pins select source 8f5ff5e43f8a274dadbaf99ee30b8b3e8499f6be.
+  Python jobs passed. That run selected source 8f5ff5e43f8a274dadbaf99ee30b8b3e8499f6be.
 
 ## Correctness patch on 2026-12-16
 
