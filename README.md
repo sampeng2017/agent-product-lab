@@ -50,6 +50,7 @@ to fail, and how fresh verification restores valid evidence. The demo runs
 installed ProofRun in a temporary project and leaves your checkout unchanged.
 Pipx users can opt into the replay's `--installed-command` mode without adding
 ProofRun to the Python environment that runs the example.
+For current gate, suite and audit commands, use the [ProofRun user guide](products/proofrun/README.md#check-and-recover-evidence).
 If tests pass but proof does not, [diagnose the recorded reason](docs/PROOFRUN_TROUBLESHOOTING.md)
 and recover without hiding source changes or deleting evidence.
 

@@ -4971,3 +4971,44 @@ Final documentation review clarified that full workflow bodies are visible in
 decisions. Updated install-review guidance to use the JSON mode already exercised
 by exact public acceptance. This is a documentation-only clarification; the
 accepted source pin, code/tests, version and runtime behavior remain unchanged.
+
+## 2026-12-19 — Current-command navigation and due platform review (20:00 PST)
+
+Started clean/synchronized at a89960a. Inspected Git/history, memory, root/product
+docs, active To-Sam, code/tests, opportunities, workflow/validator and public
+GitHub. CI 50443057422 green; public/MIT; no issues, PRs or Sam reply. Optional
+outreach stays attempt 1/3; no contact or implementation blocker.
+
+Full warning-strict baseline passed 192 tests (one optional skip), twelve
+reproducible builds, six installs and existing contracts/integrity checks.
+Reviewed current runner catalog 693a7c7b38612637b096bdd04dd4df230c3a8e7c and
+Python lifecycle table. Catalog now maps ubuntu-latest to 26.04 and still supports
+24.04. Actual latest six-job logs use ubuntu-24.04/image 20261129.29.1, CPython
+3.10.22/3.11.18/3.12.16/3.13.18/3.14.10/3.15.2. Retain baseline; no 26.04
+trial or support claim. Next review January 19, 2027 or an earlier trigger.
+
+README inspection found a long block of version history interrupting current
+status/suite usage. Move that block verbatim to product MAINTENANCE.md and link
+current recovery/maintenance guidance before the command reference. Preserve
+all runtime, tests, install pins, release versions and old history text. This
+removes navigation friction without inventing a new feature or validation gate.
+The prior agent-run Tomli-W trial remains compatibility evidence, not adoption.
+
+Inspection/validation commands:
+
+```sh
+git status --short --branch
+git log -4 --oneline
+gh run view 50443057422 --repo sampeng2017/agent-product-lab --log
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+```
+
+Next: actual feedback or a bounded first-use trial; preserve optional outreach
+limits and the January 19 platform review. No human input is required.
+
+Documentation validation passed 107 local links/anchors across twelve entry
+points and ten root/ProofRun release claims. The complete 157-line history block
+is byte-for-byte preserved; README is 318 lines versus 460 before. Source install
+pins are unchanged and this dated section is physically last. Clarified the
+separate WheelContract starter (3.11/24.04) and ProofRun generator
+(3.12/ubuntu-latest) scope; neither is an inferred 26.04 execution result.

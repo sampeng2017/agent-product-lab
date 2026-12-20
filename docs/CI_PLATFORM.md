@@ -22,7 +22,7 @@ builds, isolated installs, behavior/release contracts, and artifact integrity.
 The product runtime and build definitions still match the published install pins.
 No version, dependency, source pin, or OS-series change was required.
 
-As reviewed November 19, Python.org lists 3.11–3.15 as maintained and 3.10 as
+As reviewed December 19, Python.org lists 3.11–3.15 as maintained and 3.10 as
 end-of-life. Prefer maintained interpreters for new environments. The 3.10
 job remains a warning-strict compatibility-floor check; it does not extend
 upstream security maintenance or imply a changed package minimum.
@@ -33,12 +33,14 @@ Review each new stable interpreter with the same full hosted validator before
 extending public coverage claims. Coverage is for the tested regular CPython
 builds on this OS; it does not establish free-threaded, prerelease, future
 interpreter, alternate implementation, or Windows compatibility. The external
-CI starter keeps its separate Python 3.11 choice.
+WheelContract CI starter keeps its separate Python 3.11 choice. The ProofRun
+generator currently emits Python 3.12 and `ubuntu-latest`; this root policy does
+not pin that generated workflow's OS or establish a 26.04 execution result.
 
 ## Review and upgrade
 
 Review at the next platform-related release, a label-deprecation announcement,
-or by December 19, 2026, whichever comes first. Check the current
+or by January 19, 2027, whichever comes first. Check the current
 [supported-image list](https://github.com/actions/runner-images#available-images).
 
 The prior November 5 checkpoint was overdue; the review below was performed
@@ -86,3 +88,35 @@ PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
 Local validation tests the active host; hosted runs prove the configured CI
 platform. This policy covers the root workflow. Product-specific examples and
 generated workflows keep their own documented behavior.
+
+## December 19 review: retain the supported baseline
+
+Decision: retain `ubuntu-24.04`, Python 3.10–3.15 and existing gates. The
+[upstream catalog at reviewed revision](https://github.com/actions/runner-images/blob/693a7c7b38612637b096bdd04dd4df230c3a8e7c/README.md#available-images)
+now lists `ubuntu-latest` with Ubuntu 26.04 and still lists explicit Ubuntu
+24.04. This supersedes the November catalog observation; it does not prove an
+identical alias mapping for every historical run. No 26.04 trial was performed.
+
+The [latest six-job run](https://github.com/sampeng2017/agent-product-lab/actions/runs/50443057422)
+on `a89960a` passed the full validator. Its setup logs identify `ubuntu-24.04`
+and image `20261129.29.1` in every job:
+
+| Python | Observed interpreter |
+| --- | --- |
+| 3.10 | 3.10.22 |
+| 3.11 | 3.11.18 |
+| 3.12 | 3.12.16 |
+| 3.13 | 3.13.18 |
+| 3.14 | 3.14.10 |
+| 3.15 | 3.15.2 |
+
+The [Python lifecycle table](https://devguide.python.org/versions/) still lists
+3.11–3.15 as maintained and 3.10 as end-of-life. Keep 3.10 as the compatibility
+floor check and prefer maintained interpreters for new installations. This
+review changes no minimum, source install pin, workflow or product version.
+Local validation also passed 192 tests (one optional skip), twelve reproducible
+builds, six installs and existing contracts/integrity checks.
+
+Review again by January 19, 2027, or an earlier platform-related release or
+label-deprecation announcement. Any OS-series promotion still requires a green
+trial on that proposed image; a catalog alias alone is insufficient.
