@@ -24,6 +24,35 @@ not a report from an outside user. Your own project and command remain the test.
 - Note your current workflow and start time. Keep private repository names,
   source code, credentials, and local paths out of public feedback.
 
+## Try an existing command without configuration
+
+For a new ProofRun trial with a command you already trust, you can skip
+initialization. Choose an unused receipt name such as `trial-once`. Replace the
+example command below with your actual test command and confirm it runs real
+tests. `run` executes immediately; it is not a preview.
+
+```sh
+proofrun run --name trial-once -- python -B -m unittest discover -s tests -v
+proofrun status --require-valid trial-once
+proofrun audit
+```
+
+This creates the default ignored `.proofrun/` evidence store without creating
+`proofrun.toml` or a workflow. Your command still needs its own dependencies and
+can have effects. If you already use ProofRun, prefer an existing configured
+check with `verify` and keep its name; avoid shadowing existing receipt names.
+
+After an intentional Git-visible edit, check the same name again. A stale gate
+exits 1 and identifies changed paths. Repeat the **same** `run --name trial-once -- ...`
+command to collect fresh evidence; `verify trial-once` requires a configured
+manifest check and cannot rerun an unconfigured receipt. A failing check stays
+failed until corrected and rerun. Keep the store and inspect `audit` as needed.
+
+For repeated team/CI checks, continue with the manifest workflow below. For a
+one-off trial, skip to [recording the outcome](#4-tell-us-what-actually-happened) after
+trying your actual task. Record whether the gate changed a decision, not just
+whether the commands executed successfully.
+
 ## 1. Preview one check
 
 From your project's root, review existing changes; do not reset or clean them:

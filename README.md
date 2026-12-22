@@ -35,6 +35,10 @@ python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-produ
 proofrun --help
 ```
 
+Already have a trusted command? [Try it without a manifest](docs/TRY_PROOFRUN.md#try-an-existing-command-without-configuration)
+using `proofrun run --name trial-once -- YOUR_COMMAND`, then gate that name with
+`proofrun status --require-valid trial-once`. The command runs immediately.
+
 In your own Git repository, run `proofrun init --dry-run` to preview the test
 command, then `proofrun init`, `proofrun verify`, and
 `proofrun status --require-valid` to create and check evidence. See the guide

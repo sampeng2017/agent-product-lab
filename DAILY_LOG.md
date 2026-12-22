@@ -5012,3 +5012,44 @@ is byte-for-byte preserved; README is 318 lines versus 460 before. Source instal
 pins are unchanged and this dated section is physically last. Clarified the
 separate WheelContract starter (3.11/24.04) and ProofRun generator
 (3.12/ubuntu-latest) scope; neither is an inferred 26.04 execution result.
+
+## 2026-12-21 — Try a trusted command without a manifest (20:22 PST start)
+
+Started clean/synchronized at b682086. Inspected Git/history, memory, README,
+status/log/handoff, product guides, implementation/tests, active To-Sam,
+opportunities, validator and public GitHub. CI 50578776764 green; public/MIT;
+no issues, PRs or Sam reply. Optional outreach stays attempt 1/3; no contact.
+
+Observed first-use friction: the trial always required init despite an existing
+one-off run interface. Document direct run, named status gate and audit; repeat
+the same run after edits, while verify remains manifest-based. Choose unused
+names and a known command with real tests. Link the route from both READMEs.
+No runtime, tests, versions, dependencies, pins or workflows changed.
+
+Installed the current public cae236a42ada90f067511b86d2fadcb863c35db6 source via
+disposable pipx. A one-test native Git fixture passed and gated VALID, then a
+tracked assertion edit made proof STALE with the correct path. A failing run
+and gate returned 1; restoring the assertion and rerunning returned VALID.
+Audit passed and no manifest/workflow or Git-visible setup changes remained.
+The initial temporary harness changed both assertTrue and True accidentally;
+corrected it to change only the assertion argument before the successful replay.
+This is functional recipe verification, not an external adoption claim.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -4 --oneline
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+proofrun run --name trial-once -- python -B -m unittest discover -s tests -v
+proofrun status --require-valid trial-once
+proofrun audit
+```
+
+Next: measured first-use feedback or a bounded real-project trial; preserve
+outreach limits and the January 19 review. No human input is required.
+
+Full warning-strict validation passed 192 tests (one optional skip), twelve
+reproducible builds, six installs and existing contracts/integrity checks.
+Validated 56 local links/anchors across five changed entry points, ten release
+claims, unchanged consumer pins and this entry's physical position at EOF.

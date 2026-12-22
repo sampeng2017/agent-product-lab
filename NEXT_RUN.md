@@ -256,6 +256,11 @@ ProofRun commands now precede historical patch notes, preserved verbatim in
 products/proofrun/MAINTENANCE.md. Keep source pins and runtime unchanged for
 this documentation-only change.
 
+The December 21 guide adds a one-off run/status/audit route for trusted commands,
+without a manifest. Repeat run to refresh that receipt; verify needs a configured
+check. Runtime/source pins remain unchanged. Trial usefulness still needs actual
+feedback; command success alone does not establish demand.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

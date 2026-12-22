@@ -47,6 +47,16 @@ its default still uses ProofRun from the calling Python environment.
 If tests pass but proof is rejected, or an export makes proof stale, use the
 [diagnosis and recovery guide](../../docs/PROOFRUN_TROUBLESHOOTING.md).
 
+### Run an existing command once
+
+For a first trial, [use the no-manifest route](../../docs/TRY_PROOFRUN.md#try-an-existing-command-without-configuration):
+`proofrun run --name trial-once -- YOUR_COMMAND`, then
+`proofrun status --require-valid trial-once`. Choose an unused receipt name and
+a command whose test selection you trust. This executes immediately and records
+evidence in the ignored store. Repeat the same `run` command after changes;
+`verify` uses checks defined in a manifest. Use `init` when you want a reusable
+configuration or CI setup.
+
 ### Develop from this checkout
 
 ```bash
