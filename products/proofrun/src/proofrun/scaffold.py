@@ -94,6 +94,16 @@ def _python_preset(root: Path) -> ProjectPreset | None:
     requirements = tuple(
         name for name in PYTHON_REQUIREMENT_FILES if (root / name).is_file()
     )
+    for name in requirements:
+        try:
+            requirement_text = (root / name).read_text(encoding="utf-8")
+        except OSError:
+            continue
+        if re.search(
+            r"(?im)^[ \t]*pytest(?:\[[^\]\r\n]+\])?(?=[ \t<>=!~;@#\r\n]|$)",
+            requirement_text,
+        ):
+            pytest_markers.append(root / name)
     if any(path.exists() for path in pytest_markers):
         return ProjectPreset(
             "Python (pytest)",

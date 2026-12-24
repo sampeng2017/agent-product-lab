@@ -2324,6 +2324,27 @@ command = ["python3", "-c", "print('lint')"]
         self.assertEqual(install[0], "run: python -m pip install pytest")
         self.assertFalse((self.root / "proofrun.toml").exists())
 
+    def test_pytest_requirement_selects_pytest_without_config_markers(self) -> None:
+        for filename in ("requirements.txt", "requirements-dev.txt", "requirements-test.txt", "tests/requirements.txt"):
+            for declaration in ("pytest", "PyTest>=8", "pytest[extra] == 8.0", "pytest; python_version >= '3.10'", "pytest @ https://example.test/pytest.whl"):
+                with self.subTest(filename=filename, declaration=declaration), tempfile.TemporaryDirectory() as tmp:
+                    root = Path(tmp)
+                    (root / "tests").mkdir()
+                    (root / "tests/test_example.py").write_text("def test_example(): assert False\n", encoding="utf-8")
+                    path = root / filename
+                    path.write_text(declaration + "\n", encoding="utf-8")
+                    preset = detect_project_preset(root)
+                    self.assertEqual(preset.python_runner, "pytest")
+                    self.assertIn("pytest", preset.command)
+                    self.assertEqual(preset.python_requirements, (filename,))
+
+    def test_pytest_requirement_detection_ignores_comments_and_other_names(self) -> None:
+        (self.root / "tests").mkdir()
+        (self.root / "requirements.txt").write_text(
+            "# pytest>=8\npytest-cov\nmy-pytest-helper\n-r other.txt\n", encoding="utf-8",
+        )
+        self.assertEqual(detect_project_preset(self.root).python_runner, "unittest")
+
     def test_init_requires_explicit_ci_install_source(self) -> None:
         error = io.StringIO()
         with patch("proofrun.cli.Path.cwd", return_value=self.root):

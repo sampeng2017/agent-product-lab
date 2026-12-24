@@ -1,8 +1,15 @@
 # ProofRun status
 
-> Current frozen release: ProofRun v1.8.14.
+> Current frozen release: ProofRun v1.8.15.
 > The original v1.8.1 MVP was frozen on 2026-08-20. Active portfolio direction
 > lives in the root `STATUS.md`.
+
+## Runner correction on 2026-12-23
+
+A pytest-only function fixture declaring pytest in tests/requirements.txt selected
+unittest and exited 0 with zero tests. Recognize direct declarations in all four
+conventional requirement files. Two regressions cover twenty positive variants
+and comment/name controls. Existing configs and core receipt behavior remain.
 
 ## Scaffold correction on 2026-12-18
 

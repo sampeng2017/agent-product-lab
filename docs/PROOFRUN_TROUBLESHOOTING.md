@@ -53,6 +53,20 @@ Git launch error is setup exit 2 with a diagnostic, not a traceback. Help,
 audit, history, and initialization preview do not require Git. A missing
 verification command still records exit 127; it is not a missing-Git setup error.
 
+## Detection selects unittest for a pytest project
+
+If unittest reports zero tests while your project uses pytest-style functions,
+inspect the proposed command before accepting its result. ProofRun 1.8.15
+recognizes a direct `pytest` requirement in conventional root requirement files
+and `tests/requirements.txt`, including versions, extras, markers and named URL
+references. Comments and names such as `pytest-cov` alone do not select it.
+
+Detection does not resolve recursive includes, every dependency manager or all
+test styles. Use an explicit reviewed pytest command if the markers do not match
+your project. Existing manifests are preserved: edit the check's command
+manually instead of using force to overwrite configuration. Run the intended
+suite again and confirm its collected test count before using the named gate.
+
 ## Generated Python CI cannot import the project
 
 If pytest collection reports `ModuleNotFoundError` for your own package, compare

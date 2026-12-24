@@ -164,3 +164,10 @@ rejected without modification; preserve and investigate it as described in the
 [recovery guide](../../docs/PROOFRUN_TROUBLESHOOTING.md). Receipt schema v5,
 hash-chain rules, native new-record line endings and verification behavior stay.
 
+
+Version 1.8.15 recognizes direct pytest declarations in the four conventional
+requirement files used by scaffolding. A failing pytest-function fixture used to
+select unittest and exit 0 with zero tests. Configured runner detection now uses
+the declared dependency; comments and similarly named packages do not select it.
+This remains a marker heuristic, not general zero-test rejection or dependency
+resolution. Existing manifests, receipt formats and fingerprints are unchanged.

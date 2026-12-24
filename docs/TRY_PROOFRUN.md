@@ -71,6 +71,10 @@ git status --short
 proofrun init --dry-run --check-name trial
 ```
 
+Version 1.8.15 also recognizes a direct pytest dependency in conventional root
+or `tests/requirements.txt` files, even without pytest configuration. Detection
+is heuristic: included files and every possible test style are not resolved.
+
 Read the proposed command. Confirm it selects the tests you intend to run,
 not an empty or unrelated suite. The preview creates no files or receipts.
 If detection fails, give your actual command explicitly. For a project whose

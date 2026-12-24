@@ -261,6 +261,11 @@ without a manifest. Repeat run to refresh that receipt; verify needs a configure
 check. Runtime/source pins remain unchanged. Trial usefulness still needs actual
 feedback; command success alone does not establish demand.
 
+The December 23 runner fix recognizes direct pytest declarations in conventional
+requirements files, preventing a demonstrated unittest zero-test selection for
+that fixture. It is not general test discovery validation; review actual counts.
+Core receipts/fingerprints and existing manifests remain unchanged.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

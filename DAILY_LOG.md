@@ -5053,3 +5053,38 @@ Full warning-strict validation passed 192 tests (one optional skip), twelve
 reproducible builds, six installs and existing contracts/integrity checks.
 Validated 56 local links/anchors across five changed entry points, ten release
 claims, unchanged consumer pins and this entry's physical position at EOF.
+
+## 2026-12-23 — Detect declared pytest without separate configuration (12:12 PST)
+
+Started clean/synchronized at 95c3006. Inspected Git/history, memory, root/product
+docs, To-Sam, implementation/tests, opportunities, handoff, workflow/validator and
+public CI. CI 51112830144 green; no issues, PRs or Sam reply. Optional outreach
+stays attempt 1/3; no contact or human implementation blocker.
+
+Reproduced a failing pytest function plus tests/requirements.txt declaring pytest
+being detected as unittest, exiting 0 with zero tests. Two regression methods
+covered twenty direct declarations across four conventional files and negative
+comments/similar-name controls; twenty assertions failed old code. Match only
+explicit pytest distribution declarations, including case, versions, extras,
+markers and named URLs. Preserve existing configuration, opaque explicit
+commands and core receipt/hash behavior. This is not general zero-test rejection
+or recursive dependency resolution; confirm actual selection/counts.
+
+Initial local validator overlapped implementation; final validation of the
+completed release is authoritative. Commands:
+
+```sh
+git status --short --branch
+git log -3 --oneline
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.11 -B -m unittest discover -s products/proofrun/tests -v
+```
+
+Repeat focused tests with python3.14. Validate before publication; accept exact
+public source before updating only ProofRun consumers. Keep January 19 review.
+
+Resumed the interrupted change at 21:10 PST. Fresh final validation passed 194
+tests (one optional skip), twelve reproducible builds, six installs and existing
+contracts/integrity. Fresh Python 3.14 focused suite passed 102 tests (one optional
+skip). Python 3.10 grammar, diff checks and 104 local links/anchors across nine
+entry points pass. Earlier incomplete/overlapping logs are not acceptance evidence.

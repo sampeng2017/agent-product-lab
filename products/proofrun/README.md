@@ -1,6 +1,6 @@
 # ProofRun
 
-> **Portfolio status:** ProofRun v1.8.14 is the current frozen local MVP.
+> **Portfolio status:** ProofRun v1.8.15 is the current frozen local MVP.
 > The original v1.8.1 MVP moved into this product folder on 2026-08-20.
 > Development commands below should be run from this directory.
 
@@ -244,8 +244,15 @@ The project uses only the Python standard library.
 ## Bootstrap another repository
 
 `proofrun init` detects a single Python, Node.js, Rust, or Go project and writes
-a starter `proofrun.toml`. Python projects with pytest configuration use
-pytest; other repositories with a `tests/` directory use unittest. The generated
+a starter `proofrun.toml`. Python projects with pytest configuration or a direct
+`pytest` declaration in a conventional requirements file use pytest. Other
+repositories with a `tests/` directory use unittest. Requirement detection reads
+`requirements.txt`, `requirements-dev.txt`, `requirements-test.txt`, and
+`tests/requirements.txt`; it recognizes versions, extras, markers and named URL
+references. Comments and similarly named packages alone do not select pytest.
+It does not resolve included requirement files or infer every test style.
+Review the proposed runner and actual test counts; use an explicit command when
+markers are absent or your layout differs. The generated
 command matches the launcher family running ProofRun (`python3` or `python`),
 disables bytecode writes, and disables pytest's cache provider so a minimal
 project does not invalidate its own proof with interpreter-created files. A

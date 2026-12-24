@@ -1,3 +1,3 @@
 """ProofRun: local verification receipts tied to repository state."""
 
-__version__ = "1.8.14"
+__version__ = "1.8.15"
