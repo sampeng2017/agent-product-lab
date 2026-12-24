@@ -56,6 +56,13 @@ tests with one optional skip. Python 3.10 grammar and 104 local links/anchors
 across nine entry points passed. Exact public acceptance follows publication.
 Keep the January 19 platform review and current six-job matrix.
 
+Public source aa16e12d5e5fed157e0e868a1cd6f740f3570a83 installed through
+disposable pipx with matching version/commit metadata. Actual preview selected
+pytest without writes; a failing case returned 1 and failed the gate, then a
+corrected case passed and restored valid proof. Audit and existing-file protection
+passed. Source CI 51515943562 passed Python 3.10–3.15. Final checks cover 105
+local links/anchors and release claims; only ProofRun consumers advance.
+
 ## Recommended next steps
 
 Prefer measured first-use friction or actual feedback over more gates. Preserve

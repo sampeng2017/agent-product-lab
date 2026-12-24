@@ -5088,3 +5088,14 @@ tests (one optional skip), twelve reproducible builds, six installs and existing
 contracts/integrity. Fresh Python 3.14 focused suite passed 102 tests (one optional
 skip). Python 3.10 grammar, diff checks and 104 local links/anchors across nine
 entry points pass. Earlier incomplete/overlapping logs are not acceptance evidence.
+
+Published aa16e12d5e5fed157e0e868a1cd6f740f3570a83 by normal main push.
+Exact public pipx/Python 3.11 install matched version 1.8.15 and source metadata.
+The installed app selected pytest from only tests/requirements.txt; JSON preview
+wrote nothing. Its failing pytest function produced 1 failed/exit 1 and a failed
+gate; correcting the function produced 1 passed/exit 0 and VALID proof. Audit
+and existing-file protection passed. This is native fixture acceptance, not
+outside-user adoption. Existing manifests still require intentional manual edits.
+Source CI 51515943562 passed Python 3.10–3.15 before advancing only ProofRun
+consumer pins. Final local checks cover 105 links/anchors across nine entry
+points, ten release claims, prior install anchors and other five source pins.

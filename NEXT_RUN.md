@@ -248,7 +248,7 @@ includes both when applicable. Review marker-based detection and preserve local
 user environment ownership. No receipt/fingerprint change or new staleness rule.
 Trial evidence is in docs/trials/2026-12-18-tomli-w.md; it is not outside adoption.
 Source cae236a42ada90f067511b86d2fadcb863c35db6 passed exact public real-project
-acceptance and CI 50442321106 (Python 3.10–3.15); current pins select it.
+acceptance and CI 50442321106 (Python 3.10–3.15); that run's pins selected it.
 
 The December 19 platform review retained supported ubuntu-24.04 and the current
 Python matrix; next review is January 19, 2027 or an earlier trigger. Current
@@ -265,6 +265,8 @@ The December 23 runner fix recognizes direct pytest declarations in conventional
 requirements files, preventing a demonstrated unittest zero-test selection for
 that fixture. It is not general test discovery validation; review actual counts.
 Core receipts/fingerprints and existing manifests remain unchanged.
+Source aa16e12d5e5fed157e0e868a1cd6f740f3570a83 passed public failing/passing
+pytest acceptance and CI 51515943562 (Python 3.10–3.15); current pins select it.
 
 ## Required starting inspection
 

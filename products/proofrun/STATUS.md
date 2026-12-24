@@ -11,6 +11,12 @@ unittest and exited 0 with zero tests. Recognize direct declarations in all four
 conventional requirement files. Two regressions cover twenty positive variants
 and comment/name controls. Existing configs and core receipt behavior remain.
 
+Fresh validation passed 194 portfolio tests (one optional skip); Python 3.14
+passed 102 focused tests (one optional skip). Exact public source
+aa16e12d5e5fed157e0e868a1cd6f740f3570a83 passed native failing/passing pytest,
+gate, audit, preview and existing-file checks; CI 51515943562 passed all six
+Python jobs. Installation pins select this source.
+
 ## Scaffold correction on 2026-12-18
 
 - A pinned Tomli-W trial reproduced collection failure in a fresh environment
