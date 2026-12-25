@@ -67,6 +67,45 @@ your project. Existing manifests are preserved: edit the check's command
 manually instead of using force to overwrite configuration. Run the intended
 suite again and confirm its collected test count before using the named gate.
 
+### Repair an existing configured check
+
+Installing a newer detector does not rewrite an existing `proofrun.toml` or
+reinterpret its receipts. A configured unittest command can still report zero
+tests for pytest-style functions. Preserve the manifest and receipt store;
+change the intended command rather than regenerating configuration with force.
+
+For example, find the existing `command` line inside `[checks.unit]` and replace
+that line with:
+
+```toml
+command = ["python", "-B", "-m", "pytest", "-p", "no:cacheprovider"]
+```
+
+Use the Python launcher from your actual test environment, with the project's
+pytest and dependencies installed. Keep the check name, existing `cwd`, its
+`[checks.unit.env]` table and every other check. Replace the command in its
+check table; do not append it underneath an environment table. Review the diff.
+
+A Git-visible manifest edit makes older evidence stale. Run the corrected check
+and require its fresh result (substitute your actual check name for `unit`):
+
+```sh
+proofrun verify unit && proofrun status --require-valid unit
+```
+
+Confirm the output names the intended tests and reports a nonzero test count.
+If it fails, correct the relevant inputs and repeat the same command pair.
+This verifies only the named check. Inspect record integrity separately with
+`proofrun audit`; an intact audit does not establish that tests ran or passed.
+Keep the old records, including any earlier zero-test result. Fresh verification
+appends evidence; it does not repair or delete historical executions.
+
+This procedure was exercised with installed public ProofRun 1.8.15 on a native
+one-test fixture: old unittest command reported zero tests, the command-only edit
+staled proof, pytest failed, and a corrected assertion restored valid proof.
+The check's working directory/environment, another check and history were retained.
+This is agent-run recipe validation, not independent user feedback.
+
 ## Generated Python CI cannot import the project
 
 If pytest collection reports `ModuleNotFoundError` for your own package, compare

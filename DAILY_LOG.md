@@ -5099,3 +5099,43 @@ outside-user adoption. Existing manifests still require intentional manual edits
 Source CI 51515943562 passed Python 3.10–3.15 before advancing only ProofRun
 consumer pins. Final local checks cover 105 links/anchors across nine entry
 points, ten release claims, prior install anchors and other five source pins.
+
+## 2026-12-24 — Repair an existing wrong-runner check (22:29 PST start)
+
+Started clean/synchronized at 78ce07b. Inspected Git/history, memory, root/product
+guides, To-Sam, implementation/tests, opportunities/handoff, validator and public
+GitHub. CI 51516633331 green; no issues, PRs or Sam reply. Optional outreach
+stays attempt 1/3; no contact or implementation blocker.
+
+The detector fix applies to new configuration. Existing users had only generic
+manual-edit advice. Add a concrete command-only repair procedure linked from
+the trial/current guide: preserve check name, cwd/env, other checks and old
+history; replace only command; run the named verify/status pair; inspect counts.
+Explain audit integrity versus test success and avoid force regeneration.
+
+Installed exact public aa16e12d5e5fed157e0e868a1cd6f740f3570a83 with pytest in a
+private environment. An existing unittest command reported zero tests and VALID.
+A command-only edit staled old proof. Pytest exposed the one failing assertion;
+a corrected assertion then passed and restored VALID. The existing cwd/env,
+another check and all receipt prefixes were preserved; audit passed. This is
+agent-run functional validation, not independent maintainer feedback. No code,
+tests, source pins, release version, workflow or new gate changed.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -3 --oneline
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+proofrun verify unit && proofrun status --require-valid unit
+proofrun audit
+```
+
+Next: measured first-use feedback or another bounded trial; preserve outreach
+limits and the January 19 review. No human input is required.
+
+Full warning-strict validation passed 194 tests (one optional skip), twelve
+reproducible builds, six installs and existing contracts/integrity checks.
+Validated 64 local links/anchors across six entry points, ten release claims,
+installed 1.8.15/source metadata, unchanged consumer pins and chronological append.
+Completion continued into December 25; the requested timebox was exceeded.

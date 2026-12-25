@@ -62,6 +62,10 @@ newer. Commands run in your project directory, while evidence covers the whole
 Git tree. See [nested-project recovery](PROOFRUN_TROUBLESHOOTING.md#verification-inside-a-nested-project)
 if you already recorded evidence with an older version.
 
+If an existing check selected the wrong Python runner, use the
+[command-only repair procedure](PROOFRUN_TROUBLESHOOTING.md#repair-an-existing-configured-check)
+to preserve its working directory, environment and other checks.
+
 If `proofrun.toml` already exists, **do not overwrite it**. Skip initialization
 and substitute an existing check name for `trial` in step 2 onward. Do not use
 `--force` just to complete this trial.

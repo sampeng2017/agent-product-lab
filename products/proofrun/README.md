@@ -103,6 +103,11 @@ true:
 
 ## Check and recover evidence
 
+If an existing Python check runs zero tests with the wrong runner, follow the
+[existing-check repair procedure](../../docs/PROOFRUN_TROUBLESHOOTING.md#repair-an-existing-configured-check).
+Updating the detector does not rewrite your manifest; preserve its other settings
+and collect fresh evidence after changing the command.
+
 Use `proofrun status --require-valid` to require fresh passing evidence, and
 `proofrun audit` to inspect receipt integrity. A valid audit and current passing
 evidence answer different questions: an intact old receipt can still be stale.

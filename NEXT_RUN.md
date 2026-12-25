@@ -268,6 +268,11 @@ Core receipts/fingerprints and existing manifests remain unchanged.
 Source aa16e12d5e5fed157e0e868a1cd6f740f3570a83 passed public failing/passing
 pytest acceptance and CI 51515943562 (Python 3.10–3.15); current pins select it.
 
+The December 24 recovery guide now shows command-only repair of an existing
+wrong-runner manifest. Preserve names, cwd/env, other checks and receipt history;
+use the named verify/status gate pair and inspect actual test counts. Runtime
+and source pins remain 1.8.15; no automatic manifest migration is introduced.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`
