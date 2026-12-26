@@ -5170,3 +5170,11 @@ Final validation passed 195 tests (one optional skip), twelve reproducible build
 six installs and existing contracts/integrity. Python 3.10 grammar, 107 local
 links/anchors across nine entry points, ten release claims and diff checks pass.
 This run exceeded its timebox. Public acceptance precedes installation pin changes.
+
+Published source 2fc9ba90751f7cdf8dd87b8505e927eaa3919c16 by normal main push.
+Exact public pipx installation matched 1.8.16/source metadata. Native normal,
+JSON and custom-path errors retained exit 2, stderr, empty stdout and no writes.
+The suggested default preview wrote nothing; one-off execution and configured
+verification each recovered with named gates and intact audit. Source CI
+51913364074 passed Python 3.10–3.15 before pin promotion. Only ProofRun source
+consumers change; prior install aliases and other product pins are preserved.

@@ -266,7 +266,7 @@ requirements files, preventing a demonstrated unittest zero-test selection for
 that fixture. It is not general test discovery validation; review actual counts.
 Core receipts/fingerprints and existing manifests remain unchanged.
 Source aa16e12d5e5fed157e0e868a1cd6f740f3570a83 passed public failing/passing
-pytest acceptance and CI 51515943562 (Python 3.10–3.15); current pins select it.
+pytest acceptance and CI 51515943562 (Python 3.10–3.15); that run selected it.
 
 The December 24 recovery guide now shows command-only repair of an existing
 wrong-runner manifest. Preserve names, cwd/env, other checks and receipt history;
@@ -276,6 +276,8 @@ and source pins remain 1.8.15; no automatic manifest migration is introduced.
 The December 25 missing-manifest diagnostic now provides default-preview and
 one-off recovery commands. Preserve stderr/exit 2/no-write behavior and custom
 path accuracy. This does not add automatic setup or change receipt formats.
+Source 2fc9ba90751f7cdf8dd87b8505e927eaa3919c16 passed exact public error/
+recovery acceptance and CI 51913364074; current installation pins select it.
 
 ## Required starting inspection
 

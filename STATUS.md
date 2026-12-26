@@ -54,6 +54,12 @@ reproducible builds, six installs and existing contracts/integrity checks.
 Python 3.10 grammar, diff checks, 107 local links/anchors and ten release claims
 passed. This run exceeded the timebox; exact public acceptance follows publication.
 
+Public source 2fc9ba90751f7cdf8dd87b8505e927eaa3919c16 passed installed
+version/source metadata and native normal/JSON/custom missing-manifest controls.
+Both suggested recovery routes ran successfully with named gates and audit.
+Source CI 51913364074 passed all six Python 3.10–3.15 jobs. Only ProofRun
+consumer pins advance; prior anchors and other five product pins stay.
+
 ## Recommended next steps
 
 Prefer measured first-use friction or actual feedback. Preserve optional outreach

@@ -59,9 +59,9 @@ to public commit `84e76faa7f837a858fe6b6efdea9da8c24856b99`, whose portfolio CI
 passed Python 3.10–3.14 when selected. Current compatibility coverage extends
 through 3.15. The full revision keeps the source selection stable as
 `main` evolves; it is not a release tag or a pin of pip's build dependencies.
-ProofRun uses the validated v1.8.15 correction revision
-`aa16e12d5e5fed157e0e868a1cd6f740f3570a83` for declared pytest runner detection,
-retaining packaged CI setup and receipt compatibility.
+ProofRun uses the validated v1.8.16 correction revision
+`2fc9ba90751f7cdf8dd87b8505e927eaa3919c16` for actionable missing-manifest recovery,
+retaining existing runner, setup and receipt behavior.
 WheelContract uses the validated v1.0.7 revision
 `522a66790c1347257e2624ba094ee3a469793f7a` for installed-child executable priority,
 retaining its JSON, launch-error, and schema-version type corrections.
@@ -90,12 +90,18 @@ Their source installations and exposed pipx commands were checked independently.
 
 <a id="proofrun-1814"></a>
 
-### ProofRun 1.8.15
+<a id="proofrun-1815"></a>
+
+### ProofRun 1.8.16
 
 ```sh
-python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@aa16e12d5e5fed157e0e868a1cd6f740f3570a83#subdirectory=products/proofrun"
+python -m pip install "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@2fc9ba90751f7cdf8dd87b8505e927eaa3919c16#subdirectory=products/proofrun"
 proofrun --help
 ```
+
+Version 1.8.16 gives missing-manifest errors concrete preview and one-off
+commands, preserving setup exit 2 and no-write behavior. Custom paths still need
+the intended manifest. See [manifest recovery](PROOFRUN_TROUBLESHOOTING.md#verification-has-no-manifest).
 
 Version 1.8.15 recognizes a direct pytest requirement in the conventional root
 files and tests/requirements.txt when creating a Python configuration. This
@@ -363,7 +369,7 @@ entire quoted source requirement from the chosen tool's section. For example,
 choose either of these, not a same-named package from an index:
 
 ```sh
-pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@aa16e12d5e5fed157e0e868a1cd6f740f3570a83#subdirectory=products/proofrun"
+pipx install --python python3.11 "proofrun @ git+https://github.com/sampeng2017/agent-product-lab.git@2fc9ba90751f7cdf8dd87b8505e927eaa3919c16#subdirectory=products/proofrun"
 proofrun --help
 ```
 
@@ -449,11 +455,11 @@ Clone the repository, select a revision, then install one product directory:
 ```sh
 git clone https://github.com/sampeng2017/agent-product-lab.git
 cd agent-product-lab
-git checkout aa16e12d5e5fed157e0e868a1cd6f740f3570a83
+git checkout 2fc9ba90751f7cdf8dd87b8505e927eaa3919c16
 python -m pip install ./products/proofrun
 ```
 
-That revision selects ProofRun 1.8.15. For WheelContract 1.0.7, select its
+That revision selects ProofRun 1.8.16. For WheelContract 1.0.7, select its
 independently tested correction revision before installing:
 
 ```sh
