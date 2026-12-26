@@ -21,7 +21,11 @@ ENV_SECTION_PATTERN = re.compile(r"^\[checks\.([A-Za-z0-9_-]+)\.env\]$")
 
 def load_manifest(path: Path) -> list[CheckDefinition]:
     if not path.exists():
-        raise ValueError(f"manifest not found: {path}")
+        raise ValueError(
+            f"manifest not found: {path}. Supply a manifest, or preview the default "
+            "setup with 'proofrun init --dry-run'. For a one-off check, use "
+            "'proofrun run --name NAME -- COMMAND'."
+        )
 
     data = _parse_manifest(path.read_text(encoding="utf-8"))
     checks = data.get("checks")

@@ -53,6 +53,17 @@ Git launch error is setup exit 2 with a diagnostic, not a traceback. Help,
 audit, history, and initialization preview do not require Git. A missing
 verification command still records exit 127; it is not a missing-Git setup error.
 
+## Verification has no manifest
+
+`verify` runs configured checks. In 1.8.16, a missing-manifest error identifies
+the path and suggests `proofrun init --dry-run` to preview default setup, or
+`proofrun run --name NAME -- COMMAND` for a one-off command. Replace placeholders
+with an unused name and your trusted command; run executes immediately.
+
+For a custom `--manifest` path, supply the intended existing file. The default
+initialization preview does not create that custom path. Errors stay on stderr
+with setup exit 2, including JSON mode; no manifest or receipt is created.
+
 ## Detection selects unittest for a pytest project
 
 If unittest reports zero tests while your project uses pytest-style functions,

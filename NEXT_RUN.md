@@ -273,6 +273,10 @@ wrong-runner manifest. Preserve names, cwd/env, other checks and receipt history
 use the named verify/status gate pair and inspect actual test counts. Runtime
 and source pins remain 1.8.15; no automatic manifest migration is introduced.
 
+The December 25 missing-manifest diagnostic now provides default-preview and
+one-off recovery commands. Preserve stderr/exit 2/no-write behavior and custom
+path accuracy. This does not add automatic setup or change receipt formats.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

@@ -2345,6 +2345,19 @@ command = ["python3", "-c", "print('lint')"]
         )
         self.assertEqual(detect_project_preset(self.root).python_runner, "unittest")
 
+    def test_missing_manifest_gives_safe_recovery_commands(self) -> None:
+        for arguments in (["verify"], ["verify", "--json"], ["verify", "--manifest", "custom.toml"]):
+            with self.subTest(arguments=arguments):
+                output, errors = io.StringIO(), io.StringIO()
+                with patch("proofrun.cli.Path.cwd", return_value=self.root), redirect_stdout(output), redirect_stderr(errors):
+                    self.assertEqual(main(arguments), 2)
+                self.assertEqual(output.getvalue(), "")
+                self.assertIn("manifest not found", errors.getvalue())
+                self.assertIn("proofrun init --dry-run", errors.getvalue())
+                self.assertIn("proofrun run --name NAME -- COMMAND", errors.getvalue())
+                self.assertEqual(list(self.root.glob("*.toml")), [])
+                self.assertFalse((self.root / ".proofrun").exists())
+
     def test_init_requires_explicit_ci_install_source(self) -> None:
         error = io.StringIO()
         with patch("proofrun.cli.Path.cwd", return_value=self.root):

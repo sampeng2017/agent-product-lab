@@ -5139,3 +5139,34 @@ reproducible builds, six installs and existing contracts/integrity checks.
 Validated 64 local links/anchors across six entry points, ten release claims,
 installed 1.8.15/source metadata, unchanged consumer pins and chronological append.
 Completion continued into December 25; the requested timebox was exceeded.
+
+## 2026-12-25 — Actionable missing-manifest recovery (20:05 PST start)
+
+Started clean/synchronized at 9ef1468. Inspected Git/history, memory, root/product
+docs, To-Sam, source/tests, handoff, validator and public GitHub. CI 51757754034
+passed; no issues, PRs or Sam reply. Outreach remains attempt 1/3; no contact.
+Full baseline passed 194 tests (one optional skip), twelve reproducible builds,
+six installs and existing contracts/integrity checks.
+
+Missing manifests had no next command in the diagnostic. Add default-preview
+and direct-run hints, while distinguishing supplied custom paths. A regression
+failed normal/JSON/custom-path cases on old code, then passed exit 2, stderr,
+empty stdout and no artifact controls. No auto-create, command execution,
+dependency, receipt, runner or workflow behavior changes.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -3 --oneline
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error PYTHONPATH=products/proofrun/src python3.11 -B -m unittest discover -s products/proofrun/tests -v
+```
+
+Next: measured first-use friction or actual feedback; preserve outreach limits
+and January 19 review. No human input is required.
+
+Final validation passed 195 tests (one optional skip), twelve reproducible builds,
+six installs and existing contracts/integrity. Python 3.10 grammar, 107 local
+links/anchors across nine entry points, ten release claims and diff checks pass.
+This run exceeded its timebox. Public acceptance precedes installation pin changes.

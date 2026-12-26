@@ -1,8 +1,14 @@
 # ProofRun status
 
-> Current frozen release: ProofRun v1.8.15.
+> Current frozen release: ProofRun v1.8.16.
 > The original v1.8.1 MVP was frozen on 2026-08-20. Active portfolio direction
 > lives in the root `STATUS.md`.
+
+## Diagnostic correction on 2026-12-25
+
+Missing manifests now suggest safe default preview and one-off commands. One
+regression covers normal/JSON/custom-path errors, exit 2, empty stdout and no
+artifacts. Receipt and runner behavior remain unchanged.
 
 ## Runner correction on 2026-12-23
 
