@@ -159,6 +159,10 @@ post-execution persistence error; see [record recovery](PROOFRUN_TROUBLESHOOTING
 For a copied/restored valid history without a final newline, use 1.8.9 or newer
 before appending; see [history framing](PROOFRUN_TROUBLESHOOTING.md#a-valid-restored-history-has-no-final-newline).
 
+If verification exits 2, use the [execution-phase recovery guide](PROOFRUN_TROUBLESHOOTING.md#verify-exited-2-did-the-command-run)
+before repeating it. The check may have run and returned 2, or storage may have
+failed after execution. Inspect its diagnostic and matching recent receipts.
+
 ## 3. Check evidence after your next normal edit
 
 Do not create a fake bug or discard real work for the trial. After an ordinary

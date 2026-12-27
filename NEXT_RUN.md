@@ -279,6 +279,11 @@ path accuracy. This does not add automatic setup or change receipt formats.
 Source 2fc9ba90751f7cdf8dd87b8505e927eaa3919c16 passed exact public error/
 recovery acceptance and CI 51913364074; current installation pins select it.
 
+The December 26 recovery guide distinguishes verify exit 2 before execution,
+recorded command exit 2, and post-execution persistence failure. Empty JSON
+stdout and old history are inconclusive; preserve phase diagnostics/effects.
+Runtime and source pins remain 1.8.16, with no new gate or parser behavior.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

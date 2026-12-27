@@ -5178,3 +5178,45 @@ The suggested default preview wrote nothing; one-off execution and configured
 verification each recovered with named gates and intact audit. Source CI
 51913364074 passed Python 3.10–3.15 before pin promotion. Only ProofRun source
 consumers change; prior install aliases and other product pins are preserved.
+
+## 2026-12-26 — Distinguish verify exit 2 execution phases (21:05 PST start)
+
+Started clean/synchronized at b358bce. Inspected Git/history, memory, root/product
+guides, active To-Sam, code/tests, opportunities/handoff, validator/workflow and
+public GitHub. CI 51913713560 green; no issues, PRs or Sam reply. Outreach
+remains attempt 1/3; no contact or human implementation blocker.
+
+The status-code guidance lacked a concrete verify exit-2 decision path. Add
+recorded command results versus pre-/post-execution failure evidence, with
+read-only inspection commands. Empty stdout is inconclusive; history may be
+old, earlier suite checks may have run, and audit is integrity rather than
+successful execution. Preserve evidence/effects before deciding to retry.
+
+Installed exact public 2fc9ba90751f7cdf8dd87b8505e927eaa3919c16 privately.
+Missing-manifest verify --json returned 2 with no store. A command writing an
+ignored marker then exiting 2 returned completed suite JSON with command_exit_code
+2 and a failed receipt. Read-only receipt-store permissions caused another exit
+2 with empty stdout after the marker changed again. Diagnostic said execution
+attempt completed; original bytes remained. Restore access then audit passed.
+This native non-root POSIX case demonstrates ambiguity, not general rollback
+or native Windows behavior. It is agent-run evidence, not outside adoption.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -3 --oneline
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+proofrun verify --json unit
+proofrun history --json --limit 3
+proofrun status --json unit
+```
+
+No runtime, tests, dependency, source-pin, workflow or release change. Next:
+measured user friction or actual feedback; preserve January 19 platform review.
+No human input is required for implementation.
+
+Full warning-strict validation passed 195 tests (one optional skip), twelve
+reproducible builds, six installs and existing contracts/integrity checks.
+Validated 67 local links/anchors across six entry points, ten release claims,
+installed 1.8.16/source identity, unchanged consumer pins and chronological append.

@@ -53,6 +53,44 @@ Git launch error is setup exit 2 with a diagnostic, not a traceback. Help,
 audit, history, and initialization preview do not require Git. A missing
 verification command still records exit 127; it is not a missing-Git setup error.
 
+## Verify exited 2: did the command run?
+
+An exit code alone cannot answer that question. `status --require-valid` uses
+2 for setup/input errors, while `run` and `verify` also propagate a check's
+nonzero result. A check can itself return 2 after doing work.
+
+| Evidence from this invocation | Interpretation and next step |
+| --- | --- |
+| Completed `verify --json` suite output contains a receipt with `command_exit_code: 2` | The check reported 2. Inspect its output and effects, fix that check's problem, then decide whether to rerun. |
+| `manifest not found` diagnostic | Manifest loading failed before checks started. Supply the intended file or use the documented preview/one-off route. |
+| `already ran` or `execution attempt completed` diagnostic | Execution happened before later snapshot/persistence failure. Review effects before retrying; preserve the store and follow the named failure's recovery section. |
+| Empty JSON stdout without a conclusive phase diagnostic | Execution is not established by stdout alone. Inspect stderr and matching recent evidence; do not assume nothing ran. |
+
+For local inspection without starting another verification:
+
+```sh
+proofrun history --json --limit 3
+proofrun status --json unit
+```
+
+Use your actual check/store and compare the receipt name, ID and start time with
+the invocation you are investigating. Nonempty history can contain only older
+records; it does not prove a new command completed. Earlier checks in a suite
+may have run before a later setup failure. If storage reads fail, preserve the
+store and restore access before inspecting it; do not truncate it to retry.
+
+An intact `audit` describes record integrity, not successful command results.
+A post-execution persistence error can leave absent, partial or complete new
+data, so neither a missing new receipt nor empty stdout authorizes repeating
+possible effects. Follow [storage recovery](#receipt-storage-failed) when needed.
+
+This distinction was exercised with the pinned public 1.8.16 app: missing
+manifest exit 2 created no store; a command that wrote an ignored marker and
+returned 2 produced a failed suite receipt; a read-only store then caused exit 2
+with empty JSON stdout after the marker changed again. Restoring access kept
+the original receipt auditable. This is agent-run native POSIX recipe evidence,
+not an outside-user report or a transactional persistence guarantee.
+
 ## Verification has no manifest
 
 `verify` runs configured checks. In 1.8.16, a missing-manifest error identifies

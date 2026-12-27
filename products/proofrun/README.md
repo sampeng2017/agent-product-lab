@@ -103,6 +103,10 @@ true:
 
 ## Check and recover evidence
 
+If verification exits 2, [identify whether the command ran](../../docs/PROOFRUN_TROUBLESHOOTING.md#verify-exited-2-did-the-command-run)
+before retrying: checks can return 2 themselves, and later setup/storage errors
+can occur after execution. A numeric code or empty JSON output is insufficient.
+
 If an existing Python check runs zero tests with the wrong runner, follow the
 [existing-check repair procedure](../../docs/PROOFRUN_TROUBLESHOOTING.md#repair-an-existing-configured-check).
 Updating the detector does not rewrite your manifest; preserve its other settings
