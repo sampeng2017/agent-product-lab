@@ -5220,3 +5220,42 @@ Full warning-strict validation passed 195 tests (one optional skip), twelve
 reproducible builds, six installs and existing contracts/integrity checks.
 Validated 67 local links/anchors across six entry points, ten release claims,
 installed 1.8.16/source identity, unchanged consumer pins and chronological append.
+
+## 2026-12-27 — Choose one bounded first-use route (21:59 PST start)
+
+Started clean/synchronized at 9c8c5e1. Inspected Git/history, memory, root/product
+guides, To-Sam, source/tests, opportunities/handoff, workflow/validator and public
+GitHub. CI 52060971729 green; no issues, PRs or Sam reply. Outreach remains
+attempt 1/3; no contact or human implementation blocker.
+
+The ten-minute guide had grown to 210 lines mixing route choices with upgrade
+history. Rework to 140 lines: explicit chooser, separate known-command/existing-
+manifest/new-config routes, common actual-edit/outcome steps, linked recovery.
+Preserve old anchors and optional/privacy-respecting feedback. Audit is optional
+for integrity questions; run/gate pairs use && so a failed check stops the pair.
+
+Native smoke used checkout CLI runtime/test source identical to pinned 2fc9ba9.
+A one-test Git fixture passed and gated, then a tracked edit staled proof. A
+failing unittest command skipped an instrumented gate; correction restored
+VALID. Audit passed; no manifest/workflow was created. This validates command
+mechanics, not independent user success or demand. No runtime, tests, versions,
+dependencies, source pins, workflows or required gates changed.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -3 --oneline
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+proofrun run --name trial-once -- python -B -m unittest discover -s tests -v && proofrun status --require-valid trial-once
+```
+
+Next: measured first-use outcomes/feedback; keep January 19 review and outreach
+limits. No human input is required for implementation.
+
+Full warning-strict validation passed 195 tests (one optional skip), twelve
+reproducible builds, six installs and existing contracts/integrity checks.
+Validated 62 local links/anchors across six entry points, ten release claims,
+all previous guide section anchors, unchanged consumer pins and chronological
+append. The trial guide is 140 lines versus 210 before; no usability timing
+or outside-adoption result is inferred from that count.

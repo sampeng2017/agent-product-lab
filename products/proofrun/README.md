@@ -16,8 +16,9 @@ inside the repository under `.proofrun/` and are ignored by Git.
 
 ProofRun requires Python 3.10 or newer.
 
-For a bounded evaluation rather than a lab demo,
-[try ProofRun on your own project](../../docs/TRY_PROOFRUN.md).
+For a bounded first evaluation on your own project,
+[choose one trial route](../../docs/TRY_PROOFRUN.md#before-you-run-anything):
+a trusted one-off command, an existing check, or a new reusable configuration.
 Report a useful result, a blocker, or a reason to stay with your existing workflow.
 
 Install it using the [tested Git installation guide](../../docs/INSTALLATION.md#proofrun-1816).

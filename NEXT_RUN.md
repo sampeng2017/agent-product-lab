@@ -284,6 +284,11 @@ recorded command exit 2, and post-execution persistence failure. Empty JSON
 stdout and old history are inconclusive; preserve phase diagnostics/effects.
 Runtime and source pins remain 1.8.16, with no new gate or parser behavior.
 
+The December 27 first-use guide now has an explicit route chooser and a shorter
+current flow. Existing numbered/no-manifest anchors stay; upgrade detail links
+to recovery/maintenance. Verification/gate pairs use && to preserve failures.
+Runtime and pins remain 1.8.16; trial usefulness still requires actual feedback.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

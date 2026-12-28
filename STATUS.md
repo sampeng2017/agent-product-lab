@@ -2,9 +2,8 @@
 
 ## Current direction
 
-Help users distinguish execution phases when verification exits 2, so a setup
-or persistence error does not prompt blind repetition of command effects.
-ProofRun remains 1.8.16 with schema v5.
+Make the ten-minute ProofRun trial easier to follow: choose one route, run one
+trusted check and judge an actual outcome. ProofRun remains 1.8.16/schema v5.
 
 ## Product shape
 
@@ -12,53 +11,54 @@ ReleaseFact v1.0.1 is the portfolio's fourth frozen local MVP.
 
 Six maintained products remain: ProofRun 1.8.16, WheelContract 1.0.7, AgentScope
 1.0.0, ReleaseFact 1.0.1, ResidueCheck 1.0.0 and WheelFact 1.0.4. GrammarCheck
-is archived. Runtime, tests, dependencies, pins and workflows remain unchanged.
+is archived. No runtime, test, dependency, pin or workflow change.
 
-## Work today (2026-12-26, started 21:05 PST)
+## Work today (2026-12-27, started 21:59 PST)
 
-Started clean/synchronized at b358bce. Inspected Git/history, memory, root/product
-guides, active To-Sam, code/tests, opportunities/handoff, workflow/validator and
-public CI. CI 51913713560 passed; no issues, PRs or Sam reply. Optional outreach
-remains attempt 1/3 and does not block implementation.
+Started clean/synchronized at 9c8c5e1. Inspected Git/history, memory, root/product
+guides, active To-Sam, code/tests, handoff/opportunities, validator and public
+CI. CI 52060971729 passed; no issues, PRs or Sam reply. Optional outreach stays
+attempt 1/3 and is separate from implementation.
 
-The guide described status exit codes but did not walk through verify's
-ambiguous exit 2. Added a decision table using suite JSON, phase diagnostics,
-and matching receipt evidence; linked it from the user/trial guides. Explicitly
-avoid treating empty stdout or old history as proof that nothing ran.
+The trial had accumulated 210 lines mixing first use, multiple setup paths and
+version-specific recovery. Reworked it to 140 lines with a three-route chooser,
+separate one-off/configured paths, a common edit/outcome step and links to
+existing recovery detail. Preserve previous section anchors. Use && for run/gate
+pairs and keep audit optional for integrity questions.
 
 ## Changes since the prior run
 
-The prior run improved missing-manifest diagnostics. This run explains how that
-before-execution failure differs from command-reported 2 and after-execution
-storage errors with the same shell code.
+The prior run explained exit-2 recovery. This run makes that material available
+when needed without requiring every new user to read it before evaluating one
+command. The outcome asks whether the gate changed a real decision.
 
 ## External-user value
 
-Users can choose the appropriate recovery action and review effects before
-rerunning commands that may already have executed. History/audit remain useful
-without being confused with successful verification or current execution.
+A new user chooses an appropriate starting path and can stop after their own
+trial, without accidentally completing both setup routes or masking a failed
+command with a later inspection command.
 
 ## Known issues and decisions
 
-This is agent-run recipe verification, not independent user feedback. Storage
-failures can leave partial/complete data; the guide adds no transactional or
-automatic-repair guarantee. Existing Git boundaries/native Windows limits stay.
-No new exit codes, gate, runtime feature or dependency is introduced. Preserve
-January 19 platform review and optional outreach limits.
+Guide length is not a measured usability or adoption result. Detection remains
+heuristic and users must confirm test selection/dependencies. Existing commands
+can have effects. Preserve January 19 review, optional feedback privacy and
+clear separation of agent-run compatibility evidence from independent adoption.
 
 ## Validation
 
-Pinned public 2fc9ba90751f7cdf8dd87b8505e927eaa3919c16 was installed in a
-disposable environment. A native fixture confirmed all three exit-2 cases;
-a marker proved execution, and prior store bytes/audit survived the read-only
-failure. Full validation and document checks are recorded when complete.
+Native smoke used checkout CLI code identical to pinned public 2fc9ba9. The
+one-off pair passed, became stale after an edit, skipped an instrumented gate
+on test failure, and recovered valid proof after correction. Audit passed and
+no manifest/workflow was created. Full validator/document checks follow below.
 
 Full warning-strict validation passed 195 tests (one optional skip), twelve
 reproducible builds, six installs and existing contracts/integrity checks.
-Validated 67 local links/anchors across six entry points and ten release claims,
-plus installed source/version identity, unchanged pins and log order.
+Validated 62 local links/anchors across six entry points and ten release claims,
+preserved all previous guide section anchors/source pins, and confirmed the
+latest dated log entry is physically last. Guide length is 210 to 140 lines.
 
 ## Recommended next steps
 
-Prefer measured first-use friction or actual feedback. No human input is required
-for implementation; outside adoption remains unproven.
+Measure real first-use outcomes or actual feedback; do not infer demand from
+this shorter guide or its successful command replay. No human input is required.
