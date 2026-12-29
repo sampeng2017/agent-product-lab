@@ -5259,3 +5259,40 @@ Validated 62 local links/anchors across six entry points, ten release claims,
 all previous guide section anchors, unchanged consumer pins and chronological
 append. The trial guide is 140 lines versus 210 before; no usability timing
 or outside-adoption result is inferred from that count.
+
+## 2026-12-28 — Position local receipts by evidence needs (20:10 PST start)
+
+Started clean/synchronized at f73ec3d. Inspected Git/history, memory, root/product
+guides, To-Sam, source/tests, handoff/opportunities, validator and public GitHub.
+CI 52236358890 green; no issues, PRs or Sam reply. Optional outreach stays
+attempt 1/3; no contact or human implementation blocker.
+
+Root product copy led with a maintenance patch rather than the user job. Explain
+local stale-result/handoff use, compare current test execution, revision-bound
+CI evidence and stored local receipts, and make the Git-input boundary prominent.
+Link this decision before trial installation. Existing adequate workflows may
+not need an additional gate; no external demand/adoption is inferred.
+
+Native smoke used checkout runtime/tests identical to pinned 2fc9ba9. A passing
+unittest read a Git-ignored config. Changing it left the old gate VALID while
+running the actual test failed. Restoring it and editing a Git-visible test
+staled proof; a new passing verification recovered VALID. This demonstrates
+existing boundary behavior, not a tracking fix. No runtime, tests, versions,
+source pins, dependencies, workflows or required gates changed.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -3 --oneline
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+```
+
+Next: actual first-use feedback or a bounded project trial; preserve January 19
+review and optional outreach limits. No human input is required.
+
+Full warning-strict validation passed 195 tests (one optional skip), twelve
+reproducible builds, six installs and existing contracts/integrity checks.
+Validated 59 local links/anchors across five entry points, ten release claims,
+unchanged source pins and chronological append. Completion extended into
+December 29; the requested timebox was exceeded.

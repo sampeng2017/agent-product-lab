@@ -5,6 +5,12 @@ Use one trusted command on a real task and decide whether recording its
 freshness helps your work. Keep a **ten-minute budget including setup**. Stop
 and note the blocker if you exceed it; this is a trial limit, not a speed claim.
 
+Before installing, [decide whether a local receipt fills an evidence gap](../products/proofrun/README.md#decide-whether-it-fits-your-workflow).
+If existing test/CI evidence already answers your question, keeping that workflow
+is a useful outcome. Git-ignored or external input changes are not fully tracked;
+a freshness gate can remain valid while those inputs change. Rerun the intended
+check rather than relying on an old receipt for that kind of assurance.
+
 ## Before you run anything
 
 - Choose a Git project and a command whose test selection you already trust.

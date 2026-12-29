@@ -289,6 +289,11 @@ current flow. Existing numbered/no-manifest anchors stay; upgrade detail links
 to recovery/maintenance. Verification/gate pairs use && to preserve failures.
 Runtime and pins remain 1.8.16; trial usefulness still requires actual feedback.
 
+The December 28 positioning update explains when local receipts add value and
+when current test/CI evidence is sufficient. Keep VALID scoped to Git-visible
+inputs: a tested ignored-input change left old proof valid while tests failed.
+This is a documented boundary, not a new tracking capability or adoption claim.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

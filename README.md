@@ -80,10 +80,11 @@ is clean; keep intentional artifacts outside the scan and inspect what changed.
 
 ## Portfolio
 
-- [ProofRun](products/proofrun/README.md) — local-first verification receipts
-  for agent-assisted development. The original local MVP was frozen on
-  2026-08-19; v1.8.16 explains recovery when verification has no manifest,
-  retaining receipt-storage, check setup and Git-state diagnostics.
+- [ProofRun](products/proofrun/README.md) — record a trusted local check against
+  Git state, then identify stale evidence after edits or during a handoff.
+  [Check whether it fits](products/proofrun/README.md#decide-whether-it-fits-your-workflow)
+  before adding a gate. Current version: 1.8.16; ignored/external inputs need
+  their own verification.
 - [AgentScope](products/agentscope/README.md) — local instruction-scope debugger
   for coding-agent repositories. The v1.0.0 local MVP compares named client
   profiles, models explicit Copilot CLI session, target, and additional-directory

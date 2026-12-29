@@ -12,6 +12,33 @@ in front of you.
 The first prototype is dependency-free and intentionally small. Receipts stay
 inside the repository under `.proofrun/` and are ignored by Git.
 
+## Decide whether it fits your workflow
+
+Use ProofRun when a local passing result will be reused after more edits or
+handed to another person/agent, and you need to check which Git state it covers.
+Point it at a command you already trust; it records that command's result and
+later compares the recorded Git inputs and age with the current state.
+
+| Your question | Evidence to use |
+| --- | --- |
+| Did my tests pass on the current environment now? | Run the intended test command and inspect its selected tests/results. |
+| Did my existing CI check the commit I plan to accept? | Use that CI run's revision and job evidence; assess whether another local receipt adds value. |
+| Does a stored local passing result still match this Git state? | Use the matching ProofRun receipt and named freshness gate, within its input boundary. |
+
+If your current workflow already supplies the evidence you need, an extra
+receipt/gate may only add steps. The [bounded trial](../../docs/TRY_PROOFRUN.md)
+asks whether it changes an actual decision; successful installation alone does
+not establish usefulness.
+
+`VALID` is scoped to recorded command results, age and Git-visible snapshots.
+Ignored files, external services, inherited environment changes and every
+transient effect are not fully tracked. For example, changing an ignored local
+configuration can leave old proof valid even when rerunning the tests would
+fail. Do not reuse a receipt as assurance about such inputs; run the intended
+check again and use your existing environment/CI controls where needed.
+ProofRun does not establish test completeness or protect a store an attacker
+can entirely rewrite. See [the full behavior and recovery guide](../../docs/PROOFRUN_TROUBLESHOOTING.md).
+
 ## Quick start
 
 ProofRun requires Python 3.10 or newer.
