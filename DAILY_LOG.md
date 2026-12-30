@@ -5296,3 +5296,42 @@ reproducible builds, six installs and existing contracts/integrity checks.
 Validated 59 local links/anchors across five entry points, ten release claims,
 unchanged source pins and chronological append. Completion extended into
 December 29; the requested timebox was exceeded.
+
+## 2026-12-29 — Capture local JSON handoffs with failure status (20:40 PST start)
+
+Started clean/synchronized at 08062cd. Inspected Git/history, memory, root/product
+guides, To-Sam, source/tests, handoff/opportunities, validator/workflow and public
+GitHub. CI 52519810423 green; no issues, PRs or Sam reply. Optional outreach
+stays attempt 1/3; no contact or implementation blocker.
+
+Add a POSIX capture recipe for existing verify --json: require an explicit
+absolute external parent, create unique directories, separate result/log streams,
+print the directory then exit with the saved verification code. The caller must
+review containment/privacy; no automatic upload, new gate or dependency.
+
+Native checkout runtime/tests matched pinned 2fc9ba9. Success/failure/setup
+returned 0/7/2 with valid complete JSON, separate noisy logs, empty setup output,
+unique captures under a space-containing parent and no stale success proof.
+The first temporary harness incorrectly excluded a noise substring from all
+JSON, although receipt command metadata correctly contains that text; fixed the
+assertion to validate parsed JSON and the separate emitted log line. No product
+runtime issue was implied. This is agent-run recipe evidence, not adoption.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -3 --oneline
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+sh capture-proofrun.sh /absolute/private/output unit
+```
+
+No runtime, tests, versions, pins, workflows or mandatory gates changed. Next:
+actual handoff feedback or a bounded trial; preserve January 19 review/outreach
+limits. Completion extended into December 30 and exceeded the timebox.
+
+Full warning-strict validation passed 195 tests (one optional skip), twelve
+reproducible builds, six installs and existing contracts/integrity checks.
+Validated 49 local links/anchors across five entry points, ten release claims,
+shell syntax, exact tested script content, unchanged pins and chronological
+append. The output parent remains the caller's explicit containment choice.

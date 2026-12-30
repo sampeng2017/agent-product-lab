@@ -294,6 +294,11 @@ when current test/CI evidence is sufficient. Keep VALID scoped to Git-visible
 inputs: a tested ignored-input change left old proof valid while tests failed.
 This is a documented boundary, not a new tracking capability or adoption claim.
 
+The December 29 JSON handoff recipe captures suite output and stderr separately
+in a unique directory under an explicit external output parent. Preserve the
+original verify exit code, treat empty/invalid JSON as missing evidence, and
+keep caller gating/privacy responsibilities explicit. No runtime/pin change.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

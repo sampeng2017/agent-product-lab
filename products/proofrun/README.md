@@ -187,6 +187,9 @@ APP_MODE = "test"
 PYTHONPATH = "src"
 ```
 
+For saved agent/script output, use the [JSON handoff recipe](../../docs/PROOFRUN_JSON_HANDOFF.md)
+to separate logs, choose an output location and retain verification failure.
+
 Use `verify --json` for agent and CI consumption. Standard output contains one
 versioned JSON document with the suite state and exit code, selected, executed,
 passed, failed, and skipped counts, skipped check names, and manifest-ordered
