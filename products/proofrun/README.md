@@ -187,6 +187,7 @@ APP_MODE = "test"
 PYTHONPATH = "src"
 ```
 
+For a ready-to-run local helper, use the [executable capture example](../../examples/proofrun-json-handoff/README.md).
 For saved agent/script output, use the [JSON handoff recipe](../../docs/PROOFRUN_JSON_HANDOFF.md)
 to separate logs, choose an output location and retain verification failure.
 

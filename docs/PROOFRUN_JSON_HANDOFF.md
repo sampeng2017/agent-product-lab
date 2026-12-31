@@ -19,33 +19,23 @@ overwritten. A path containing spaces is supported. This recipe requires POSIX
 
 ## Save and execute the wrapper
 
-Save this as a script, for example `capture-proofrun.sh`. Execute it with `sh`;
-do not source it into an interactive console, because it exits with the result.
+Use the checked-in [capture script](../examples/proofrun-json-handoff/capture.sh),
+or copy that single reviewed file locally. See the [executable example](../examples/proofrun-json-handoff/README.md)
+for invocation and tested scope. The guide and implementation now share one
+canonical script instead of maintaining a second code-fence copy.
+
+Run from **your project's directory**, passing the helper's path and an existing
+absolute output parent outside Git:
 
 ```sh
-#!/bin/sh
-# Run as: sh capture.sh /existing/output/parent [verify arguments...]
-if [ "$#" -lt 1 ]; then
-    printf '%s\n' 'usage: capture.sh ABSOLUTE_OUTPUT_PARENT [verify arguments...]' >&2
-    exit 2
-fi
-case "$1" in
-    /*) output_parent=$1 ;;
-    *) printf '%s\n' 'Choose an existing absolute output parent outside Git.' >&2; exit 2 ;;
-esac
-shift
-capture_dir=$(mktemp -d "$output_parent/proofrun-json.XXXXXX") || exit 2
-proofrun verify --json "$@" > "$capture_dir/result.json" 2> "$capture_dir/check.log"
-verify_exit=$?
-printf '%s\n' "$capture_dir"
-exit "$verify_exit"
-
+sh /path/to/agent-product-lab/examples/proofrun-json-handoff/capture.sh /absolute/private/output unit
 ```
 
-Example: `sh capture-proofrun.sh /absolute/private/output unit`. Arguments after
-the output parent are forwarded to `verify`, so use your actual check name(s)
-and normal verify options. For a custom global store option, adapt the command
-to put `--store PATH` before `verify`.
+Arguments after the output parent are forwarded to `verify`. For a custom global
+store option, adapt the command to put `--store PATH` before `verify`. Do not
+source the helper into an interactive console: it exits with verification's code.
+A copy placed in your project is a Git-visible input; put it in place before
+verification or invoke the external file directly.
 
 The script prints the capture directory and returns verification's exact code.
 Printing a path does not turn a failed check into success. Preserve this status

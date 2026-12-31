@@ -299,6 +299,11 @@ in a unique directory under an explicit external output parent. Preserve the
 original verify exit code, treat empty/invalid JSON as missing evidence, and
 keep caller gating/privacy responsibilities explicit. No runtime/pin change.
 
+The December 30 handoff recipe now has one canonical executable in
+examples/proofrun-json-handoff/capture.sh, byte-identical to the former code
+fence. Preserve its exact verify exit status and explicit external-parent
+contract. This is an optional example, not another package or mandatory gate.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

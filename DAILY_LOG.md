@@ -5335,3 +5335,39 @@ reproducible builds, six installs and existing contracts/integrity checks.
 Validated 49 local links/anchors across five entry points, ten release claims,
 shell syntax, exact tested script content, unchanged pins and chronological
 append. The output parent remains the caller's explicit containment choice.
+
+## 2026-12-30 — Make JSON capture directly executable (20:12 PST start)
+
+Started clean/synchronized at 1d61af4. Inspected Git/history, memory, root/product
+guides, active To-Sam, implementation/tests, handoff, validator and public CI.
+CI 52729060614 green; no issues, PRs or Sam reply. Outreach stays attempt 1/3;
+no contact or human implementation blocker.
+
+Move the prior capture code fence verbatim to an executable optional example,
+with a focused README and guide invocation. One canonical implementation removes
+copy/transcription friction and duplicate-code drift. Preserve all script
+semantics and caller containment/privacy/exit-status responsibilities. No app
+runtime, tests, version, dependency, source-pin, workflow or new gate changes.
+
+Native direct executable smoke used runtime/tests identical to pinned 2fc9ba9.
+Verified byte equality, shell syntax, missing/relative-parent usage controls,
+exact 0/7/2 results, complete JSON versus noisy logs, distinct captures under
+space-containing parent and no stale success proof. This is agent-run functional
+evidence, not independent adoption. Full baseline passed 195 tests (one optional
+skip), twelve reproducible builds, six installs and existing contracts/integrity.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -3 --oneline
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+sh -n examples/proofrun-json-handoff/capture.sh
+```
+
+Next: measured handoff feedback or a bounded first-use trial; preserve January
+19 review and outreach limits. The requested timebox was exceeded.
+
+Validated 54 local links/anchors across six entry points, ten release claims,
+executable mode, exact prior-recipe bytes, shell syntax, unchanged consumer pins
+and chronological append. The helper remains caller-controlled and POSIX-scoped.
