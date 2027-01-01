@@ -40,8 +40,10 @@ verification or invoke the external file directly.
 The script prints the capture directory and returns verification's exact code.
 Printing a path does not turn a failed check into success. Preserve this status
 in the caller too; a later `cat`, parser or report command must not replace it
-when deciding whether verification passed. Do not add `set -e` before the
-verification line: the following assignment must capture a nonzero result.
+when deciding whether verification passed. The helper handles verification in
+an explicit conditional, so `sh -e` and `sh -eu` still print the capture path
+and return the saved nonzero result. A strict caller can still stop after the
+helper returns; this does not turn failure into success.
 
 ## Read the result before using it
 

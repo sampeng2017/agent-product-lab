@@ -5371,3 +5371,40 @@ Next: measured handoff feedback or a bounded first-use trial; preserve January
 Validated 54 local links/anchors across six entry points, ten release claims,
 executable mode, exact prior-recipe bytes, shell syntax, unchanged consumer pins
 and chronological append. The helper remains caller-controlled and POSIX-scoped.
+
+## 2026-12-31 — Preserve capture paths under shell errexit (20:10 PST start)
+
+Started clean/synchronized at 077d03a. Inspected Git/history, memory, root/product
+guides, To-Sam, source/tests, handoff, validator and public GitHub. CI 52911941672
+passed; no issues, PRs or Sam reply. Outreach remains attempt 1/3; no contact.
+Full baseline passed 195 tests (one optional skip), twelve reproducible builds,
+six installs and existing contracts/integrity checks.
+
+The example under sh -e aborted on failed verification before printing its
+capture path. One optional regression reproduced six strict-mode failures.
+Move verification into an explicit if condition and retain its status for the
+final exit. All twelve default/-e/-eu and 0/2/7/127 combinations pass, including
+argument forwarding and preserved output bytes. The regression uses a controlled
+stub and is not a new mandatory gate. App runtime/version/pins remain unchanged.
+
+Real CLI smoke used checkout runtime/tests identical to pinned 2fc9ba9. Under
+sh -eu, success/command failure/missing-manifest setup preserved 0/7/2 and paths,
+with completed JSON, separate noisy logs and empty setup output/diagnostics.
+This is agent-run native POSIX evidence, not adoption or native Windows support.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -3 --oneline
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+python3.11 -B -m unittest discover -s examples/proofrun-json-handoff -p 'test_*.py' -v
+sh -n examples/proofrun-json-handoff/capture.sh
+```
+
+Next: actual handoff feedback or a bounded first-use trial; preserve January 19
+review/outreach limits. Completion extended into January 1; timebox exceeded.
+
+Validated 38 local links/anchors across five entry points, ten release claims,
+shell syntax, unchanged consumer pins, current strict-mode guidance and
+chronological append. Optional helper tests are not added to the root pipeline.

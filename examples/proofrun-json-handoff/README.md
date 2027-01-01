@@ -29,7 +29,21 @@ must also preserve a nonzero result rather than replacing it with a later
 successful print/parser/report result. Review permissions and remove only your
 own captures when they are no longer needed; retain receipt history for audit.
 
-The executable is byte-identical to the prior documented recipe. Native smoke
+The executable began as a byte-identical copy of the documented recipe. It now
+handles verification's expected nonzero result inside a conditional, so strict
+invocations such as `sh -eu capture.sh ...` retain the capture path and code.
+A strict caller may still stop after the helper returns its nonzero status.
+
+Optional helper-only regression checks (not a portfolio release gate):
+
+```sh
+python3 -m unittest discover -s examples/proofrun-json-handoff -p 'test_*.py' -v
+```
+
+One test exercises twelve mode/result combinations using a controlled CLI stub:
+default sh, -e and -eu with exits 0/2/7/127, forwarded arguments and log/result
+bytes. Before correction, six strict-mode failures lost the printed path.
+Native smoke
 with pinned-equivalent runtime confirmed exact exits 0/7/2, valid complete JSON,
 separate noisy logs, unique captures with a space-containing parent, and valid
 success proof after export. Usage guards were exercised. This is agent-run

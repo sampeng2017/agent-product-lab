@@ -10,7 +10,10 @@ case "$1" in
 esac
 shift
 capture_dir=$(mktemp -d "$output_parent/proofrun-json.XXXXXX") || exit 2
-proofrun verify --json "$@" > "$capture_dir/result.json" 2> "$capture_dir/check.log"
-verify_exit=$?
+if proofrun verify --json "$@" > "$capture_dir/result.json" 2> "$capture_dir/check.log"; then
+    verify_exit=0
+else
+    verify_exit=$?
+fi
 printf '%s\n' "$capture_dir"
 exit "$verify_exit"

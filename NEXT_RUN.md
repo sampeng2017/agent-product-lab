@@ -304,6 +304,11 @@ examples/proofrun-json-handoff/capture.sh, byte-identical to the former code
 fence. Preserve its exact verify exit status and explicit external-parent
 contract. This is an optional example, not another package or mandatory gate.
 
+The December 31 capture-helper correction handles expected verify failures in
+an if condition, retaining paths under sh -e/-eu. Optional example regressions
+cover twelve mode/result combinations; real CLI smoke covers 0/7/2 under -eu.
+App runtime, source pins and portfolio gates remain unchanged.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`

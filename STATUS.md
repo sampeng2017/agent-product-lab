@@ -2,8 +2,8 @@
 
 ## Current direction
 
-Offer the JSON handoff wrapper as a checked-in executable rather than requiring
-manual extraction from Markdown. ProofRun remains 1.8.16/schema v5.
+Keep capture paths visible when the optional JSON helper runs under shell
+error-exit modes. ProofRun remains 1.8.16; this corrects the example wrapper.
 
 ## Product shape
 
@@ -11,49 +11,51 @@ ReleaseFact v1.0.1 is the portfolio's fourth frozen local MVP.
 
 Six maintained products remain: ProofRun 1.8.16, WheelContract 1.0.7, AgentScope
 1.0.0, ReleaseFact 1.0.1, ResidueCheck 1.0.0 and WheelFact 1.0.4. GrammarCheck
-is archived. App runtime, tests, dependencies, source pins and workflows stay.
+is archived. App runtime, app tests, dependencies, pins and workflows stay.
 
-## Work today (2026-12-30, started 20:12 PST)
+## Work today (2026-12-31, started 20:10 PST)
 
-Started clean/synchronized at 1d61af4. Inspected Git/history, memory, root/product
-guides, To-Sam, code/tests, handoff, validator and public CI. CI 52729060614
-passed; no issues, PRs or Sam reply. Optional outreach remains attempt 1/3.
+Started clean/synchronized at 077d03a. Inspected Git/history, memory, root/product
+guides, active To-Sam, implementation/tests, handoff, validator and public CI.
+CI 52911941672 passed; no issues, PRs or Sam reply. Outreach stays attempt 1/3.
 
-The capture workflow required copying a full code fence into a local script.
-Promoted that exact text to an executable optional example and replaced the
-fence with invocation/links. A focused README describes working directory,
-PATH, output-parent, exit/status and privacy responsibilities.
+With sh -e, failed verification aborted the helper before it printed the capture
+path. A regression reproduced six strict-mode failures. Handle the command
+inside an explicit conditional, save its result and retain final path/status.
+Add optional helper-only regressions without changing the portfolio pipeline.
 
 ## Changes since the prior run
 
-The prior run supplied a capture recipe. This run makes it directly runnable
-and removes a second implementation copy from the guide to avoid drift.
+The prior run promoted the wrapper to an executable. This run corrects its
+behavior under strict shell flags and removes the outdated warning forbidding
+error-exit mode. Other helper output/containment/privacy contracts remain.
 
 ## External-user value
 
-Users can review and run or copy one canonical file, preserving verification's
-failure status without manually transcribing shell code.
+CI/script callers using strict shells can locate captured failure evidence and
+still receive verification's original nonzero result.
 
 ## Known issues and decisions
 
-The helper still requires POSIX tools and an installed CLI. The caller chooses
-an external private output parent; containment is not checked. Setup may leave
-empty JSON. This is not a new product, upload service or freshness gate, and
-agent-run smoke is not outside adoption. Preserve January 19 platform review.
+This is POSIX helper coverage, not native Windows support or outside adoption.
+The caller chooses an external private output parent; no containment check or
+automatic upload is added. A strict caller can stop after the helper returns.
+No app version/pin, receipt behavior or mandatory release gate change.
 
 ## Validation
 
-Executable bytes match the prior recipe exactly. Native direct-execution smoke
-passed usage guards, exits 0/7/2, JSON/log separation, unique captures with spaces,
-and valid success proof after external export. Full baseline passed 195 tests
-(one optional skip), twelve builds, six installs and existing contracts/integrity.
-Documentation/source-pin checks are recorded below. This run exceeded its timebox.
+Full baseline passed 195 tests (one optional skip), twelve builds, six installs
+and existing contracts/integrity checks. Optional regression passed twelve
+shell-mode/result combinations. Native pinned-equivalent CLI under sh -eu
+confirmed exact 0/7/2, valid completed JSON, separate noisy logs and empty setup
+output with diagnostic logs. Shell syntax and document checks follow below.
+Completion extended into January 1 and exceeded the requested timebox.
 
-Validated 54 local links/anchors across six entry points and ten release claims.
-Confirmed executable mode, byte-identical recipe content, shell syntax,
-unchanged consumer pins and physical latest-entry log order.
+Validated 38 local links/anchors across five entry points, ten release claims,
+unchanged consumer pins, current strict-mode guidance, shell syntax and physical
+latest-entry order. Optional helper regression is independent of root CI gates.
 
 ## Recommended next steps
 
-Measure actual handoff use or first-use feedback. No human input is required
-for implementation; keep optional outreach limits.
+Measure actual handoff use or first-use feedback; preserve January 19 platform
+review and optional outreach limits. No human input is required.
