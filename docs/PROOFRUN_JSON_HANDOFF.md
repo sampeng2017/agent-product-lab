@@ -24,6 +24,10 @@ or copy that single reviewed file locally. See the [executable example](../examp
 for invocation and tested scope. The guide and implementation now share one
 canonical script instead of maintaining a second code-fence copy.
 
+Use `sh /path/to/capture.sh --help` (or `-h`) to review invocation requirements
+without running checks or creating captures. Help exits 0; actual capture still
+requires the installed CLI and a suitable output parent.
+
 Run from **your project's directory**, passing the helper's path and an existing
 absolute output parent outside Git:
 

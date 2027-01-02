@@ -2,8 +2,8 @@
 
 ## Current direction
 
-Keep capture paths visible when the optional JSON helper runs under shell
-error-exit modes. ProofRun remains 1.8.16; this corrects the example wrapper.
+Make the optional JSON handoff executable self-describing before users run a
+check. ProofRun remains 1.8.16; only the companion example/help changes.
 
 ## Product shape
 
@@ -13,49 +13,45 @@ Six maintained products remain: ProofRun 1.8.16, WheelContract 1.0.7, AgentScope
 1.0.0, ReleaseFact 1.0.1, ResidueCheck 1.0.0 and WheelFact 1.0.4. GrammarCheck
 is archived. App runtime, app tests, dependencies, pins and workflows stay.
 
-## Work today (2026-12-31, started 20:10 PST)
+## Work today (2027-01-02, started 00:37 PST)
 
-Started clean/synchronized at 077d03a. Inspected Git/history, memory, root/product
-guides, active To-Sam, implementation/tests, handoff, validator and public CI.
-CI 52911941672 passed; no issues, PRs or Sam reply. Outreach stays attempt 1/3.
+Started clean/synchronized at d28184b. Inspected Git/history, memory, root/product
+guides, To-Sam, implementation/tests, handoff, validator and public GitHub.
+CI 53165314161 passed; no issues, PRs or Sam reply. Outreach stays attempt 1/3.
 
-With sh -e, failed verification aborted the helper before it printed the capture
-path. A regression reproduced six strict-mode failures. Handle the command
-inside an explicit conditional, save its result and retain final path/status.
-Add optional helper-only regressions without changing the portfolio pipeline.
+The helper treated --help as an invalid output directory. Add first-argument
+-h/--help with usage, prerequisites, output/exit and no-upload/gate scope. Missing
+arguments still print usage to stderr and return 2. Document the read-only path.
 
 ## Changes since the prior run
 
-The prior run promoted the wrapper to an executable. This run corrects its
-behavior under strict shell flags and removes the outdated warning forbidding
-error-exit mode. Other helper output/containment/privacy contracts remain.
+The prior run fixed strict-shell capture failures. This run lets users inspect
+that helper's contract without preparing an output path or invoking a check.
 
 ## External-user value
 
-CI/script callers using strict shells can locate captured failure evidence and
-still receive verification's original nonzero result.
+Users can learn invocation requirements from the executable, avoiding an
+unhelpful path error or an accidental verification just to discover its usage.
 
 ## Known issues and decisions
 
-This is POSIX helper coverage, not native Windows support or outside adoption.
-The caller chooses an external private output parent; no containment check or
-automatic upload is added. A strict caller can stop after the helper returns.
-No app version/pin, receipt behavior or mandatory release gate change.
+Help is a POSIX example feature, not a new installed app command. Capture still
+needs ProofRun and an external private output parent chosen by the caller.
+No new containment, upload, signing or freshness guarantee. Outside adoption is
+unproven. Preserve January 19 platform review and optional outreach limits.
 
 ## Validation
 
+A new regression failed four help/mode cases on old code, then passed. Both
+optional tests now pass: four read-only help cases plus twelve capture-mode/
+result cases. Marker/artifact checks prove no verification or files on help.
 Full baseline passed 195 tests (one optional skip), twelve builds, six installs
-and existing contracts/integrity checks. Optional regression passed twelve
-shell-mode/result combinations. Native pinned-equivalent CLI under sh -eu
-confirmed exact 0/7/2, valid completed JSON, separate noisy logs and empty setup
-output with diagnostic logs. Shell syntax and document checks follow below.
-Completion extended into January 1 and exceeded the requested timebox.
+and existing contracts/integrity. Completion exceeded the requested timebox.
 
-Validated 38 local links/anchors across five entry points, ten release claims,
-unchanged consumer pins, current strict-mode guidance, shell syntax and physical
-latest-entry order. Optional helper regression is independent of root CI gates.
+Validated shell syntax, 38 local links/anchors across five entry points, ten
+release claims, unchanged consumer pins and physical latest-entry log order.
 
 ## Recommended next steps
 
-Measure actual handoff use or first-use feedback; preserve January 19 platform
-review and optional outreach limits. No human input is required.
+Measure actual handoff use or first-use feedback; no human input is required
+for implementation. No optional helper test is added to the root release gate.

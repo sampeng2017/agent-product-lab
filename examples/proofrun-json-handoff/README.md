@@ -4,6 +4,16 @@
 It uses the installed ProofRun CLI; it is an optional example, not another
 package or a mandatory CI gate. No project files or app settings are installed.
 
+Inspect the helper before running verification:
+
+```sh
+sh /path/to/agent-product-lab/examples/proofrun-json-handoff/capture.sh --help
+```
+
+`-h` and `--help` return 0 on stdout without creating files or invoking ProofRun.
+Help works without a manifest, output directory or installed CLI. Capture itself
+still needs the prerequisites below. Missing arguments remain setup exit 2.
+
 From the project containing your intended `proofrun.toml`, execute:
 
 ```sh

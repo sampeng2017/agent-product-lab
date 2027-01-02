@@ -16,4 +16,21 @@ class CaptureTests(unittest.TestCase):
      capture=Path(r.stdout.strip());self.assertEqual(capture.parent,out)
      self.assertEqual((capture/'check.log').read_text().splitlines(),['verify','--json','unit','--jobs','2'])
      self.assertEqual((capture/'result.json').read_text(),'{{"test_exit":{}}}\n'.format(code))
+ def test_help_is_read_only_and_does_not_invoke_proofrun(self):
+  for flags in ([], ['-eu']):
+   for option in ('-h', '--help'):
+    with self.subTest(flags=flags, option=option), tempfile.TemporaryDirectory() as d:
+     root=Path(d);bin=root/'bin';bin.mkdir();marker=root/'invoked'
+     stub=bin/'proofrun';stub.write_text('#!/bin/sh\ntouch "$CAPTURE_MARKER"\nexit 91\n');stub.chmod(0o700)
+     env=dict(os.environ,PATH=str(bin)+os.pathsep+os.environ['PATH'],CAPTURE_MARKER=str(marker))
+     before=sorted(p.name for p in root.iterdir())
+     r=subprocess.run(['sh',*flags,str(SCRIPT),option],cwd=root,env=env,text=True,capture_output=True)
+     self.assertEqual(r.returncode,0)
+     self.assertEqual(r.stderr,'')
+     self.assertIn('ABSOLUTE_OUTPUT_PARENT',r.stdout)
+     self.assertIn('outside',r.stdout)
+     self.assertIn('exit',r.stdout)
+     self.assertFalse(marker.exists())
+     self.assertEqual(sorted(p.name for p in root.iterdir()),before)
+
 if __name__=='__main__':unittest.main()

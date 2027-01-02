@@ -5408,3 +5408,39 @@ review/outreach limits. Completion extended into January 1; timebox exceeded.
 Validated 38 local links/anchors across five entry points, ten release claims,
 shell syntax, unchanged consumer pins, current strict-mode guidance and
 chronological append. Optional helper tests are not added to the root pipeline.
+
+## 2027-01-02 — Read-only help for the capture executable (00:37 PST start)
+
+Started clean/synchronized at d28184b. Inspected Git/history, memory, root/product
+guides, active To-Sam, implementation/tests, handoff, validator/workflow and public
+GitHub. CI 53165314161 green; no issues, PRs or Sam reply. Outreach remains
+attempt 1/3; no contact or human implementation blocker.
+
+The helper interpreted --help as an invalid parent. Add first-argument -h/--help
+with usage/prerequisites/behavior, returning stdout/0 without setup or execution.
+Keep missing-argument stderr/2 and existing captures intact. A regression failed
+four help cases before correction; now two optional tests pass sixteen combined
+mode/result/help cases. A controlled proofrun stub would write a marker if
+called; help left marker and directory contents untouched under sh and sh -eu.
+
+Full baseline passed 195 tests (one optional skip), twelve reproducible builds,
+six installs and existing contracts/integrity checks. No installed app runtime,
+app tests, version, dependency, source-pin, workflow or required gate changes.
+This is agent-run local evidence, not adoption or native Windows coverage.
+
+Commands:
+
+```sh
+git status --short --branch
+git log -3 --oneline
+PYTHON_BIN=python3.11 PYTHONWARNINGS=error ./scripts/validate-portfolio.sh
+python3.11 -B -m unittest discover -s examples/proofrun-json-handoff -p 'test_*.py' -v
+sh -n examples/proofrun-json-handoff/capture.sh
+```
+
+Next: actual handoff feedback or a bounded first-use trial; preserve January 19
+review and outreach limits. The requested timebox was exceeded.
+
+Validated shell syntax, 38 local links/anchors across five entry points, ten
+release claims, unchanged consumer pins and chronological append. Help remains
+separate from capture prerequisites and does not execute the installed CLI.

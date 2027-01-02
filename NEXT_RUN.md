@@ -309,6 +309,10 @@ an if condition, retaining paths under sh -e/-eu. Optional example regressions
 cover twelve mode/result combinations; real CLI smoke covers 0/7/2 under -eu.
 App runtime, source pins and portfolio gates remain unchanged.
 
+The January 2 helper update adds first-argument -h/--help, returning 0 on stdout
+without verification or filesystem effects. Optional regressions cover normal
+and strict shells alongside existing capture cases. App runtime/pins remain.
+
 ## Required starting inspection
 
 Read root `README.md`, `STATUS.md`, `DAILY_LOG.md`, this file, active `To-Sam/`
